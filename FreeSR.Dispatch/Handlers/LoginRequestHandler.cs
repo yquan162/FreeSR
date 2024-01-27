@@ -28,7 +28,7 @@
             if (account == null)
             {
                 await context.Response.WriteAllJsonAsync(DispatchResponseBuilder.Create()
-                                                         .Retcode(Retcode.RETCODE_RET_FAIL)
+                                                         .Retcode((int)RetcodeStatus.RetFail)
                                                          .Message("Account not found.")
                                                          .Object("data", null)
                                                          .Build());
@@ -38,7 +38,7 @@
             // no password check, because client patch is closed-source for now.
 
             await context.Response.WriteAllJsonAsync(DispatchResponseBuilder.Create()
-                                                     .Retcode(Retcode.RETCODE_RET_SUCC)
+                                                     .Retcode((int)RetcodeStatus.RetSucc)
                                                      .Message("OK")
                                                      .Object("data", new JObject 
                                                      {

@@ -8,34 +8,40 @@
     internal static class NPCReqGroup
     {
         //maybe useless
-        [Handler(CmdType.GetNpcTakenRewardCsReq)]
+        [Handler(CmdType.CmdGetNpcTakenRewardCsReq)]
         public static void OnGetNpcTakenRewardCsReq(NetSession session, int cmdId, object data)
         {
 
-            var npcRewardReq = data as GetNpcTakenRewardCsReq;
+            var npcRewardReq = data as Eddbhmdjadb;
 
-            session.Send(CmdType.GetNpcTakenRewardScRsp, new GetNpcTakenRewardScRsp
+            session.Send(CmdType.CmdGetNpcTakenRewardScRsp, new Nikhfbniagb
             {
-                NpcId = npcRewardReq.NpcId,
-                Retcode = Retcode.RETCODE_RET_SUCC
+                NpcId = npcRewardReq.Okonlennkfb,
+                Retcode = (uint)RetcodeStatus.RetSucc
             });
         }
 
-        [Handler(CmdType.GetFirstTalkByPerformanceNpcCsReq)]
+        [Handler(CmdType.CmdGetFirstTalkByPerformanceNpcCsReq)]
         public static void OnGetFirstTalkByPerformanceNpcCsReq(NetSession session, int cmdId, object data)
         {
-            session.Send(CmdType.GetFirstTalkByPerformanceNpcScRsp, new GetFirstTalkByPerformanceNpcScRsp
+            var npcPerformanceReq = data as Jknjlicadhe;
+
+            var response = new Kpbeklbbihd
             {
-                Retcode = Retcode.RETCODE_RET_SUCC,
-                NpcMeetStatusList = new List<OCLEPLBNNPA>
-                {
-                    new OCLEPLBNNPA
+                Retcode = (uint)RetcodeStatus.RetSucc
+            };
+
+            foreach(uint id in npcPerformanceReq.Ffgeablhjmms)
+            {
+                    response.Hhldcbegobcs.Add(new NpcMeetStatusInfo
                     {
-                        IsMeet = true,
-                        Jljhobhmaof = 1
-                    },
-                }
-            });
+                        Jgndlkbohij = true,
+                        Okonlennkfb = id
+                    });
+                
+            }
+            
+            session.Send(CmdType.CmdGetFirstTalkByPerformanceNpcScRsp, response);
         }
     }
 }

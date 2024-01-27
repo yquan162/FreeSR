@@ -16,6 +16,9 @@
             Directory.SetCurrentDirectory(AppContext.BaseDirectory);
             AppDomain.CurrentDomain.UnhandledException += OnFatalException;
 
+            Console.WriteLine("FreeSR is a free and open-source software, if you paid for this, you have been scammed!");
+            Console.WriteLine("FreeSR是一个免费且开源的软件，如果你是花钱买来的，则说明你被骗了！");
+            Console.WriteLine("https://git.xeondev.com/Moux23333/FreeSR");
             s_log.Info("Initializing...");
 
             CommandManager.Instance.Initialize(typeof(AccountCommandCategory));

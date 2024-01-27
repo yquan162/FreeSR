@@ -23,11 +23,11 @@
 
             context.Response.StatusCode = HttpStatusCode.OK;
             context.Response.ContentType = "text/plain";
-            await context.Response.WriteAllAsync(Convert.ToBase64String(ProtobufUtil.Serialize(new DispatchRegionsData
+            await context.Response.WriteAllAsync(Convert.ToBase64String(ProtobufUtil.Serialize(new RegionList
             {
-                Retcode = Retcode.RETCODE_RET_SUCC,
-                TopSeverRegionName = RegionManager.GetTopServerRegionName(),
-                RegionList = RegionManager.GetRegionList()
+                Retcode = (uint)RetcodeStatus.RetSucc,
+                TopServerRegionName = RegionManager.GetTopServerRegionName(),
+                RegionInfoLists = { RegionManager.GetRegionList() }
             })));
 
             return true;

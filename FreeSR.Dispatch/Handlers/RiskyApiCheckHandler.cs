@@ -13,7 +13,7 @@
             context.Response.StatusCode = HttpStatusCode.OK;
             context.Response.ContentType = "application/json";
             await context.Response.WriteAllJsonAsync(DispatchResponseBuilder.Create()
-                                                     .Retcode(Retcode.RETCODE_RET_SUCC)
+                                                     .Retcode((int)RetcodeStatus.RetSucc)
                                                      .Message("OK")
                                                      .Object("data", CaptchaData)
                                                      .Build());

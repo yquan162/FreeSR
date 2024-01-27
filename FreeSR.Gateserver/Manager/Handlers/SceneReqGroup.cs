@@ -7,23 +7,20 @@
 
     internal static class SceneReqGroup
     {
-        [Handler(CmdType.GetCurSceneInfoCsReq)]
+        [Handler(CmdType.CmdGetCurSceneInfoCsReq)]
         public static void OnGetCurSceneInfoCsReq(NetSession session, int cmdId, object data)
         {
             SceneInfo scene = new SceneInfo
             {
                 GameModeType = 1,
-                Bkmbkahohif = 1,
-                Admbbnbnibk = 1,
-                EntryId = 1000101,
-                PlaneId = 10001,
-                FloorId = 10001001,
-                EntityList = new List<SceneEntityInfo>(),
-                EnvBuffList = new List<BuffInfo>(),
-                LightenSectionList = new List<int>()
+                //Bkmbkahohif = 1,
+                //Admbbnbnibk = 1,
+                EntryId = 1030101,
+                PlaneId = 10301,
+                FloorId = 10301001,
             };
 
-            scene.EntityList.Add(new SceneEntityInfo
+            scene.EntityLists.Add(new SceneEntityInfo
             {
                 EntityId = 0,
                 GroupId = 0,
@@ -35,10 +32,10 @@
                 }
             });
 
-            session.Send(CmdType.GetCurSceneInfoScRsp, new GetCurSceneInfoScRsp
+            session.Send(CmdType.CmdGetCurSceneInfoScRsp, new GetCurSceneInfoScRsp
             {
                 Scene = scene,
-                Retcode = Retcode.RETCODE_RET_SUCC
+                Retcode = (uint)RetcodeStatus.RetSucc
             });
         }
     }

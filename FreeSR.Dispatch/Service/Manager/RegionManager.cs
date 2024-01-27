@@ -12,9 +12,9 @@
             s_configuration = configuration;
         }
 
-        public static List<RegionEntry> GetRegionList()
+        public static RegionInfo GetRegionList()
         {
-            var region = new RegionEntry
+            var region = new RegionInfo
             {
                 EnvType = s_configuration.EnvType,
                 DispatchUrl = s_configuration.DispatchUrl,
@@ -23,7 +23,7 @@
                 Title = s_configuration.Name
             };
 
-            return new List<RegionEntry> { region };
+            return region;
         }
 
         public static string GetTopServerRegionName() => s_configuration.Name;

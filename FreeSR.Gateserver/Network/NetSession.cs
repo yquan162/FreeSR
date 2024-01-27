@@ -28,5 +28,20 @@
 
             await _channel.WriteAndFlushAsync(packet);
         }
+
+        public async void Send<T>(int cmdId, T data) where T : class
+        {
+            var packet = new NetPacket()
+            {
+                CmdId = cmdId,
+                Data = data
+            };
+
+            var buffer = Unpooled.Buffer();
+            packet.Serialize<T>(buffer);
+            packet.Buf = buffer;
+
+            await _channel.WriteAndFlushAsync(packet);
+        }
     }
 }

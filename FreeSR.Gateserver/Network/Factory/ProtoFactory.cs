@@ -13,30 +13,30 @@
             var builder = ImmutableDictionary.CreateBuilder<CmdType, Type>();
             builder.AddRange(new Dictionary<CmdType, Type>()
             {
-                {CmdType.PlayerGetTokenCsReq, typeof(PlayerGetTokenCsReq)},
-                {CmdType.PlayerLoginCsReq, typeof(PlayerLoginCsReq)},
-                {CmdType.GetAvatarDataCsReq, typeof(GetAvatarDataCsReq)},
+                {CmdType.CmdPlayerGetTokenCsReq, typeof(PlayerGetTokenCsReq)},
+                {CmdType.CmdPlayerLoginCsReq, typeof(PlayerLoginCsReq)},
+                {CmdType.CmdGetAvatarDataCsReq, typeof(GetAvatarDataCsReq)},
 
-                {CmdType.GetAllLineupDataCsReq, typeof(GetAllLineupDataCsReq)},
-                {CmdType.GetCurLineupDataCsReq, typeof(GetCurLineupDataCsReq)},
-                {CmdType.ChangeLineupLeaderCsReq, typeof(ChangeLineupLeaderCsReq)},
+                {CmdType.CmdGetAllLineupDataCsReq, typeof(GetAllLineupDataCsReq)},
+                {CmdType.CmdGetCurLineupDataCsReq, typeof(GetCurLineupDataCsReq)},
+                {CmdType.CmdChangeLineupLeaderCsReq, typeof(ChangeLineupLeaderCsReq)},
 
-                {CmdType.GetMissionStatusCsReq, typeof(GetMissionStatusCsReq)},
-                {CmdType.GetQuestDataCsReq, typeof(GetQuestDataCsReq)},
-                {CmdType.GetChallengeCsReq, typeof(GetChallengeCsReq)},
-                {CmdType.GetCurSceneInfoCsReq, typeof(GetCurSceneInfoCsReq)},
+                {CmdType.CmdGetMissionStatusCsReq, typeof(GetMissionStatusCsReq)},
+                //{CmdType.CmdGetQuestDataCsReq, typeof(GetQuestDataCsReq)},
+                //{CmdType.CmdGetChallengeCsReq, typeof(GetChallengeCsReq)},
+                {CmdType.CmdGetCurSceneInfoCsReq, typeof(GetCurSceneInfoCsReq)},
 
-                {CmdType.GetBasicInfoCsReq, typeof(GetBasicInfoCsReq)},
-                {CmdType.GetHeroBasicTypeInfoCsReq, typeof(GetHeroBasicTypeInfoCsReq)},
-                {CmdType.PlayerHeartBeatCsReq, typeof(PlayerHeartBeatCsReq)},
+                {CmdType.CmdGetBasicInfoCsReq, typeof(GetBasicInfoCsReq)},
+                {CmdType.CmdGetHeroBasicTypeInfoCsReq, typeof(Hlbbodklpbo)},
+                {CmdType.CmdPlayerHeartBeatCsReq, typeof(PlayerHeartBeatCsReq)},
 
-                {CmdType.GetGachaInfoCsReq, typeof(GetGachaInfoCsReq)},
-                {CmdType.DoGachaCsReq, typeof(DoGachaCsReq)},
+                //{CmdType.CmdGetGachaInfoCsReq, typeof(GetGachaInfoCsReq)},
+                //{CmdType.CmdDoGachaCsReq, typeof(DoGachaCsReq)},
 
-                {CmdType.GetNpcTakenRewardCsReq, typeof(GetNpcTakenRewardCsReq)},
-                {CmdType.GetFirstTalkByPerformanceNpcCsReq, typeof(GetFirstTalkByPerformanceNpcCsReq)},
+                {CmdType.CmdGetNpcTakenRewardCsReq, typeof(Eddbhmdjadb)},
+                {CmdType.CmdGetFirstTalkByPerformanceNpcCsReq, typeof(Jknjlicadhe)},
                 
-                {CmdType.GetBagCsReq, typeof(GetBagCsReq)}
+                //{CmdType.CmdGetBagCsReq, typeof(GetBagCsReq)}
             });
 
             s_types = builder.ToImmutable();

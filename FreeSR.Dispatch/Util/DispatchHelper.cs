@@ -11,7 +11,7 @@
             {
                 {"uid", model.Uid},
                 {"name", model.Name},
-                {"email", ""},
+                {"email", "reversedrooms"},
                 {"mobile", ""},
                 {"is_email_verify", "0"},
                 {"realname", ""},
