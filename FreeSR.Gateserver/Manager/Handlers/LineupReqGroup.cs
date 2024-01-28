@@ -19,7 +19,8 @@
                 ExtraLineupType = ExtraLineupType.LineupNone,
                 Name = "Squad 1",
                 LeaderSlot = 0,
-                Mp = 5
+                Mp = 5,
+                MaxMp = 5
             };
 
             var characters = new uint[] { 8001, 1307, 1306, 1312 };
@@ -54,6 +55,7 @@
                 ExtraLineupType = ExtraLineupType.LineupNone,
                 Name = "Squad 1",
                 Mp = 5,
+                MaxMp = 5,
                 LeaderSlot = 0
             });
 
