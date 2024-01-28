@@ -1,8 +1,5 @@
 ﻿namespace FreeSR.Dispatch
 {
-    using FreeSR.Database;
-    using FreeSR.Database.Account;
-    using FreeSR.Database.Configuration;
     using FreeSR.Dispatch.Service;
     using FreeSR.Dispatch.Service.Manager;
     using FreeSR.Shared.Configuration;
@@ -29,11 +26,6 @@
 
             ConfigurationManager<DispatchServerConfiguration>.Instance.Initialize("DispatchServer.json");
             var serverConfiguration = ConfigurationManager<DispatchServerConfiguration>.Instance.Model;
-
-            DatabaseManager.Instance.Initialize(serverConfiguration.Database);
-
-            var mongoDatabase = DatabaseManager.Instance.MongoDatabase;
-            DatabaseManager.Instance.Add(new AccountDatabase(mongoDatabase, DatabaseManager.Instance.GetCollectionName(DatabaseType.Account)));
 
             RegionManager.Initialize(serverConfiguration.Region);
             HttpDispatchService.Initialize(serverConfiguration.Network);

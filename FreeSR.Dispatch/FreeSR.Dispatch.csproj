@@ -13,7 +13,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\FreeSR.Database.Account\FreeSR.Database.Account.csproj" />
     <ProjectReference Include="..\FreeSR.Proto\FreeSR.Proto.csproj" />
     <ProjectReference Include="..\FreeSR.Shared\FreeSR.Shared.csproj" />
   </ItemGroup>

@@ -3,7 +3,6 @@
     using Ceen.Httpd;
     using Ceen.Httpd.Logging;
     using FreeSR.Dispatch.Handlers;
-    using FreeSR.Dispatch.Handlers.Sdk;
     using FreeSR.Shared.Configuration;
     using System.Net;
 
@@ -30,8 +29,7 @@
                                      .AddRoute("/account/risky/api/check", new RiskyApiCheckHandler())
                                      .AddRoute("/hkrpg_global/mdk/agreement/api/getAgreementInfos", new GetAgreementInfosHandler())
                                      .AddRoute("/data_abtest_api/config/experiment/list", new GetExperimentListHandler())
-                                     .AddRoute("/hkrpg_global/combo/granter/api/getConfig", new ComboGranterApiGetConfigHandler())
-                                     .AddRoute("/sdk/createaccount", new CreateAccountHandler());
+                                     .AddRoute("/hkrpg_global/combo/granter/api/getConfig", new ComboGranterApiGetConfigHandler());
         }
 
         private static async Task BootHttpAsync(NetworkConfiguration config)
