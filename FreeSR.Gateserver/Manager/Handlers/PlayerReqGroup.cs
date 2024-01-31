@@ -107,18 +107,6 @@
             ServerAnnounceNotify announceNotify = JsonConvert.DeserializeObject<ServerAnnounceNotify>(decodedJsonData);
 
             session.Send(10, announceNotify);
-            /*session.Send(10, new ServerAnnounceNotify
-            {
-                Opgimnkoknjs =
-                {
-                    new AnnounceData
-                    {
-                        BeginTime = 0,
-                        EndTime = DateTimeOffset.Now.ToUnixTimeSeconds() + 10,
-                        Jhjbgmmpccj = @"FreeSR is a free and open-source software, if you paid for this, you have been scammed! FreeSR是一个免费且开源的软件，如果你是花钱买来的，说明你被骗了！repository link 仓库地址:https://git.xeondev.com/Moux23333/FreeSR"
-                    }
-                }
-            });*/
         }
     }
 }

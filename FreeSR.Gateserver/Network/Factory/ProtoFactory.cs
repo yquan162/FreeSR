@@ -36,7 +36,16 @@
                 {CmdType.CmdGetNpcTakenRewardCsReq, typeof(Eddbhmdjadb)},
                 {CmdType.CmdGetFirstTalkByPerformanceNpcCsReq, typeof(Jknjlicadhe)},
                 
-                //{CmdType.CmdGetBagCsReq, typeof(GetBagCsReq)}
+                {CmdType.CmdSceneEntityMoveCsReq, typeof(SceneEntityMoveCsReq)},
+                {CmdType.CmdReplaceLineupCsReq, typeof(ReplaceLineupCsReq)},
+
+                {CmdType.CmdJoinLineupCsReq, typeof(JoinLineupCsReq)},
+                {CmdType.CmdQuitLineupCsReq, typeof(QuitLineupCsReq)},
+                {CmdType.CmdSwapLineupCsReq, typeof(SwapLineupCsReq)},
+
+                {CmdType.CmdSetLineupNameCsReq, typeof(SetLineupNameCsReq)},
+                {CmdType.CmdStartCocoonStageCsReq, typeof(StartCocoonStageCsReq)},
+                {CmdType.CmdPVEBattleResultCsReq, typeof(PVEBattleResultCsReq)}
             });
 
             s_types = builder.ToImmutable();
