@@ -20,7 +20,7 @@
                 FloorId = 10301001,
             };
 
-            scene.EntityLists.Add(new SceneEntityInfo
+            /*scene.EntityLists.Add(new SceneEntityInfo
             {
                 EntityId = 0,
                 GroupId = 0,
@@ -30,7 +30,7 @@
                     Pos = new Vector(),
                     Rot = new Vector()
                 }
-            });
+            });*/
 
             session.Send(CmdType.CmdGetCurSceneInfoScRsp, new GetCurSceneInfoScRsp
             {
