@@ -25,16 +25,17 @@
                 //{CmdType.CmdGetQuestDataCsReq, typeof(GetQuestDataCsReq)},
                 //{CmdType.CmdGetChallengeCsReq, typeof(GetChallengeCsReq)},
                 {CmdType.CmdGetCurSceneInfoCsReq, typeof(GetCurSceneInfoCsReq)},
+                {CmdType.CmdGetSceneMapInfoCsReq, typeof(GetSceneMapInfoCsReq)},
 
                 {CmdType.CmdGetBasicInfoCsReq, typeof(GetBasicInfoCsReq)},
-                {CmdType.CmdGetHeroBasicTypeInfoCsReq, typeof(Hlbbodklpbo)},
+                {CmdType.CmdGetHeroBasicTypeInfoCsReq, typeof(GetHeroBasicTypeInfoCsReq)},
                 {CmdType.CmdPlayerHeartBeatCsReq, typeof(PlayerHeartBeatCsReq)},
 
                 //{CmdType.CmdGetGachaInfoCsReq, typeof(GetGachaInfoCsReq)},
                 //{CmdType.CmdDoGachaCsReq, typeof(DoGachaCsReq)},
 
-                {CmdType.CmdGetNpcTakenRewardCsReq, typeof(Eddbhmdjadb)},
-                {CmdType.CmdGetFirstTalkByPerformanceNpcCsReq, typeof(Jknjlicadhe)},
+                {CmdType.CmdGetNpcTakenRewardCsReq, typeof(GetNpcTakenRewardCsReq)},
+                {CmdType.CmdGetFirstTalkByPerformanceNpcCsReq, typeof(GetFirstTalkByPerformanceNpcCsReq)},
                 
                 {CmdType.CmdSceneEntityMoveCsReq, typeof(SceneEntityMoveCsReq)},
                 {CmdType.CmdReplaceLineupCsReq, typeof(ReplaceLineupCsReq)},

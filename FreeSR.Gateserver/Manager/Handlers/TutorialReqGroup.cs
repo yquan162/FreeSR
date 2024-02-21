@@ -14,7 +14,7 @@
         {
             var response = new GetTutorialGuideScRsp
             {
-                Retcode = (uint)RetcodeStatus.RetSucc
+                Retcode = 0
             };
 
             uint[] guides = new uint[]
@@ -50,7 +50,7 @@
 
             var response = new GetTutorialScRsp
             {
-                Retcode = (uint)RetcodeStatus.RetSucc,
+                Retcode = 0,
             };
 
             foreach (uint id in completedTutorials)

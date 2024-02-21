@@ -25,7 +25,7 @@
             context.Response.ContentType = "text/plain";
             await context.Response.WriteAllAsync(Convert.ToBase64String(ProtobufUtil.Serialize(new RegionList
             {
-                Retcode = (uint)RetcodeStatus.RetSucc,
+                Retcode = 0,
                 TopServerRegionName = RegionManager.GetTopServerRegionName(),
                 RegionInfoLists = { RegionManager.GetRegionList() }
             })));

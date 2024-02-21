@@ -12,7 +12,7 @@
             var request = data as GetMissionStatusCsReq;
             GetMissionStatusScRsp response = new GetMissionStatusScRsp
             {
-                Retcode = (uint)RetcodeStatus.RetSucc,
+                Retcode = 0,
             };
 
             response.FinishedMainMissionIdLists = new uint[] {
@@ -113,7 +113,7 @@
             {
                 foreach (uint id in request.SubMissionIdLists)
                 {
-                    response.MissionEventStatusLists.Add(new Mission()
+                    response.SubMissionStatusLists.Add(new Mission()
                     {
                         Id = id,
                         Progress = 0,
@@ -126,7 +126,7 @@
             {
                 foreach (uint id in request.MainMissionIdLists)
                 {
-                    response.SubMissionStatusLists.Add(new Mission()
+                    response.MissionEventStatusLists.Add(new Mission()
                     {
                         Id = id,
                         Progress = 0,

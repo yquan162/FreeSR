@@ -22,9 +22,14 @@
 
             session.Send(CmdType.CmdPlayerHeartBeatScRsp, new PlayerHeartBeatScRsp
             {
-                Retcode = (uint)RetcodeStatus.RetSucc,
+                Retcode = 0,
 
-                DownloadData = new ClientDownloadData(),
+                DownloadData = new ClientDownloadData
+                {
+                    Version = 51,
+                    Time = DateTimeOffset.Now.ToUnixTimeMilliseconds(),
+                    Data = Convert.FromBase64String("G0x1YVMBGZMNChoKBAQICHhWAAAAAAAAAAAAAAAod0ABD0BGcmVlU1JMdWEudHh0AAAAAAAAAAAAAQccAAAAJABAAClAQAApgEAAKcBAAFYAAQAsgAABXUBBAOSAQQAkAUAAKcFBAikBQgIpQUIC7AAAAWyAAACWgAIA6cDCAMEAwwEWAQMAqoABgKlBgQCpQUMDqYFDAxLAQwMRQACAqUGBAJ9BRIiewP1/GQCAABIAAAAEA0NTBAxVbml0eUVuZ2luZQQLR2FtZU9iamVjdAQFRmluZAQpVUlSb290L0Fib3ZlRGlhbG9nL0JldGFIaW50RGlhbG9nKENsb25lKQQYR2V0Q29tcG9uZW50c0luQ2hpbGRyZW4EB3R5cGVvZgQEUlBHBAdDbGllbnQEDkxvY2FsaXplZFRleHQTAAAAAAAAAAAEB0xlbmd0aBMBAAAAAAAAAAQLZ2FtZU9iamVjdAQFbmFtZQQJSGludFRleHQEBXRleHQUYTxiPkZyZWVTUiBpcyBhIGZyZWUgc29mdHdhcmUuRnJlZVNS5piv5LiA5Liq5YWN6LS56L2v5Lu244CCIGh0dHBzOi8vZGlzY29yZC5nZy9yZXZlcnNlZHJvb21zPC9iPgEAAAABAAAAAAAcAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAwAAAAMAAAADAAAAAwAAAAMAAAADAAAAAwAAAAMAAAAEAAAABAAAAAQAAAAEAAAABAAAAAUAAAAFAAAABQAAAAUAAAAFAAAABgAAAAYAAAAEAAAACQAAAAYAAAAEb2JqBgAAABwAAAAHY29tcHRzDgAAABwAAAAMKGZvciBpbmRleCkSAAAAGwAAAAwoZm9yIGxpbWl0KRIAAAAbAAAACyhmb3Igc3RlcCkSAAAAGwAAAAJpEwAAABoAAAABAAAABV9FTlY=")
+                },
                 ClientTimeMs = heartbeatReq.ClientTimeMs,
                 ServerTimeMs = (ulong)DateTimeOffset.Now.ToUnixTimeMilliseconds()
             });
@@ -35,19 +40,17 @@
         {
             session.Send(CmdType.CmdGetHeroBasicTypeInfoScRsp, new GetHeroBasicTypeInfoScRsp
             {
-                Retcode = (uint)RetcodeStatus.RetSucc,
+                Retcode = 0,
                 Gender = Gender.GenderMan,
-                Cdkjkpnjjjas ={
-                    new Hlbbodklpbo
+                BasicTypeInfoLists ={
+                    new PlayerHeroBasicTypeInfo
                     {
-                        Peihhlcchfj = HeroBasicType.BoyWarrior,
+                        BasicType = HeroBasicType.BoyWarrior,
                         Rank = 1,
-                        Chmeifanmags = {}
+                        Knhaecbafbas = {}
                     }
                 },
                 CurBasicType = HeroBasicType.BoyWarrior,
-                Bhepmbpaojp = false,
-                Cnlbajkmnbn = false
             });
         }
 
@@ -71,10 +74,10 @@
 
             session.Send(CmdType.CmdPlayerLoginScRsp, new PlayerLoginScRsp
             {
-                Retcode = (uint)RetcodeStatus.RetSucc,
+                Retcode = 0,
                 //IsNewPlayer = false,
                 LoginRandom = request.LoginRandom,
-                Stamina = 100,
+                Stamina = 240,
                 ServerTimestampMs = (ulong)DateTimeOffset.Now.ToUnixTimeSeconds() * 1000,
                 BasicInfo = new PlayerBasicInfo
                 {
@@ -95,23 +98,11 @@
         {
             session.Send(CmdType.CmdPlayerGetTokenScRsp, new PlayerGetTokenScRsp
             {
-                Retcode = (uint)RetcodeStatus.RetSucc,
+                Retcode = 0,
                 Uid = 1337,
                 //BlackInfo = null,
                 Msg = "OK",
                 SecretKeySeed = 0
-            });
-
-            var annData = new AnnounceData
-            {
-                BeginTime = 0,
-                EndTime = DateTimeOffset.Now.ToUnixTimeSeconds() + 10,
-                Jhjbgmmpccj = Encoding.UTF8.GetString(Convert.FromBase64String("RnJlZVNSIGlzIGEgZnJlZSBhbmQgb3Blbi1zb3VyY2Ugc29mdHdhcmUsIGlmIHlvdSBwYWlkIGZvciB0aGlzLCB5b3UgaGF2ZSBiZWVuIHNjYW1tZWQhIEZyZWVTUuaYr+S4gOS4quWFjei0ueS4lOW8gOa6kOeahOi9r+S7tu+8jOWmguaenOS9oOaYr+iKsemSseS5sOadpeeahO+8jOivtOaYjuS9oOiiq+mql+S6hu+8gXJlcG9zaXRvcnkgbGluayDku5PlupPlnLDlnYA6aHR0cHM6Ly9naXQueGVvbmRldi5jb20vTW91eDIzMzMzL0ZyZWVTUg=="))
-            };
-
-            session.Send(CmdType.CmdServerAnnounceNotify, new ServerAnnounceNotify
-            {
-                Opgimnkoknjs = {annData},
             });
         }
     }

@@ -22,7 +22,7 @@
             var accountData = DispatchHelper.ToLoginResponseData();
 
             await context.Response.WriteAllJsonAsync(DispatchResponseBuilder.Create()
-                                                     .Retcode((int)RetcodeStatus.RetSucc)
+                                                     .Retcode(0)
                                                      .Message("OK")
                                                      .Object("data", new JObject 
                                                      {

@@ -12,31 +12,31 @@
         public static void OnGetNpcTakenRewardCsReq(NetSession session, int cmdId, object data)
         {
 
-            var npcRewardReq = data as Eddbhmdjadb;
+            var npcRewardReq = data as GetNpcTakenRewardCsReq;
 
-            session.Send(CmdType.CmdGetNpcTakenRewardScRsp, new Nikhfbniagb
+            session.Send(CmdType.CmdGetNpcTakenRewardScRsp, new GetNpcTakenRewardScRsp
             {
-                NpcId = npcRewardReq.Okonlennkfb,
-                Retcode = (uint)RetcodeStatus.RetSucc
+                NpcId = npcRewardReq.NpcId,
+                Retcode = 0
             });
         }
 
         [Handler(CmdType.CmdGetFirstTalkByPerformanceNpcCsReq)]
         public static void OnGetFirstTalkByPerformanceNpcCsReq(NetSession session, int cmdId, object data)
         {
-            var npcPerformanceReq = data as Jknjlicadhe;
+            var npcPerformanceReq = data as GetFirstTalkByPerformanceNpcCsReq;
 
-            var response = new Kpbeklbbihd
+            var response = new GetFirstTalkByPerformanceNpcScRsp
             {
-                Retcode = (uint)RetcodeStatus.RetSucc
+                Retcode = 0
             };
 
-            foreach(uint id in npcPerformanceReq.Ffgeablhjmms)
+            foreach(uint id in npcPerformanceReq.FirstTalkIdLists)
             {
-                    response.Hhldcbegobcs.Add(new NpcMeetStatusInfo
+                    response.NpcMeetStatusLists.Add(new NpcMeetStatusInfo
                     {
-                        Jgndlkbohij = true,
-                        Okonlennkfb = id
+                        IsMeet = true,
+                        MeetId = id
                     });
                 
             }
