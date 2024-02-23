@@ -525,7 +525,7 @@ public partial class BattleRelic : global::ProtoBuf.IExtensible
     public uint MainAffixId { get; set; }
 
     [global::ProtoBuf.ProtoMember(4, Name = @"sub_affix_list")]
-    public global::System.Collections.Generic.List<RelicAffix> SubAffixLists { get; } = new global::System.Collections.Generic.List<RelicAffix>();
+    public global::System.Collections.Generic.List<RelicAffix> SubAffixLists { get; set; } = new global::System.Collections.Generic.List<RelicAffix>();
 
     [global::ProtoBuf.ProtoMember(5, Name = @"unique_id")]
     public uint UniqueId { get; set; }
@@ -621,7 +621,7 @@ public partial class BattleAvatar : global::ProtoBuf.IExtensible
     public global::System.Collections.Generic.List<AvatarSkillTree> SkilltreeLists { get; } = new global::System.Collections.Generic.List<AvatarSkillTree>();
 
     [global::ProtoBuf.ProtoMember(7, Name = @"equipment_list")]
-    public global::System.Collections.Generic.List<BattleEquipment> EquipmentLists { get; } = new global::System.Collections.Generic.List<BattleEquipment>();
+    public global::System.Collections.Generic.List<BattleEquipment> EquipmentLists { get; set; } = new global::System.Collections.Generic.List<BattleEquipment>();
 
     [global::ProtoBuf.ProtoMember(8, Name = @"hp")]
     public uint Hp { get; set; }
@@ -630,7 +630,7 @@ public partial class BattleAvatar : global::ProtoBuf.IExtensible
     public uint Promotion { get; set; }
 
     [global::ProtoBuf.ProtoMember(11, Name = @"relic_list")]
-    public global::System.Collections.Generic.List<BattleRelic> RelicLists { get; } = new global::System.Collections.Generic.List<BattleRelic>();
+    public global::System.Collections.Generic.List<BattleRelic> RelicLists { get; set; } = new global::System.Collections.Generic.List<BattleRelic>();
 
     [global::ProtoBuf.ProtoMember(12, Name = @"world_level")]
     public uint WorldLevel { get; set; }

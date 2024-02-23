@@ -1,15 +1,16 @@
 ﻿namespace FreeSR.Gateserver.Manager.Handlers
 {
+    using FreeSR.Gateserver.Manager.Enums;
     using FreeSR.Gateserver.Manager.Handlers.Core;
     using FreeSR.Gateserver.Network;
     using FreeSR.Proto;
 
     internal static class LineupReqGroup
     {
-        public static uint Avatar1 = 8001;
-        public static uint Avatar2 = 1308;
-        public static uint Avatar3 = 1304;
-        public static uint Avatar4 = 1301;
+        public static uint Avatar1 = (uint)AvatarEnum.Avatars.Acheron;
+        public static uint Avatar2 = (uint)AvatarEnum.Avatars.BlackSwan;
+        public static uint Avatar3 = (uint)AvatarEnum.Avatars.Sparkle;
+        public static uint Avatar4 = (uint)AvatarEnum.Avatars.FuXuan;
         [Handler(CmdType.CmdGetCurLineupDataCsReq)]
         public static void OnGetCurLineupDataCsReq(NetSession session, int cmdId, object _)
         {
@@ -35,7 +36,7 @@
                 {
                     AvatarType = AvatarType.AvatarFormalType,
                     Hp = 10000,
-                    Sp = new AmountInfo { CurAmount = 10000,MaxAmount = 10000},
+                    Sp = new AmountInfo { CurAmount = 3000,MaxAmount = 3000},
                     Satiety = 100,
                     Id = id,
                     Slot = (uint)response.Lineup.AvatarLists.Count
@@ -70,7 +71,7 @@
                 response.LineupLists[0].AvatarLists.Add(new LineupAvatar
                 {
                     AvatarType = AvatarType.AvatarFormalType,
-                    Sp = new AmountInfo { CurAmount = 10000, MaxAmount = 10000 },
+                    Sp = new AmountInfo { CurAmount = 3000, MaxAmount = 3000 },
                     Hp = 10000,
                     Satiety = 100,
                     Id = id,
@@ -165,7 +166,7 @@
                 response.Lineup.AvatarLists.Add(new LineupAvatar
                 {
                     AvatarType = AvatarType.AvatarFormalType,
-                    Sp = new AmountInfo { CurAmount = 10000, MaxAmount = 10000 },
+                    Sp = new AmountInfo { CurAmount = 3000, MaxAmount = 3000 },
                     Hp = 10000,
                     Satiety = 100,
                     Id = id,

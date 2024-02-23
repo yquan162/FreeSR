@@ -56,6 +56,7 @@
             }
             else
             {
+                if(cmdId != 1410)
                 s_log.Warn($"Can't find handler, cmdId: {cmdId}");
             }
         }

@@ -2,7 +2,11 @@
 using static FreeSR.Gateserver.Manager.Handlers.LineupReqGroup;
 using FreeSR.Gateserver.Network;
 using FreeSR.Proto;
-
+using static FreeSR.Gateserver.Manager.Enums.AffixEnum;
+using static FreeSR.Gateserver.Manager.Enums.AvatarEnum;
+using static FreeSR.Gateserver.Manager.Enums.LightConeEnum;
+using FreeSR.Gateserver.Manager.Enums;
+using FreeSR.Gateserver.Manager.Factory;
 namespace FreeSR.Gateserver.Manager.Handlers
 {
     internal static class BattleReqGroup
@@ -31,7 +35,7 @@ namespace FreeSR.Gateserver.Manager.Handlers
                         Id = id,
                         Hp = 10000,
                         Satiety = 100,
-                        Sp = new AmountInfo{CurAmount = 10000,MaxAmount = 10000},
+                        Sp = new AmountInfo{CurAmount = 3000,MaxAmount = 3000},
                         AvatarType = AvatarType.AvatarFormalType,
                         Slot = (uint)lineupInfo.AvatarLists.Count
                     });
@@ -117,13 +121,13 @@ namespace FreeSR.Gateserver.Manager.Handlers
                 { 1, new List<uint> { 3013010, 3012010, 3013010, 3001010 } },
                 { 2, new List<uint> { 8034010 } },
                 { 3, new List<uint> { 3014022 } },
+                { 4, new List<uint> { 3024011 } },
             };
 
             Dictionary<uint, uint> monsterLevels = new Dictionary<uint, uint>
             {
-                {1,70},{2,70},{3,60}
+                {1,92},{2,93},{3,92},{4,92}
             };
-
             //basic
             var battleInfo = new SceneBattleInfo
             {
@@ -131,24 +135,111 @@ namespace FreeSR.Gateserver.Manager.Handlers
                 LogicRandomSeed = 639771447,
                 WorldLevel = 6
             };
+            List<AvatarRelicContainer> containers = new List<AvatarRelicContainer>();
+            AvatarRelicContainer AcheronContain = new AvatarRelicContainer();
+            AvatarRelicContainer BSContain = new AvatarRelicContainer();
+            AvatarRelicContainer SprkContain = new AvatarRelicContainer();
+            AvatarRelicContainer FuContain = new AvatarRelicContainer();
+            AvatarRelicContainer defaultContain = new AvatarRelicContainer();
+            containers.Add(AcheronContain);
+            containers.Add(BSContain);
+            containers.Add(SprkContain);
+            containers.Add(FuContain);
+            containers.Add(defaultContain);
 
-            var testRelic = new BattleRelic
+            AcheronContain.putRelic(RelicFactory.craftRelic((uint)Relics.Pioneer_Head_5star, 20, 1, new Dictionary<uint, uint>
             {
-                Id = 61011,
-                Level = 999,
-                MainAffixId = 1,
-                SubAffixLists = {new RelicAffix
-                {
-                    AffixId = 4,
-                    Step = 999
-                } }
-            };
-
+                {(uint)Affixes.sub_CR, 50},
+                {(uint)Affixes.sub_CD, 60},
+                {(uint)Affixes.sub_SPD, 60},
+                {(uint)Affixes.sub_BE, 12}
+            }));
+            AcheronContain.putRelic(RelicFactory.craftRelic((uint)Planar.Taikiyan_Planar_5star, 20, 1, new Dictionary<uint, uint>
+            {
+                {(uint)Affixes.sub_HPPercent, 47},
+                {(uint)Affixes.sub_DEFPercent, 47},
+                {(uint)Affixes.sub_SPD, 0},
+                {(uint)Affixes.sub_BE, 1}
+            }));
+            AcheronContain.putRelic(RelicFactory.craftRelic((uint)Planar.Glamoth_Planar_5star, 20, 1, new Dictionary<uint, uint>
+            {
+                {(uint)Affixes.sub_EHR, 1},
+                {(uint)Affixes.sub_ATKPercent, 7},
+                {(uint)Affixes.sub_SPD, 0},
+                {(uint)Affixes.sub_BE, 1}
+            }));
+            AcheronContain.setEquipment(EquipmentFactory.craftEquipment((uint)LightCones.AlongthePassingShore, 80, 5));
+            BSContain.putRelic(RelicFactory.craftRelic((uint)Planar.IPC_Planar_5star, 15, 1, new Dictionary<uint, uint>
+            {
+                {(uint)Affixes.sub_EHR, 60},
+                {(uint)Affixes.sub_ATKPercent, 97},
+                {(uint)Affixes.sub_SPD, 50},
+                {(uint)Affixes.sub_DEFPercent, 12}
+            }));
+            BSContain.setEquipment(EquipmentFactory.craftEquipment((uint)LightCones.ReforgedRemembrance, 80, 5));
+            SprkContain.putRelic(RelicFactory.craftRelic((uint)Planar.Insumousu_Planar_5star, 15, 1, new Dictionary<uint, uint>
+            {
+                {(uint)Affixes.sub_CR, 12},
+                {(uint)Affixes.sub_CD, 60},
+                {(uint)Affixes.sub_SPD, 80},
+                {(uint)Affixes.sub_BE, 12}
+            }));
+            SprkContain.setEquipment(EquipmentFactory.craftEquipment((uint)LightCones.EarthlyEscapade, 80, 5));
+            FuContain.putRelic(RelicFactory.craftRelic((uint)Planar.Herta_Planar_5star, 15, 1, new Dictionary<uint, uint>
+            {
+                {(uint)Affixes.sub_HPPercent, 47},
+                {(uint)Affixes.sub_DEFPercent, 23},
+                {(uint)Affixes.sub_SPD, 40},
+                {(uint)Affixes.sub_ERES, 60}
+            }));
+            FuContain.setEquipment(EquipmentFactory.craftEquipment((uint)LightCones.SheAlreadyShutHerEyes, 80, 5));
+            foreach(var container in containers)
+            {
+                container.putRelic(RelicFactory.craftRelic((uint)Relics.Hunter_Shoe_5star, 15, 1, new Dictionary<uint, uint>
+            {
+                {(uint)Affixes.sub_EHR, 1},
+                {(uint)Affixes.sub_ATKPercent, 7},
+                {(uint)Affixes.sub_SPD, 0},
+                {(uint)Affixes.sub_BE, 1}
+            }));
+                container.putRelic(RelicFactory.craftRelic((uint)Planar.Glamoth_Rope_5star, 15, (uint)Affixes.main_RopeEnergy, new Dictionary<uint, uint>
+            {
+                {(uint)Affixes.sub_HPPercent, 47},
+                {(uint)Affixes.sub_DEFPercent, 47},
+                {(uint)Affixes.sub_SPD, 0},
+                {(uint)Affixes.sub_BE, 1}
+            }));
+            }
             //avatar
             List<uint> SkillIdEnds = new List<uint> { 1, 2, 3, 4, 7, 101, 102, 103, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210 };
             List<uint> characters = new List<uint> { Avatar1, Avatar2, Avatar3, Avatar4 };
+            List<BattleRelic> relics = new List<BattleRelic>();
             foreach (uint avatarId in characters)
             {
+                BattleEquipment equipment;
+                switch (avatarId)
+                {
+                    case (uint)Avatars.Acheron:
+                        equipment = AcheronContain.getEquipment();
+                        relics = AcheronContain.getRelicsAsList();
+                        break;
+                    case (uint)Avatars.BlackSwan:
+                        equipment = BSContain.getEquipment();
+                        relics = BSContain.getRelicsAsList();
+                        break;
+                    case (uint)Avatars.Sparkle:
+                        equipment = SprkContain.getEquipment();
+                        relics = SprkContain.getRelicsAsList();
+                        break;
+                    case (uint)Avatars.FuXuan:
+                        equipment = FuContain.getEquipment();
+                        relics = FuContain.getRelicsAsList();
+                        break;
+                    default:
+                        equipment = EquipmentFactory.craftEquipment((uint)LightCones.AlongthePassingShore, 80, 5);
+                        relics = defaultContain.getRelicsAsList();
+                        break;
+                }
                 var avatarData = new BattleAvatar
                 {
                     Id = avatarId,
@@ -158,15 +249,9 @@ namespace FreeSR.Gateserver.Manager.Handlers
                     Hp = 10000,
                     AvatarType = AvatarType.AvatarFormalType,
                     WorldLevel = 6,
-                    Sp = new AmountInfo { CurAmount = 10000, MaxAmount = 10000 },
-                    RelicLists = { testRelic },
-                    EquipmentLists = {new BattleEquipment
-                    {
-                        Id = 23006,
-                        Level = 80,
-                        Rank = 5,
-                        Promotion = 6
-                    } }
+                    Sp = new AmountInfo { CurAmount = 3000, MaxAmount = 3000 },
+                    RelicLists = relics,
+                    EquipmentLists = {equipment}
                 };
 
                 foreach (uint end in SkillIdEnds)

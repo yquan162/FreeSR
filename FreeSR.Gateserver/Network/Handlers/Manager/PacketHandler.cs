@@ -94,7 +94,7 @@
             {CmdType.CmdGetCurBattleInfoCsReq, CmdType.CmdGetCurBattleInfoScRsp},
             {CmdType.CmdGetCurSceneInfoCsReq, CmdType.CmdGetCurSceneInfoScRsp},
             {CmdType.CmdGetPhoneDataCsReq, CmdType.CmdGetPhoneDataScRsp},
-            {CmdType.CmdPlayerLoginFinishCsReq, CmdType.CmdPlayerLoginFinishScRsp}
+            {CmdType.CmdPlayerLoginFinishCsReq, CmdType.CmdPlayerLoginFinishScRsp},
         };
 
         [ProtoContract]

@@ -16,7 +16,7 @@
                 Retcode = 0,
                 Msg0 = "OK",
                 Ip = "127.0.0.1",
-                RegionName = "FreeSR",
+                RegionName = "localhost",
                 Port = 22301,
                 B1 = true,
                 B2 = true,
