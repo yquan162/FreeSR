@@ -24,6 +24,7 @@ namespace FreeSR.Gateserver.Manager.Enums
             sub_BE = 12,
             main_BodyHPP = 1,
             main_HandATK = 1,
+            main_HeadHP = 1,
             main_BodyATKP = 2,
             main_BodyDEFP = 3,
             main_BodyCR = 4,

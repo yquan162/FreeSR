@@ -1,13 +1,13 @@
-﻿using FreeSR.Gateserver.Manager.Handlers.Core;
-using static FreeSR.Gateserver.Manager.Handlers.LineupReqGroup;
+﻿using FreeSR.Gateserver.Manager.Enums;
+using FreeSR.Gateserver.Manager.Factory;
+using FreeSR.Gateserver.Manager.Handlers.Core;
 using FreeSR.Gateserver.Network;
 using FreeSR.Proto;
+using NLog;
 using static FreeSR.Gateserver.Manager.Enums.AffixEnum;
 using static FreeSR.Gateserver.Manager.Enums.AvatarEnum;
 using static FreeSR.Gateserver.Manager.Enums.LightConeEnum;
-using FreeSR.Gateserver.Manager.Enums;
-using FreeSR.Gateserver.Manager.Factory;
-using NLog;
+using static FreeSR.Gateserver.Manager.Handlers.LineupReqGroup;
 namespace FreeSR.Gateserver.Manager.Handlers
 {
     internal static class BattleReqGroup
@@ -585,22 +585,16 @@ namespace FreeSR.Gateserver.Manager.Handlers
                 LogicRandomSeed = 639771447,
                 WorldLevel = 6
             };
-            List<AvatarRelicContainer> containers = new List<AvatarRelicContainer>();
             AvatarRelicContainer AcheronContain = new AvatarRelicContainer();
             AvatarRelicContainer BSContain = new AvatarRelicContainer();
             AvatarRelicContainer SprkContain = new AvatarRelicContainer();
             AvatarRelicContainer FuContain = new AvatarRelicContainer();
             AvatarRelicContainer defaultContain = new AvatarRelicContainer();
-            containers.Add(AcheronContain);
-            containers.Add(BSContain);
-            containers.Add(SprkContain);
-            containers.Add(FuContain);
-            containers.Add(defaultContain);
             AcheronContain.setEquipment(EquipmentFactory.craftEquipment((uint)LightCones.AlongthePassingShore, 80, 1));
             BSContain.setEquipment(EquipmentFactory.craftEquipment((uint)LightCones.ReforgedRemembrance, 80, 1));
             SprkContain.setEquipment(EquipmentFactory.craftEquipment((uint)LightCones.EarthlyEscapade, 80, 1));
             FuContain.setEquipment(EquipmentFactory.craftEquipment((uint)LightCones.SheAlreadyShutHerEyes, 80, 1));
-            AcheronContain.putRelic(RelicFactory.craftRelic((uint)Relics.Pioneer_Head_5star, 15, (uint)Affixes.main_BodyHPP, new Dictionary<uint, uint>
+            AcheronContain.putRelic(RelicFactory.craftRelic((uint)Relics.Pioneer_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, uint>
             {
                 {(uint)Affixes.sub_ATK, 59},
                 {(uint)Affixes.sub_DEF, 16},
@@ -642,7 +636,7 @@ namespace FreeSR.Gateserver.Manager.Handlers
                 {(uint)Affixes.sub_CR, 15},
                 {(uint)Affixes.sub_CD, 12}
             }));
-            BSContain.putRelic(RelicFactory.craftRelic((uint)Relics.Prisoner_Head_5star, 15, (uint)Affixes.main_BodyHPP, new Dictionary<uint, uint>
+            BSContain.putRelic(RelicFactory.craftRelic((uint)Relics.Prisoner_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, uint>
             {
                 {(uint)Affixes.sub_SPD, 10},
                 {(uint)Affixes.sub_CR, 3},
@@ -684,7 +678,7 @@ namespace FreeSR.Gateserver.Manager.Handlers
                 {(uint)Affixes.sub_ERES, 5},
                 {(uint)Affixes.sub_BE, 17}
             }));
-            SprkContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Head_5star, 15, (uint)Affixes.main_BodyHPP, new Dictionary<uint, uint>
+            SprkContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, uint>
             {
                 {(uint)Affixes.sub_ATKPercent, 13},
                 {(uint)Affixes.sub_DEFPercent, 5},
@@ -726,7 +720,7 @@ namespace FreeSR.Gateserver.Manager.Handlers
                 {(uint)Affixes.sub_SPD, 11},
                 {(uint)Affixes.sub_BE, 6}
             }));
-            FuContain.putRelic(RelicFactory.craftRelic((uint)Relics.Guard_Head_5star, 15, (uint)Affixes.main_BodyHPP, new Dictionary<uint, uint>
+            FuContain.putRelic(RelicFactory.craftRelic((uint)Relics.Guard_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, uint>
             {
                 {(uint)Affixes.sub_ATK, 42},
                 {(uint)Affixes.sub_HPPercent, 12},
