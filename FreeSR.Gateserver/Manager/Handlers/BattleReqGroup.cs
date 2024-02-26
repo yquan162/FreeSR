@@ -101,6 +101,55 @@ namespace FreeSR.Gateserver.Manager.Handlers
                     }
                 });
             }
+            else if(request.Name == "return")
+            {
+                var lineupInfo = new LineupInfo
+                {
+                    ExtraLineupType = ExtraLineupType.LineupNone,
+                    Name = "Squad 1",
+                    Mp = 5,
+                    MaxMp = 5,
+                    LeaderSlot = 0
+                };
+                List<uint> characters = new List<uint> { Avatar1, Avatar2, Avatar3, Avatar4 };
+                foreach (uint id in characters)
+                {
+                    if (id == 0) continue;
+                    lineupInfo.AvatarLists.Add(new LineupAvatar
+                    {
+                        Id = id,
+                        Hp = 10000,
+                        Satiety = 100,
+                        Sp = new AmountInfo { CurAmount = 3000, MaxAmount = 3000 },
+                        AvatarType = AvatarType.AvatarFormalType,
+                        Slot = (uint)lineupInfo.AvatarLists.Count
+                    });
+                }
+
+                var sceneInfo = new SceneInfo
+                {
+                    GameModeType = 1,
+                    EntryId = 2032101,
+                    PlaneId = 20321,
+                    FloorId = 20321001,
+                };
+
+                session.Send(CmdType.CmdEnterSceneByServerScNotify, new EnterSceneByServerScNotify
+                {
+                    Scene = sceneInfo,
+                    Lineup = lineupInfo
+                });
+
+                session.Send(CmdType.CmdSceneEntityMoveScNotify, new SceneEntityMoveScNotify
+                {
+                    EntryId = 2032101,
+                    EntityId = 0,
+                    Motion = new MotionInfo
+                    {
+                    }
+                });
+
+            }
 
             session.Send(CmdType.CmdSetLineupNameScRsp, new SetLineupNameScRsp
             {
@@ -127,7 +176,7 @@ namespace FreeSR.Gateserver.Manager.Handlers
 
             Dictionary<uint, uint> monsterLevels = new Dictionary<uint, uint>
             {
-                {1,92},{2,93},{3,92},{4,92},{5,92}
+                {1,83},{2,83},{3,80},{4,80},{5,80}
             };
             //basic
             var battleInfo = new SceneBattleInfo
