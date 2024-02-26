@@ -7,15 +7,43 @@ using static FreeSR.Gateserver.Manager.Enums.AvatarEnum;
 using static FreeSR.Gateserver.Manager.Enums.LightConeEnum;
 using FreeSR.Gateserver.Manager.Enums;
 using FreeSR.Gateserver.Manager.Factory;
+using NLog;
 namespace FreeSR.Gateserver.Manager.Handlers
 {
     internal static class BattleReqGroup
     {
+        private static readonly Logger s_log = LogManager.GetCurrentClassLogger();
         [Handler(CmdType.CmdSetLineupNameCsReq)]
         public static void OnSetLineupNameCsReq(NetSession session, int cmdId, object data)
         {
             var request = data as SetLineupNameCsReq;
-            if(request.Name == "battle")
+            uint GlobalSceneId = 0;
+            bool isNum = uint.TryParse(request.Name, out GlobalSceneId);
+            var calaxInfoTest = new SceneEntityInfo
+            {
+                GroupId = 19,
+                InstId = 300001,
+                EntityId = 4194583,
+                Prop = new ScenePropInfo
+                {
+                    PropState = 1,
+                    PropId = 808
+                },
+                Motion = new MotionInfo
+                {
+                    Pos = new Vector
+                    {
+                        X = -570,
+                        Y = 19364,
+                        Z = 4480
+                    },
+                    Rot = new Vector
+                    {
+                        Y = 180000
+                    }
+                },
+            };
+            if (request.Name == "battle")
             {
                 
                 var lineupInfo = new LineupInfo
@@ -49,30 +77,7 @@ namespace FreeSR.Gateserver.Manager.Handlers
                     FloorId = 20101001
                 };
 
-                var calaxInfoTest = new SceneEntityInfo
-                {
-                    GroupId = 19,
-                    InstId = 300001,
-                    EntityId = 4194583,
-                    Prop = new ScenePropInfo
-                    {
-                        PropState = 1,
-                        PropId = 808
-                    },
-                    Motion = new MotionInfo
-                    {
-                        Pos = new Vector
-                        {
-                            X = -570,
-                            Y = 19364,
-                            Z = 4480
-                        },
-                        Rot = new Vector
-                        {
-                            Y = 180000
-                        }
-                    },
-                };
+              
 
                 sceneInfo.EntityLists.Add(calaxInfoTest);
 
@@ -329,7 +334,6 @@ namespace FreeSR.Gateserver.Manager.Handlers
                     PlaneId = 20312,
                     FloorId = 20312001,
                 };
-
                 session.Send(CmdType.CmdEnterSceneByServerScNotify, new EnterSceneByServerScNotify
                 {
                     Scene = sceneInfo,
@@ -395,6 +399,55 @@ namespace FreeSR.Gateserver.Manager.Handlers
                 });
 
             }
+            else if (request.Name == "horizon")
+            {
+                var lineupInfo = new LineupInfo
+                {
+                    ExtraLineupType = ExtraLineupType.LineupNone,
+                    Name = "Squad 1",
+                    Mp = 5,
+                    MaxMp = 5,
+                    LeaderSlot = 0
+                };
+                List<uint> characters = new List<uint> { Avatar1, Avatar2, Avatar3, Avatar4 };
+                foreach (uint id in characters)
+                {
+                    if (id == 0) continue;
+                    lineupInfo.AvatarLists.Add(new LineupAvatar
+                    {
+                        Id = id,
+                        Hp = 10000,
+                        Satiety = 100,
+                        Sp = new AmountInfo { CurAmount = 3000, MaxAmount = 3000 },
+                        AvatarType = AvatarType.AvatarFormalType,
+                        Slot = (uint)lineupInfo.AvatarLists.Count
+                    });
+                }
+
+                var sceneInfo = new SceneInfo
+                {
+                    GameModeType = 1,
+                    EntryId = 2032301,
+                    PlaneId = 20323,
+                    FloorId = 20323001,
+                };
+
+                session.Send(CmdType.CmdEnterSceneByServerScNotify, new EnterSceneByServerScNotify
+                {
+                    Scene = sceneInfo,
+                    Lineup = lineupInfo
+                });
+
+                session.Send(CmdType.CmdSceneEntityMoveScNotify, new SceneEntityMoveScNotify
+                {
+                    EntryId = 2032301,
+                    EntityId = 0,
+                    Motion = new MotionInfo
+                    {
+                    }
+                });
+
+            }
             else if (request.Name == "dewlight")
             {
                 var lineupInfo = new LineupInfo
@@ -443,6 +496,58 @@ namespace FreeSR.Gateserver.Manager.Handlers
                     }
                 });
 
+            }
+            else
+            {
+                if (isNum == true)
+                {
+                    var lineupInfo = new LineupInfo
+                    {
+                        ExtraLineupType = ExtraLineupType.LineupNone,
+                        Name = "Squad 1",
+                        Mp = 5,
+                        MaxMp = 5,
+                        LeaderSlot = 0
+                    };
+                    List<uint> characters = new List<uint> { Avatar1, Avatar2, Avatar3, Avatar4 };
+                    foreach (uint id in characters)
+                    {
+                        if (id == 0) continue;
+                        lineupInfo.AvatarLists.Add(new LineupAvatar
+                        {
+                            Id = id,
+                            Hp = 10000,
+                            Satiety = 100,
+                            Sp = new AmountInfo { CurAmount = 3000, MaxAmount = 3000 },
+                            AvatarType = AvatarType.AvatarFormalType,
+                            Slot = (uint)lineupInfo.AvatarLists.Count
+                        });
+                    }
+
+                    var sceneInfo = new SceneInfo
+                    {
+                        GameModeType = 1,
+                        EntryId = GlobalSceneId * 100 + 1,
+                        PlaneId = GlobalSceneId,
+                        FloorId = GlobalSceneId * 1000 + 1,
+                    };
+
+                    session.Send(CmdType.CmdEnterSceneByServerScNotify, new EnterSceneByServerScNotify
+                    {
+                        Scene = sceneInfo,
+                        Lineup = lineupInfo
+                    });
+
+                    session.Send(CmdType.CmdSceneEntityMoveScNotify, new SceneEntityMoveScNotify
+                    {
+                        EntryId = GlobalSceneId * 100 + 1,
+                        EntityId = 0,
+                        Motion = new MotionInfo
+                        {
+                        }
+                    });
+
+                }
             }
 
 
@@ -751,6 +856,7 @@ namespace FreeSR.Gateserver.Manager.Handlers
                 }
                 battleInfo.MonsterWaveLists.Add(monsterInfo);
             }
+            s_log.Info($"CocoonId = {request.CocoonId}, PropEntityId = {request.PropEntityId}");
 
             var response = new StartCocoonStageScRsp
             {

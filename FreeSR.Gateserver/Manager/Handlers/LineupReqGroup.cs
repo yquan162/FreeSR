@@ -3,16 +3,17 @@
     using FreeSR.Gateserver.Manager.Enums;
     using FreeSR.Gateserver.Manager.Handlers.Core;
     using FreeSR.Gateserver.Network;
+    using static FreeSR.Gateserver.Manager.Enums.AvatarEnum;
     using FreeSR.Proto;
 
     internal static class LineupReqGroup
     {
-        public static uint Avatar1 = (uint)AvatarEnum.Avatars.Acheron;
-        public static uint Avatar2 = (uint)AvatarEnum.Avatars.BlackSwan;
-        public static uint Avatar3 = (uint)AvatarEnum.Avatars.Sparkle;
-        public static uint Avatar4 = (uint)AvatarEnum.Avatars.FuXuan;
+        public static uint Avatar1 = (uint)Avatars.Acheron;
+        public static uint Avatar2 = (uint)Avatars.BlackSwan;
+        public static uint Avatar3 = (uint)Avatars.Sparkle;
+        public static uint Avatar4 = (uint)Avatars.FuXuan;
         [Handler(CmdType.CmdGetCurLineupDataCsReq)]
-        public static void OnGetCurLineupDataCsReq(NetSession session, int cmdId, object _)
+        public static void OnGetCurLineupDataCsReq(NetSession session, int cmdId, object data)
         {
             var response = new GetCurLineupDataScRsp
             {
