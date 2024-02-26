@@ -95,6 +95,7 @@
             {CmdType.CmdGetCurSceneInfoCsReq, CmdType.CmdGetCurSceneInfoScRsp},
             {CmdType.CmdGetPhoneDataCsReq, CmdType.CmdGetPhoneDataScRsp},
             {CmdType.CmdPlayerLoginFinishCsReq, CmdType.CmdPlayerLoginFinishScRsp},
+            {CmdType.CmdSceneEntityMoveCsReq, CmdType.CmdSceneEntityMoveScRsp}
         };
 
         [ProtoContract]
