@@ -16,36 +16,23 @@ namespace FreeSR.Gateserver.Manager.Handlers
         [Handler(CmdType.CmdSetLineupNameCsReq)]
         public static void OnSetLineupNameCsReq(NetSession session, int cmdId, object data)
         {
+            Dictionary<string, uint> penaconyScenes = new Dictionary<string, uint>() {
+                {"return", 20321},
+                {"golden", 10301},
+                {"reverie", 10305},
+                {"battle", 20101},
+                {"dreamsedge", 20313},
+                {"childsdream", 20312},
+                {"reveriedream",20311},
+                {"horizon", 20323},
+                {"dewlight", 20322},
+            };
             var request = data as SetLineupNameCsReq;
+            bool isBattle = (request.Name == "battle");
             uint GlobalSceneId = 0;
             bool isNum = uint.TryParse(request.Name, out GlobalSceneId);
-            var calaxInfoTest = new SceneEntityInfo
+            if (isNum == true)
             {
-                GroupId = 19,
-                InstId = 300001,
-                EntityId = 4194583,
-                Prop = new ScenePropInfo
-                {
-                    PropState = 1,
-                    PropId = 808
-                },
-                Motion = new MotionInfo
-                {
-                    Pos = new Vector
-                    {
-                        X = -570,
-                        Y = 19364,
-                        Z = 4480
-                    },
-                    Rot = new Vector
-                    {
-                        Y = 180000
-                    }
-                },
-            };
-            if (request.Name == "battle")
-            {
-                
                 var lineupInfo = new LineupInfo
                 {
                     ExtraLineupType = ExtraLineupType.LineupNone,
@@ -63,7 +50,7 @@ namespace FreeSR.Gateserver.Manager.Handlers
                         Id = id,
                         Hp = 10000,
                         Satiety = 100,
-                        Sp = new AmountInfo{CurAmount = 3000,MaxAmount = 3000},
+                        Sp = new AmountInfo { CurAmount = 3000, MaxAmount = 3000 },
                         AvatarType = AvatarType.AvatarFormalType,
                         Slot = (uint)lineupInfo.AvatarLists.Count
                     });
@@ -71,15 +58,11 @@ namespace FreeSR.Gateserver.Manager.Handlers
 
                 var sceneInfo = new SceneInfo
                 {
-                    GameModeType = 2,
-                    EntryId = 2010101,
-                    PlaneId = 20101,
-                    FloorId = 20101001
+                    GameModeType = 1,
+                    EntryId = GlobalSceneId * 100 + 1,
+                    PlaneId = GlobalSceneId,
+                    FloorId = GlobalSceneId * 1000 + 1,
                 };
-
-              
-
-                sceneInfo.EntityLists.Add(calaxInfoTest);
 
                 session.Send(CmdType.CmdEnterSceneByServerScNotify, new EnterSceneByServerScNotify
                 {
@@ -89,9 +72,86 @@ namespace FreeSR.Gateserver.Manager.Handlers
 
                 session.Send(CmdType.CmdSceneEntityMoveScNotify, new SceneEntityMoveScNotify
                 {
-                    EntryId = 2010101,
+                    EntryId = GlobalSceneId * 100 + 1,
                     EntityId = 0,
                     Motion = new MotionInfo
+                    {
+                    }
+                });
+
+            }
+            else
+            {
+                uint localScene = penaconyScenes.ContainsKey(request.Name) ? penaconyScenes[request.Name] : default;
+                var lineupInfo = new LineupInfo
+                {
+                    ExtraLineupType = ExtraLineupType.LineupNone,
+                    Name = "Squad 1",
+                    Mp = 5,
+                    MaxMp = 5,
+                    LeaderSlot = 0
+                };
+                List<uint> characters = new List<uint> { Avatar1, Avatar2, Avatar3, Avatar4 };
+                foreach (uint id in characters)
+                {
+                    if (id == 0) continue;
+                    lineupInfo.AvatarLists.Add(new LineupAvatar
+                    {
+                        Id = id,
+                        Hp = 10000,
+                        Satiety = 100,
+                        Sp = new AmountInfo { CurAmount = 3000, MaxAmount = 3000 },
+                        AvatarType = AvatarType.AvatarFormalType,
+                        Slot = (uint)lineupInfo.AvatarLists.Count
+                    });
+                }
+                var sceneInfo = new SceneInfo
+                {
+                    GameModeType = (isBattle) ? (uint)2 : (uint)1,
+                    EntryId = localScene*100+1,
+                    PlaneId = localScene,
+                    FloorId = localScene*1000+1,
+                };
+                SceneEntityInfo calaxInfoTest = null;
+                if (isBattle)
+                {
+                    calaxInfoTest = new SceneEntityInfo
+                    {
+                        GroupId = 19,
+                        InstId = 300001,
+                        EntityId = 4194583,
+                        Prop = new ScenePropInfo
+                        {
+                            PropState = 1,
+                            PropId = 808
+                        },
+                        Motion = new MotionInfo
+                        {
+                            Pos = new Vector
+                            {
+                                X = -570,
+                                Y = 19364,
+                                Z = 4480
+                            },
+                            Rot = new Vector
+                            {
+                                Y = 180000
+                            }
+                        },
+                    };
+                    sceneInfo.EntityLists.Add(calaxInfoTest);
+                }
+                session.Send(CmdType.CmdEnterSceneByServerScNotify, new EnterSceneByServerScNotify
+                {
+                    Scene = sceneInfo,
+                    Lineup = lineupInfo
+                });
+
+                session.Send(CmdType.CmdSceneEntityMoveScNotify, new SceneEntityMoveScNotify
+                {
+                    EntryId = localScene*100+1,
+                    EntityId = 0,
+                    Motion = (isBattle) ? new MotionInfo
                     {
                         Pos = new Vector
                         {
@@ -103,451 +163,10 @@ namespace FreeSR.Gateserver.Manager.Handlers
                         {
                             Y = 180000
                         }
-                    }
-                });
-            }
-            else if(request.Name == "return")
-            {
-                var lineupInfo = new LineupInfo
-                {
-                    ExtraLineupType = ExtraLineupType.LineupNone,
-                    Name = "Squad 1",
-                    Mp = 5,
-                    MaxMp = 5,
-                    LeaderSlot = 0
-                };
-                List<uint> characters = new List<uint> { Avatar1, Avatar2, Avatar3, Avatar4 };
-                foreach (uint id in characters)
-                {
-                    if (id == 0) continue;
-                    lineupInfo.AvatarLists.Add(new LineupAvatar
-                    {
-                        Id = id,
-                        Hp = 10000,
-                        Satiety = 100,
-                        Sp = new AmountInfo { CurAmount = 3000, MaxAmount = 3000 },
-                        AvatarType = AvatarType.AvatarFormalType,
-                        Slot = (uint)lineupInfo.AvatarLists.Count
-                    });
-                }
-
-                var sceneInfo = new SceneInfo
-                {
-                    GameModeType = 1,
-                    EntryId = 2032101,
-                    PlaneId = 20321,
-                    FloorId = 20321001,
-                };
-
-                session.Send(CmdType.CmdEnterSceneByServerScNotify, new EnterSceneByServerScNotify
-                {
-                    Scene = sceneInfo,
-                    Lineup = lineupInfo
-                });
-
-                session.Send(CmdType.CmdSceneEntityMoveScNotify, new SceneEntityMoveScNotify
-                {
-                    EntryId = 2032101,
-                    EntityId = 0,
-                    Motion = new MotionInfo
+                    } : new MotionInfo
                     {
                     }
                 });
-
-            }
-            else if (request.Name == "golden")
-            {
-                var lineupInfo = new LineupInfo
-                {
-                    ExtraLineupType = ExtraLineupType.LineupNone,
-                    Name = "Squad 1",
-                    Mp = 5,
-                    MaxMp = 5,
-                    LeaderSlot = 0
-                };
-                List<uint> characters = new List<uint> { Avatar1, Avatar2, Avatar3, Avatar4 };
-                foreach (uint id in characters)
-                {
-                    if (id == 0) continue;
-                    lineupInfo.AvatarLists.Add(new LineupAvatar
-                    {
-                        Id = id,
-                        Hp = 10000,
-                        Satiety = 100,
-                        Sp = new AmountInfo { CurAmount = 3000, MaxAmount = 3000 },
-                        AvatarType = AvatarType.AvatarFormalType,
-                        Slot = (uint)lineupInfo.AvatarLists.Count
-                    });
-                }
-
-                var sceneInfo = new SceneInfo
-                {
-                    GameModeType = 1,
-                    EntryId = 1030101,
-                    PlaneId = 10301,
-                    FloorId = 10301001,
-                };
-
-                session.Send(CmdType.CmdEnterSceneByServerScNotify, new EnterSceneByServerScNotify
-                {
-                    Scene = sceneInfo,
-                    Lineup = lineupInfo
-                });
-
-                session.Send(CmdType.CmdSceneEntityMoveScNotify, new SceneEntityMoveScNotify
-                {
-                    EntryId = 1030101,
-                    EntityId = 0,
-                    Motion = new MotionInfo
-                    {
-                    }
-                });
-
-            }
-            else if (request.Name == "reverie")
-            {
-                var lineupInfo = new LineupInfo
-                {
-                    ExtraLineupType = ExtraLineupType.LineupNone,
-                    Name = "Squad 1",
-                    Mp = 5,
-                    MaxMp = 5,
-                    LeaderSlot = 0
-                };
-                List<uint> characters = new List<uint> { Avatar1, Avatar2, Avatar3, Avatar4 };
-                foreach (uint id in characters)
-                {
-                    if (id == 0) continue;
-                    lineupInfo.AvatarLists.Add(new LineupAvatar
-                    {
-                        Id = id,
-                        Hp = 10000,
-                        Satiety = 100,
-                        Sp = new AmountInfo { CurAmount = 3000, MaxAmount = 3000 },
-                        AvatarType = AvatarType.AvatarFormalType,
-                        Slot = (uint)lineupInfo.AvatarLists.Count
-                    });
-                }
-
-                var sceneInfo = new SceneInfo
-                {
-                    GameModeType = 1,
-                    EntryId = 1030501,
-                    PlaneId = 10305,
-                    FloorId = 10305001,
-                };
-
-                session.Send(CmdType.CmdEnterSceneByServerScNotify, new EnterSceneByServerScNotify
-                {
-                    Scene = sceneInfo,
-                    Lineup = lineupInfo
-                });
-
-                session.Send(CmdType.CmdSceneEntityMoveScNotify, new SceneEntityMoveScNotify
-                {
-                    EntryId = 1030501,
-                    EntityId = 0,
-                    Motion = new MotionInfo
-                    {
-                    }
-                });
-
-            }
-            else if (request.Name == "dreamsedge")
-            {
-                var lineupInfo = new LineupInfo
-                {
-                    ExtraLineupType = ExtraLineupType.LineupNone,
-                    Name = "Squad 1",
-                    Mp = 5,
-                    MaxMp = 5,
-                    LeaderSlot = 0
-                };
-                List<uint> characters = new List<uint> { Avatar1, Avatar2, Avatar3, Avatar4 };
-                foreach (uint id in characters)
-                {
-                    if (id == 0) continue;
-                    lineupInfo.AvatarLists.Add(new LineupAvatar
-                    {
-                        Id = id,
-                        Hp = 10000,
-                        Satiety = 100,
-                        Sp = new AmountInfo { CurAmount = 3000, MaxAmount = 3000 },
-                        AvatarType = AvatarType.AvatarFormalType,
-                        Slot = (uint)lineupInfo.AvatarLists.Count
-                    });
-                }
-
-                var sceneInfo = new SceneInfo
-                {
-                    GameModeType = 1,
-                    EntryId = 2031301,
-                    PlaneId = 20313,
-                    FloorId = 20313001,
-                };
-
-                session.Send(CmdType.CmdEnterSceneByServerScNotify, new EnterSceneByServerScNotify
-                {
-                    Scene = sceneInfo,
-                    Lineup = lineupInfo
-                });
-
-                session.Send(CmdType.CmdSceneEntityMoveScNotify, new SceneEntityMoveScNotify
-                {
-                    EntryId = 2031301,
-                    EntityId = 0,
-                    Motion = new MotionInfo
-                    {
-                    }
-                });
-
-            }
-            else if (request.Name == "childsdream")
-            {
-                var lineupInfo = new LineupInfo
-                {
-                    ExtraLineupType = ExtraLineupType.LineupNone,
-                    Name = "Squad 1",
-                    Mp = 5,
-                    MaxMp = 5,
-                    LeaderSlot = 0
-                };
-                List<uint> characters = new List<uint> { Avatar1, Avatar2, Avatar3, Avatar4 };
-                foreach (uint id in characters)
-                {
-                    if (id == 0) continue;
-                    lineupInfo.AvatarLists.Add(new LineupAvatar
-                    {
-                        Id = id,
-                        Hp = 10000,
-                        Satiety = 100,
-                        Sp = new AmountInfo { CurAmount = 3000, MaxAmount = 3000 },
-                        AvatarType = AvatarType.AvatarFormalType,
-                        Slot = (uint)lineupInfo.AvatarLists.Count
-                    });
-                }
-
-                var sceneInfo = new SceneInfo
-                {
-                    GameModeType = 1,
-                    EntryId = 2031201,
-                    PlaneId = 20312,
-                    FloorId = 20312001,
-                };
-                session.Send(CmdType.CmdEnterSceneByServerScNotify, new EnterSceneByServerScNotify
-                {
-                    Scene = sceneInfo,
-                    Lineup = lineupInfo
-                });
-
-                session.Send(CmdType.CmdSceneEntityMoveScNotify, new SceneEntityMoveScNotify
-                {
-                    EntryId = 2031201,
-                    EntityId = 0,
-                    Motion = new MotionInfo
-                    {
-                    }
-                });
-
-            }
-            else if (request.Name == "reveriedream")
-            {
-                var lineupInfo = new LineupInfo
-                {
-                    ExtraLineupType = ExtraLineupType.LineupNone,
-                    Name = "Squad 1",
-                    Mp = 5,
-                    MaxMp = 5,
-                    LeaderSlot = 0
-                };
-                List<uint> characters = new List<uint> { Avatar1, Avatar2, Avatar3, Avatar4 };
-                foreach (uint id in characters)
-                {
-                    if (id == 0) continue;
-                    lineupInfo.AvatarLists.Add(new LineupAvatar
-                    {
-                        Id = id,
-                        Hp = 10000,
-                        Satiety = 100,
-                        Sp = new AmountInfo { CurAmount = 3000, MaxAmount = 3000 },
-                        AvatarType = AvatarType.AvatarFormalType,
-                        Slot = (uint)lineupInfo.AvatarLists.Count
-                    });
-                }
-
-                var sceneInfo = new SceneInfo
-                {
-                    GameModeType = 1,
-                    EntryId = 2031101,
-                    PlaneId = 20311,
-                    FloorId = 20311001,
-                };
-
-                session.Send(CmdType.CmdEnterSceneByServerScNotify, new EnterSceneByServerScNotify
-                {
-                    Scene = sceneInfo,
-                    Lineup = lineupInfo
-                });
-
-                session.Send(CmdType.CmdSceneEntityMoveScNotify, new SceneEntityMoveScNotify
-                {
-                    EntryId = 2031101,
-                    EntityId = 0,
-                    Motion = new MotionInfo
-                    {
-                    }
-                });
-
-            }
-            else if (request.Name == "horizon")
-            {
-                var lineupInfo = new LineupInfo
-                {
-                    ExtraLineupType = ExtraLineupType.LineupNone,
-                    Name = "Squad 1",
-                    Mp = 5,
-                    MaxMp = 5,
-                    LeaderSlot = 0
-                };
-                List<uint> characters = new List<uint> { Avatar1, Avatar2, Avatar3, Avatar4 };
-                foreach (uint id in characters)
-                {
-                    if (id == 0) continue;
-                    lineupInfo.AvatarLists.Add(new LineupAvatar
-                    {
-                        Id = id,
-                        Hp = 10000,
-                        Satiety = 100,
-                        Sp = new AmountInfo { CurAmount = 3000, MaxAmount = 3000 },
-                        AvatarType = AvatarType.AvatarFormalType,
-                        Slot = (uint)lineupInfo.AvatarLists.Count
-                    });
-                }
-
-                var sceneInfo = new SceneInfo
-                {
-                    GameModeType = 1,
-                    EntryId = 2032301,
-                    PlaneId = 20323,
-                    FloorId = 20323001,
-                };
-
-                session.Send(CmdType.CmdEnterSceneByServerScNotify, new EnterSceneByServerScNotify
-                {
-                    Scene = sceneInfo,
-                    Lineup = lineupInfo
-                });
-
-                session.Send(CmdType.CmdSceneEntityMoveScNotify, new SceneEntityMoveScNotify
-                {
-                    EntryId = 2032301,
-                    EntityId = 0,
-                    Motion = new MotionInfo
-                    {
-                    }
-                });
-
-            }
-            else if (request.Name == "dewlight")
-            {
-                var lineupInfo = new LineupInfo
-                {
-                    ExtraLineupType = ExtraLineupType.LineupNone,
-                    Name = "Squad 1",
-                    Mp = 5,
-                    MaxMp = 5,
-                    LeaderSlot = 0
-                };
-                List<uint> characters = new List<uint> { Avatar1, Avatar2, Avatar3, Avatar4 };
-                foreach (uint id in characters)
-                {
-                    if (id == 0) continue;
-                    lineupInfo.AvatarLists.Add(new LineupAvatar
-                    {
-                        Id = id,
-                        Hp = 10000,
-                        Satiety = 100,
-                        Sp = new AmountInfo { CurAmount = 3000, MaxAmount = 3000 },
-                        AvatarType = AvatarType.AvatarFormalType,
-                        Slot = (uint)lineupInfo.AvatarLists.Count
-                    });
-                }
-
-                var sceneInfo = new SceneInfo
-                {
-                    GameModeType = 1,
-                    EntryId = 2032201,
-                    PlaneId = 20322,
-                    FloorId = 20322001,
-                };
-
-                session.Send(CmdType.CmdEnterSceneByServerScNotify, new EnterSceneByServerScNotify
-                {
-                    Scene = sceneInfo,
-                    Lineup = lineupInfo
-                });
-
-                session.Send(CmdType.CmdSceneEntityMoveScNotify, new SceneEntityMoveScNotify
-                {
-                    EntryId = 2032201,
-                    EntityId = 0,
-                    Motion = new MotionInfo
-                    {
-                    }
-                });
-
-            }
-            else
-            {
-                if (isNum == true)
-                {
-                    var lineupInfo = new LineupInfo
-                    {
-                        ExtraLineupType = ExtraLineupType.LineupNone,
-                        Name = "Squad 1",
-                        Mp = 5,
-                        MaxMp = 5,
-                        LeaderSlot = 0
-                    };
-                    List<uint> characters = new List<uint> { Avatar1, Avatar2, Avatar3, Avatar4 };
-                    foreach (uint id in characters)
-                    {
-                        if (id == 0) continue;
-                        lineupInfo.AvatarLists.Add(new LineupAvatar
-                        {
-                            Id = id,
-                            Hp = 10000,
-                            Satiety = 100,
-                            Sp = new AmountInfo { CurAmount = 3000, MaxAmount = 3000 },
-                            AvatarType = AvatarType.AvatarFormalType,
-                            Slot = (uint)lineupInfo.AvatarLists.Count
-                        });
-                    }
-
-                    var sceneInfo = new SceneInfo
-                    {
-                        GameModeType = 1,
-                        EntryId = GlobalSceneId * 100 + 1,
-                        PlaneId = GlobalSceneId,
-                        FloorId = GlobalSceneId * 1000 + 1,
-                    };
-
-                    session.Send(CmdType.CmdEnterSceneByServerScNotify, new EnterSceneByServerScNotify
-                    {
-                        Scene = sceneInfo,
-                        Lineup = lineupInfo
-                    });
-
-                    session.Send(CmdType.CmdSceneEntityMoveScNotify, new SceneEntityMoveScNotify
-                    {
-                        EntryId = GlobalSceneId * 100 + 1,
-                        EntityId = 0,
-                        Motion = new MotionInfo
-                        {
-                        }
-                    });
-
-                }
             }
 
 
@@ -581,7 +200,7 @@ namespace FreeSR.Gateserver.Manager.Handlers
             //basic
             var battleInfo = new SceneBattleInfo
             {
-                StageId = 201012311,
+                StageId = 4121226,
                 LogicRandomSeed = 639771447,
                 WorldLevel = 6
             };
@@ -589,11 +208,13 @@ namespace FreeSR.Gateserver.Manager.Handlers
             AvatarRelicContainer BSContain = new AvatarRelicContainer();
             AvatarRelicContainer SprkContain = new AvatarRelicContainer();
             AvatarRelicContainer FuContain = new AvatarRelicContainer();
+            AvatarRelicContainer AventurineContain = new AvatarRelicContainer();
             AvatarRelicContainer defaultContain = new AvatarRelicContainer();
             AcheronContain.setEquipment(EquipmentFactory.craftEquipment((uint)LightCones.AlongthePassingShore, 80, 1));
             BSContain.setEquipment(EquipmentFactory.craftEquipment((uint)LightCones.ReforgedRemembrance, 80, 1));
             SprkContain.setEquipment(EquipmentFactory.craftEquipment((uint)LightCones.EarthlyEscapade, 80, 1));
             FuContain.setEquipment(EquipmentFactory.craftEquipment((uint)LightCones.SheAlreadyShutHerEyes, 80, 1));
+            AventurineContain.setEquipment(EquipmentFactory.craftEquipment((uint)LightCones.InherentlyUnjustDestiny, 80, 1));
             AcheronContain.putRelic(RelicFactory.craftRelic((uint)Relics.Pioneer_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, uint>
             {
                 {(uint)Affixes.sub_ATK, 59},
@@ -762,6 +383,49 @@ namespace FreeSR.Gateserver.Manager.Handlers
                 {(uint)Affixes.sub_BE, 12},
                 {(uint)Affixes.sub_ERES, 12}
             }));
+            AventurineContain.putRelic(RelicFactory.craftRelic((uint)Relics.Grand_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, uint>
+            {
+                {(uint)Affixes.sub_ATK, 38},
+                {(uint)Affixes.sub_SPD, 3},
+                {(uint)Affixes.sub_CR, 3},
+                {(uint)Affixes.sub_CD, 23}
+            }));
+            AventurineContain.putRelic(RelicFactory.craftRelic((uint)Relics.Knight_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, uint>
+            {
+                {(uint)Affixes.sub_HPPercent, 8},
+                {(uint)Affixes.sub_DEFPercent, 10},
+                {(uint)Affixes.sub_CR, 3},
+                {(uint)Affixes.sub_CD, 25}
+            }));
+            AventurineContain.putRelic(RelicFactory.craftRelic((uint)Relics.Knight_Body_5star, 15, (uint)Affixes.main_BodyCD, new Dictionary<uint, uint>
+            {
+                {(uint)Affixes.sub_HPPercent, 8},
+                {(uint)Affixes.sub_DEFPercent, 10},
+                {(uint)Affixes.sub_CR, 3},
+                {(uint)Affixes.sub_EHR, 12}
+            }));
+            AventurineContain.putRelic(RelicFactory.craftRelic((uint)Relics.Grand_Shoe_5star, 15, (uint)Affixes.main_ShoesSPD, new Dictionary<uint, uint>
+            {
+                {(uint)Affixes.sub_HP, 80},
+                {(uint)Affixes.sub_DEF, 19},
+                {(uint)Affixes.sub_CR, 10},
+                {(uint)Affixes.sub_CD, 11}
+            }));
+            AventurineContain.putRelic(RelicFactory.craftRelic((uint)Planar.Salsotto_Planar_5star, 15, (uint)Affixes.main_PlanarDEFP, new Dictionary<uint, uint>
+            {
+                {(uint)Affixes.sub_HPPercent, 5},
+                {(uint)Affixes.sub_ATKPercent, 17},
+                {(uint)Affixes.sub_CD, 7},
+                {(uint)Affixes.sub_EHR, 9}
+            }));
+            AventurineContain.putRelic(RelicFactory.craftRelic((uint)Planar.Salsotto_Rope_5star, 15, (uint)Affixes.main_RopeDEFP, new Dictionary<uint, uint>
+            {
+                {(uint)Affixes.sub_HP, 42},
+                {(uint)Affixes.sub_DEF, 16},
+                {(uint)Affixes.sub_CD, 24},
+                {(uint)Affixes.sub_EHR, 8}
+            }));
+
 
             //avatar
             List<uint> SkillIdEnds = new List<uint> { 1, 2, 3, 4, 7, 101, 102, 103, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210 };
@@ -787,6 +451,10 @@ namespace FreeSR.Gateserver.Manager.Handlers
                     case (uint)Avatars.FuXuan:
                         equipment = FuContain.getEquipment();
                         relics = FuContain.getRelicsAsList();
+                        break;
+                    case (uint)Avatars.Aventurine:
+                        equipment = AventurineContain.getEquipment();
+                        relics = AventurineContain.getRelicsAsList();
                         break;
                     default:
                         equipment = EquipmentFactory.craftEquipment((uint)LightCones.AlongthePassingShore, 80, 1);
