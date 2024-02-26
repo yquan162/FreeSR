@@ -28,7 +28,7 @@
                     Exp = 0,
                     Level = 80,
                     Promotion = 6,
-                    Rank = 6,
+                    Rank = 0,
                     EquipmentUniqueId = 0
                 };
                 List<uint> SkillIdEnds = new List<uint> { 1, 2, 3, 4, 7, 101, 102, 103, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210 };

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using NLog;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -9,9 +10,12 @@ namespace FreeSR.Gateserver.Manager.Factory
 {
     internal class RelicFactory
     {
+        private static readonly Logger s_log = LogManager.GetCurrentClassLogger();
         public static BattleRelic craftRelic(uint relicId, uint level, uint mainAffix, Dictionary<uint, uint> subAffixData)    //<subAffixId, Step/Percentage>
         {
+            s_log.Info($"Creating relic with id: {relicId}");
             List<RelicAffix> subAffixes = new List<RelicAffix>();
+            uint stepsFinal = 0;
             float stepValue;
             if (subAffixData.Count > 4)
             {
@@ -20,18 +24,21 @@ namespace FreeSR.Gateserver.Manager.Factory
                     Id = relicId,
                     Level = level,
                     MainAffixId = mainAffix,
-                    SubAffixLists = subAffixes.GetRange(0, 4)
+                    SubAffixLists = subAffixes.GetRange(0, 3)
                 };
             }
             else
             {
                 foreach (var affixKV in subAffixData)
                 {
+                    stepsFinal = (uint)calculateSteps(affixKV.Value, affixKV.Key);
                     subAffixes.Add(new RelicAffix
                     {
                         AffixId = affixKV.Key,
-                        Step = (uint)calculateSteps(affixKV.Value),
+                        Step = stepsFinal,
                     });
+                    s_log.Info($"Adding affix {affixKV.Key} with step {stepsFinal}");
+
                 }
                 return new BattleRelic
                 {
@@ -48,13 +55,13 @@ namespace FreeSR.Gateserver.Manager.Factory
 
             return new BattleRelic { };
         }
-        public static int calculateSteps(uint percentage)
+        public static int calculateSteps(uint percentage, uint subAffix)
         {
             float stepValue;
-            switch (percentage)
+            switch (subAffix)
             {
                 case (uint)Affixes.sub_CR:
-                    stepValue = 0.32f;
+                    stepValue = 0.356f;
                     break;
                 case (uint)Affixes.sub_ATKPercent:
                     stepValue = 0.43f;

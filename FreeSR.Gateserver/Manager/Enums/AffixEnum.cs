@@ -23,6 +23,7 @@ namespace FreeSR.Gateserver.Manager.Enums
             sub_ERES = 11,
             sub_BE = 12,
             main_BodyHPP = 1,
+            main_HandATK = 1,
             main_BodyATKP = 2,
             main_BodyDEFP = 3,
             main_BodyCR = 4,
@@ -44,8 +45,8 @@ namespace FreeSR.Gateserver.Manager.Enums
             main_PlanarQUA = 9,
             main_PlanarIMG = 10,
             main_RopeBE = 1,
-            main_RopeEHR = 2,
-            main_RopeEnergy = 3,
+            main_RopeEnergy = 2,
+            main_RopeHPP = 3,
             main_RopeATKP = 4,
             main_RopeDEFP = 5,
         }

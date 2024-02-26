@@ -13,7 +13,7 @@ namespace FreeSR.Gateserver.Manager
         public AvatarRelicContainer()
         {
             this.battleRelics = new List<BattleRelic>();
-            this.equipment = new BattleEquipment() { };
+            this.equipment = new BattleEquipment() {};
         }
         public void putRelic(BattleRelic battleRelic)
         {
