@@ -395,6 +395,55 @@ namespace FreeSR.Gateserver.Manager.Handlers
                 });
 
             }
+            else if (request.Name == "dewlight")
+            {
+                var lineupInfo = new LineupInfo
+                {
+                    ExtraLineupType = ExtraLineupType.LineupNone,
+                    Name = "Squad 1",
+                    Mp = 5,
+                    MaxMp = 5,
+                    LeaderSlot = 0
+                };
+                List<uint> characters = new List<uint> { Avatar1, Avatar2, Avatar3, Avatar4 };
+                foreach (uint id in characters)
+                {
+                    if (id == 0) continue;
+                    lineupInfo.AvatarLists.Add(new LineupAvatar
+                    {
+                        Id = id,
+                        Hp = 10000,
+                        Satiety = 100,
+                        Sp = new AmountInfo { CurAmount = 3000, MaxAmount = 3000 },
+                        AvatarType = AvatarType.AvatarFormalType,
+                        Slot = (uint)lineupInfo.AvatarLists.Count
+                    });
+                }
+
+                var sceneInfo = new SceneInfo
+                {
+                    GameModeType = 1,
+                    EntryId = 2032201,
+                    PlaneId = 20322,
+                    FloorId = 20322001,
+                };
+
+                session.Send(CmdType.CmdEnterSceneByServerScNotify, new EnterSceneByServerScNotify
+                {
+                    Scene = sceneInfo,
+                    Lineup = lineupInfo
+                });
+
+                session.Send(CmdType.CmdSceneEntityMoveScNotify, new SceneEntityMoveScNotify
+                {
+                    EntryId = 2032201,
+                    EntityId = 0,
+                    Motion = new MotionInfo
+                    {
+                    }
+                });
+
+            }
 
 
             session.Send(CmdType.CmdSetLineupNameScRsp, new SetLineupNameScRsp
