@@ -12,25 +12,26 @@ namespace FreeSR.Gateserver.Manager
         public BattleEquipment equipment;
         public AvatarRelicContainer()
         {
-            this.battleRelics = new List<BattleRelic>();
-            this.equipment = new BattleEquipment() {};
+            battleRelics = new List<BattleRelic>();
+            equipment = new BattleEquipment() {};
         }
         public void putRelic(BattleRelic battleRelic)
         {
-            this.battleRelics.Add(battleRelic);
+            battleRelics.Add(battleRelic);
         }
         public void setEquipment(BattleEquipment equipment)
         {
             this.equipment = equipment;
         }
-        public BattleEquipment getEquipment() { return this.equipment;}
+        public BattleEquipment getEquipment() { return equipment;}
         public BattleRelic getRelic(int pos)
         {
-            return this.battleRelics[pos];
+            return battleRelics[pos];
         }
         public List<BattleRelic> getRelicsAsList()
         {
-            return this.battleRelics;
+            return battleRelics;
         }
+
     }
 }

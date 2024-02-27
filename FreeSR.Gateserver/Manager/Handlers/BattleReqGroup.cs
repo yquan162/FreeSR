@@ -1,4 +1,5 @@
-﻿using FreeSR.Gateserver.Manager.Enums;
+﻿using FreeSR.Gateserver.Manager.Constants;
+using FreeSR.Gateserver.Manager.Enums;
 using FreeSR.Gateserver.Manager.Factory;
 using FreeSR.Gateserver.Manager.Handlers.Core;
 using FreeSR.Gateserver.Network;
@@ -13,6 +14,7 @@ namespace FreeSR.Gateserver.Manager.Handlers
     internal static class BattleReqGroup
     {
         private static readonly Logger s_log = LogManager.GetCurrentClassLogger();
+        public static uint spValue = 1000;
         [Handler(CmdType.CmdSetLineupNameCsReq)]
         public static void OnSetLineupNameCsReq(NetSession session, int cmdId, object data)
         {
@@ -26,6 +28,7 @@ namespace FreeSR.Gateserver.Manager.Handlers
                 {"reveriedream",20311},
                 {"horizon", 20323},
                 {"dewlight", 20322},
+                {"dewlightout", 20322}
             };
             var request = data as SetLineupNameCsReq;
             bool isBattle = (request.Name == "battle");
@@ -50,7 +53,7 @@ namespace FreeSR.Gateserver.Manager.Handlers
                         Id = id,
                         Hp = 10000,
                         Satiety = 100,
-                        Sp = new AmountInfo { CurAmount = 3000, MaxAmount = 3000 },
+                        Sp = new AmountInfo { CurAmount = spValue, MaxAmount = spValue },
                         AvatarType = AvatarType.AvatarFormalType,
                         Slot = (uint)lineupInfo.AvatarLists.Count
                     });
@@ -100,7 +103,7 @@ namespace FreeSR.Gateserver.Manager.Handlers
                         Id = id,
                         Hp = 10000,
                         Satiety = 100,
-                        Sp = new AmountInfo { CurAmount = 3000, MaxAmount = 3000 },
+                        Sp = new AmountInfo { CurAmount = spValue, MaxAmount = spValue },
                         AvatarType = AvatarType.AvatarFormalType,
                         Slot = (uint)lineupInfo.AvatarLists.Count
                     });
@@ -149,7 +152,7 @@ namespace FreeSR.Gateserver.Manager.Handlers
 
                 session.Send(CmdType.CmdSceneEntityMoveScNotify, new SceneEntityMoveScNotify
                 {
-                    EntryId = localScene*100+1,
+                    EntryId = localScene * 100 + 1,
                     EntityId = 0,
                     Motion = (isBattle) ? new MotionInfo
                     {
@@ -165,6 +168,16 @@ namespace FreeSR.Gateserver.Manager.Handlers
                         }
                     } : new MotionInfo
                     {
+                        Pos = (request.Name == "dewlightout") ? new Vector
+                        {
+                            X = 150,
+                            Y = -150,
+                            Z = 0
+                        } : null,
+                        Rot = new Vector
+                        {
+                            Y = 0
+                        }
                     }
                 });
             }
@@ -202,7 +215,8 @@ namespace FreeSR.Gateserver.Manager.Handlers
             {
                 StageId = 4121226,
                 LogicRandomSeed = 639771447,
-                WorldLevel = 6
+                WorldLevel = 6,
+                BattleId = 3014020
             };
             AvatarRelicContainer AcheronContain = new AvatarRelicContainer();
             AvatarRelicContainer BSContain = new AvatarRelicContainer();
@@ -433,31 +447,31 @@ namespace FreeSR.Gateserver.Manager.Handlers
             List<BattleRelic> relics = new List<BattleRelic>();
             foreach (uint avatarId in characters)
             {
-                BattleEquipment equipment;
+                BattleEquipment AvatarEquipment;
                 switch (avatarId)
                 {
                     case (uint)Avatars.Acheron:
-                        equipment = AcheronContain.getEquipment();
+                        AvatarEquipment = AcheronContain.getEquipment();
                         relics = AcheronContain.getRelicsAsList();
                         break;
                     case (uint)Avatars.BlackSwan:
-                        equipment = BSContain.getEquipment();
+                        AvatarEquipment = BSContain.getEquipment();
                         relics = BSContain.getRelicsAsList();
                         break;
                     case (uint)Avatars.Sparkle:
-                        equipment = SprkContain.getEquipment();
+                        AvatarEquipment = SprkContain.getEquipment();
                         relics = SprkContain.getRelicsAsList();
                         break;
                     case (uint)Avatars.FuXuan:
-                        equipment = FuContain.getEquipment();
+                        AvatarEquipment = FuContain.getEquipment();
                         relics = FuContain.getRelicsAsList();
                         break;
                     case (uint)Avatars.Aventurine:
-                        equipment = AventurineContain.getEquipment();
+                        AvatarEquipment = AventurineContain.getEquipment();
                         relics = AventurineContain.getRelicsAsList();
                         break;
                     default:
-                        equipment = EquipmentFactory.craftEquipment((uint)LightCones.AlongthePassingShore, 80, 1);
+                        AvatarEquipment = EquipmentFactory.craftEquipment((uint)LightCones.AlongthePassingShore, 80, 1);
                         relics = defaultContain.getRelicsAsList();
                         break;
                 }
@@ -466,13 +480,13 @@ namespace FreeSR.Gateserver.Manager.Handlers
                     Id = avatarId,
                     Level = 80,
                     Promotion = 6,
-                    Rank = 0,
+                    Rank = AvatarRanks.getRank(avatarId),
                     Hp = 10000,
                     AvatarType = AvatarType.AvatarFormalType,
                     WorldLevel = 6,
-                    Sp = new AmountInfo { CurAmount = 3000, MaxAmount = 3000 },
+                    Sp = new AmountInfo { CurAmount = spValue, MaxAmount = spValue },
                     RelicLists = relics,
-                    EquipmentLists = {equipment}
+                    EquipmentLists = {AvatarEquipment}
                 };
 
                 foreach (uint end in SkillIdEnds)

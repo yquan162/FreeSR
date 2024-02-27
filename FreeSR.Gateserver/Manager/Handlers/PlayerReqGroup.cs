@@ -46,7 +46,7 @@
                     new PlayerHeroBasicTypeInfo
                     {
                         BasicType = HeroBasicType.BoyWarrior,
-                        Rank = 1,
+                        Rank = 6,
                         Knhaecbafbas = {}
                     }
                 },

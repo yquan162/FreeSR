@@ -37,7 +37,7 @@
                 {
                     AvatarType = AvatarType.AvatarFormalType,
                     Hp = 10000,
-                    Sp = new AmountInfo { CurAmount = 3000,MaxAmount = 3000},
+                    Sp = new AmountInfo { CurAmount = 1000,MaxAmount = 1000},
                     Satiety = 100,
                     Id = id,
                     Slot = (uint)response.Lineup.AvatarLists.Count
@@ -72,7 +72,7 @@
                 response.LineupLists[0].AvatarLists.Add(new LineupAvatar
                 {
                     AvatarType = AvatarType.AvatarFormalType,
-                    Sp = new AmountInfo { CurAmount = 3000, MaxAmount = 3000 },
+                    Sp = new AmountInfo { CurAmount = 1000, MaxAmount = 1000 },
                     Hp = 10000,
                     Satiety = 100,
                     Id = id,
@@ -167,7 +167,7 @@
                 response.Lineup.AvatarLists.Add(new LineupAvatar
                 {
                     AvatarType = AvatarType.AvatarFormalType,
-                    Sp = new AmountInfo { CurAmount = 3000, MaxAmount = 3000 },
+                    Sp = new AmountInfo { CurAmount = 1000, MaxAmount = 1000 },
                     Hp = 10000,
                     Satiety = 100,
                     Id = id,
