@@ -86,7 +86,7 @@
                     Host = local.Host,
                     Port = local.Port
                 }.Uri.ToString();
-
+                Console.WriteLine("Old Url: "+requestUrl);
                 Console.WriteLine("Redirecting: " + replacedUrl);
                 args.HttpClient.Request.Url = replacedUrl;
             }
