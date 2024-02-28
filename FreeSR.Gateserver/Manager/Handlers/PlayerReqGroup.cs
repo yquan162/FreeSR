@@ -36,13 +36,11 @@
         }
 
         [Handler(CmdType.CmdGetHeroBasicTypeInfoCsReq)]
-        public static void OnGetHeroBasicTypeInfoCsReq(NetSession session, int cmdId, object _)
+        public static void OnGetHeroBasicTypeInfoCsReq(NetSession session, int cmdId, object _) => session.Send(CmdType.CmdGetHeroBasicTypeInfoScRsp, new GetHeroBasicTypeInfoScRsp
         {
-            session.Send(CmdType.CmdGetHeroBasicTypeInfoScRsp, new GetHeroBasicTypeInfoScRsp
-            {
-                Retcode = 0,
-                Gender = Gender.GenderWoman,
-                BasicTypeInfoLists ={
+            Retcode = 0,
+            Gender = Gender.GenderWoman,
+            BasicTypeInfoLists ={
                     new PlayerHeroBasicTypeInfo
                     {
                         BasicType = HeroBasicType.GirlWarrior,
@@ -50,9 +48,8 @@
                         Knhaecbafbas = {}
                     }
                 },
-                CurBasicType = HeroBasicType.GirlWarrior,
-            });
-        }
+            CurBasicType = HeroBasicType.GirlWarrior,
+        });
 
         [Handler(CmdType.CmdGetBasicInfoCsReq)]
         public static void OnGetBasicInfoCsReq(NetSession session, int cmdId, object _)

@@ -219,34 +219,37 @@ namespace FreeSR.Gateserver.Manager.Handlers
             AvatarRelics avatarRelics = new AvatarRelics();
             foreach (uint avatarId in characters)
             {
-                var avatarData = new BattleAvatar
-                {
-                    Id = avatarId,
-                    Level = 80,
-                    Promotion = 6,
-                    Rank = AvatarRanks.getRank(avatarId),
-                    Hp = 10000,
-                    AvatarType = AvatarType.AvatarFormalType,
-                    WorldLevel = 6,
-                    Sp = new AmountInfo { CurAmount = spValue, MaxAmount = spValue },
-                    RelicLists = avatarRelics.getCharacterRelics(avatarId),
-                    EquipmentLists = { avatarRelics.GetCharacterEquipment(avatarId) }
-                };
-
-                foreach (uint end in SkillIdEnds)
-                {
-                    uint level = 1;
-                    if (end == 1) level = 6;
-                    else if (end < 4 || end == 4) level = 10;
-                    if (end > 4) level = 1;
-                    avatarData.SkilltreeLists.Add(new AvatarSkillTree
+                if (avatarId != 0) {
+                    s_log.Info($"create avatar {avatarId}");
+                    var avatarData = new BattleAvatar
                     {
-                        PointId = avatarId * 1000 + end,
-                        Level = level
-                    });
-                }
+                        Id = avatarId,
+                        Level = 80,
+                        Promotion = 6,
+                        Rank = AvatarRanks.getRank(avatarId),
+                        Hp = 10000,
+                        AvatarType = AvatarType.AvatarFormalType,
+                        WorldLevel = 6,
+                        Sp = new AmountInfo { CurAmount = spValue, MaxAmount = spValue },
+                        RelicLists = avatarRelics.getCharacterRelics(avatarId),
+                        EquipmentLists = { avatarRelics.GetCharacterEquipment(avatarId) }
+                    };
 
-                battleInfo.BattleAvatarLists.Add(avatarData);
+                    foreach (uint end in SkillIdEnds)
+                    {
+                        uint level = 1;
+                        if (end == 1) level = 6;
+                        else if (end < 4 || end == 4) level = 10;
+                        if (end > 4) level = 1;
+                        avatarData.SkilltreeLists.Add(new AvatarSkillTree
+                        {
+                            PointId = avatarId * 1000 + end,
+                            Level = level
+                        });
+                    }
+
+                    battleInfo.BattleAvatarLists.Add(avatarData);
+                }
             }
 
             //monster

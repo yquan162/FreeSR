@@ -64,6 +64,30 @@
                 MaxMp = 5,
                 LeaderSlot = 0
             });
+            response.LineupLists.Add(new LineupInfo
+            {
+                ExtraLineupType = ExtraLineupType.LineupNone,
+                Name = "Squad 2",
+                Mp = 5,
+                MaxMp = 5,
+                LeaderSlot = 0
+            });
+            response.LineupLists.Add(new LineupInfo
+            {
+                ExtraLineupType = ExtraLineupType.LineupNone,
+                Name = "Squad 3",
+                Mp = 5,
+                MaxMp = 5,
+                LeaderSlot = 0
+            });
+            response.LineupLists.Add(new LineupInfo
+            {
+                ExtraLineupType = ExtraLineupType.LineupNone,
+                Name = "Squad 4",
+                Mp = 5,
+                MaxMp = 5,
+                LeaderSlot = 0
+            });
 
             var characters = new uint[] { Avatar1, Avatar2, Avatar3, Avatar4 };
 
