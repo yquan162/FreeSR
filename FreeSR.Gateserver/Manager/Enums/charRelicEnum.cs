@@ -402,6 +402,14 @@ namespace FreeSR.Gateserver.Manager.Enums
         Glamoth_Rope_5star = 63116,
         Penacony_Planar_5star = 63125,
         Penacony_Rope_5star = 63126,
+        Sigonia_Planar_4star = 53135,
+        Sigonia_Rope_4star = 53136,
+        Sigonia_Planar_5star = 63135,
+        Sigonia_Rope_5star = 63146,
+        Izumo_Planar_4star = 53145,
+        Izumo_Rope_4star = 53146,
+        Izumo_Planar_5star = 63145,
+        Izumo_Rope_5star = 63146
     }
 
 }

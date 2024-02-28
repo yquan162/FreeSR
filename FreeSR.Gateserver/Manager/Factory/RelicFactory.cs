@@ -61,7 +61,7 @@ namespace FreeSR.Gateserver.Manager.Factory
             switch (subAffix)
             {
                 case (uint)Affixes.sub_CR:
-                    stepValue = 0.356f;
+                    stepValue = 0.32f;
                     break;
                 case (uint)Affixes.sub_ATKPercent:
                     stepValue = 0.43f;

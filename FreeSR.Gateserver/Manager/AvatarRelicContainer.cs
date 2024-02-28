@@ -24,10 +24,6 @@ namespace FreeSR.Gateserver.Manager
             this.equipment = equipment;
         }
         public BattleEquipment getEquipment() { return equipment;}
-        public BattleRelic getRelic(int pos)
-        {
-            return battleRelics[pos];
-        }
         public List<BattleRelic> getRelicsAsList()
         {
             return battleRelics;

@@ -1,4 +1,6 @@
-﻿using System;
+﻿using Newtonsoft.Json.Linq;
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -56,11 +58,13 @@ namespace FreeSR.Gateserver.Manager.Constants
             { (uint)Avatars.Sparkle, 4 },
             { (uint)Avatars.BlackSwan, 2 },
             { (uint)Avatars.Acheron, 6 },
-            { (uint)Avatars.Misha, 6 }
+            { (uint)Avatars.Misha, 6 },
+
         };
         public static uint getRank(uint avatarId)
         {
-            return avatarsEidolons[avatarId];
+            uint value;
+            return avatarsEidolons.TryGetValue(avatarId, out value) ? value : 6;
         }
     }
 }

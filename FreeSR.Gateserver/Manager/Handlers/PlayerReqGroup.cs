@@ -41,16 +41,16 @@
             session.Send(CmdType.CmdGetHeroBasicTypeInfoScRsp, new GetHeroBasicTypeInfoScRsp
             {
                 Retcode = 0,
-                Gender = Gender.GenderMan,
+                Gender = Gender.GenderWoman,
                 BasicTypeInfoLists ={
                     new PlayerHeroBasicTypeInfo
                     {
-                        BasicType = HeroBasicType.BoyWarrior,
+                        BasicType = HeroBasicType.GirlWarrior,
                         Rank = 6,
                         Knhaecbafbas = {}
                     }
                 },
-                CurBasicType = HeroBasicType.BoyWarrior,
+                CurBasicType = HeroBasicType.GirlWarrior,
             });
         }
 

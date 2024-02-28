@@ -56,6 +56,7 @@ namespace FreeSR.Gateserver.Manager.Enums
             BlackSwan = 1307,
             Acheron = 1308,
             Misha = 1312,
+            Trailblazer = 8001,
         }
     }
 }
