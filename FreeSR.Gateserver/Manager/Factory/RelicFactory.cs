@@ -64,10 +64,13 @@ namespace FreeSR.Gateserver.Manager.Factory
                     stepValue = 0.32f;
                     break;
                 case (uint)Affixes.sub_ATKPercent:
-                    stepValue = 0.43f;
+                    stepValue = 0.44f;
                     break;
                 case (uint)Affixes.sub_HPPercent:
-                    stepValue = 0.43f;
+                    stepValue = 0.44f;
+                    break;
+                case (uint)Affixes.sub_DEFPercent:
+                    stepValue = 0.54f;
                     break;
                 case (uint)Affixes.sub_EHR:
                     stepValue = 0.43f;
@@ -76,13 +79,13 @@ namespace FreeSR.Gateserver.Manager.Factory
                     stepValue = 0.43f;
                     break;
                 case (uint)Affixes.sub_CD:
-                    stepValue = 0.63f;
+                    stepValue = 0.65f;
                     break;
                 case (uint)Affixes.sub_BE:
-                    stepValue = 0.63f;
+                    stepValue = 0.65f;
                     break;
                 case (uint)Affixes.sub_SPD:
-                    stepValue = 1f;
+                    stepValue = 2.6f;
                     break;
                 case (uint)Affixes.sub_ATK:
                     stepValue = 21f;

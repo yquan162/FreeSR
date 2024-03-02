@@ -3058,6 +3058,137 @@ public partial class GetFirstTalkByPerformanceNpcCsReq : global::ProtoBuf.IExten
 }
 
 [global::ProtoBuf.ProtoContract()]
+public partial class GetBagScRsp : global::ProtoBuf.IExtensible
+{
+    private global::ProtoBuf.IExtension __pbn__extensionData;
+    global::ProtoBuf.IExtension global::ProtoBuf.IExtensible.GetExtensionObject(bool createIfMissing)
+        => global::ProtoBuf.Extensible.GetExtensionObject(ref __pbn__extensionData, createIfMissing);
+    [global::ProtoBuf.ProtoMember(12, Name = @"PNHJHKJGADI")]
+    public uint Pnhjhkjgadi { get; set; }
+
+    [global::ProtoBuf.ProtoMember(2, Name = @"equipment_list")]
+    public List<Equipment> EquipmentList { get; } = new List<Equipment>();
+
+    [global::ProtoBuf.ProtoMember(1, Name = @"AKNJEEDJGGN")]
+    public List<uint> Aknjeedjggn { get; } = new List<uint>();
+
+    [global::ProtoBuf.ProtoMember(3, Name = @"retcode")]
+    public uint Retcode { get; set; }
+
+    [global::ProtoBuf.ProtoMember(11, Name = @"relic_list")]
+    public List<Relic> RelicList { get; } = new List<Relic>();
+
+    [global::ProtoBuf.ProtoMember(6, Name = @"material_list")]
+    public List<Material> MaterialList { get; } = new List<Material>();
+
+    [global::ProtoBuf.ProtoMember(10, Name = @"KKCHMLMPNND")]
+    public List<uint> Kkchmlmpnnd { get; } = new List<uint>();
+
+    [global::ProtoBuf.ProtoMember(13, Name = @"OJDFFGICPKI")]
+    public List<Material> Ojdffgicpki { get; } = new List<Material>();
+}
+[global::ProtoBuf.ProtoContract()]
+public partial class SetSignatureCsReq : global::ProtoBuf.IExtensible
+{
+    private global::ProtoBuf.IExtension __pbn__extensionData;
+    global::ProtoBuf.IExtension global::ProtoBuf.IExtensible.GetExtensionObject(bool createIfMissing)
+        => global::ProtoBuf.Extensible.GetExtensionObject(ref __pbn__extensionData, createIfMissing);
+    [global::ProtoBuf.ProtoMember(8, Name = @"signature")]
+    public string Signature { get; set; }
+}
+[global::ProtoBuf.ProtoContract()]
+public partial class SetSignatureScRsp : global::ProtoBuf.IExtensible
+{
+    private global::ProtoBuf.IExtension __pbn__extensionData;
+    global::ProtoBuf.IExtension global::ProtoBuf.IExtensible.GetExtensionObject(bool createIfMissing)
+        => global::ProtoBuf.Extensible.GetExtensionObject(ref __pbn__extensionData, createIfMissing);
+    [global::ProtoBuf.ProtoMember(14, Name = @"retcode")]
+    public uint Retcode { get; set; }
+    [global::ProtoBuf.ProtoMember(8, Name = @"signature")]
+    public string Signature { get; set; }
+}
+[global::ProtoBuf.ProtoContract()]
+public partial class Equipment : global::ProtoBuf.IExtensible
+{
+    private global::ProtoBuf.IExtension __pbn__extensionData;
+    global::ProtoBuf.IExtension global::ProtoBuf.IExtensible.GetExtensionObject(bool createIfMissing)
+        => global::ProtoBuf.Extensible.GetExtensionObject(ref __pbn__extensionData, createIfMissing);
+    [global::ProtoBuf.ProtoMember(5, Name = @"unique_id")]
+    public uint UniqueId { get; set; }
+
+    [global::ProtoBuf.ProtoMember(14, Name = @"exp")]
+    public uint Exp { get; set; }
+
+    [global::ProtoBuf.ProtoMember(8, Name = @"tid")]
+    public uint Tid { get; set; }
+
+    [global::ProtoBuf.ProtoMember(4, Name = @"base_avatar_id")]
+    public uint BaseAvatarId { get; set; }
+
+    [global::ProtoBuf.ProtoMember(12, Name = @"level")]
+    public uint Level { get; set; }
+
+    [global::ProtoBuf.ProtoMember(15, Name = @"promotion")]
+    public uint Promotion { get; set; }
+
+    [global::ProtoBuf.ProtoMember(2, Name = @"rank")]
+    public uint Rank { get; set; }
+
+    [global::ProtoBuf.ProtoMember(1, Name = @"is_protected")]
+    public bool IsProtected { get; set; }
+}
+[global::ProtoBuf.ProtoContract()]
+public partial class Relic : global::ProtoBuf.IExtensible
+{
+    private global::ProtoBuf.IExtension __pbn__extensionData;
+    global::ProtoBuf.IExtension global::ProtoBuf.IExtensible.GetExtensionObject(bool createIfMissing)
+        => global::ProtoBuf.Extensible.GetExtensionObject(ref __pbn__extensionData, createIfMissing);
+    [global::ProtoBuf.ProtoMember(7, Name = @"IFJONCGOBAP")]
+    public bool Ifjoncgobap { get; set; }
+
+    [global::ProtoBuf.ProtoMember(1, Name = @"is_protected")]
+    public bool IsProtected { get; set; }
+
+    [global::ProtoBuf.ProtoMember(10, Name = @"tid")]
+    public uint Tid { get; set; }
+
+    [global::ProtoBuf.ProtoMember(13, Name = @"unique_id")]
+    public uint UniqueId { get; set; }
+
+    [global::ProtoBuf.ProtoMember(6, Name = @"base_avatar_id")]
+    public uint BaseAvatarId { get; set; }
+
+    [global::ProtoBuf.ProtoMember(9, Name = @"sub_affix_list")]
+    public List<RelicAffix> SubAffixList { get; } = new List<RelicAffix>();
+
+    [global::ProtoBuf.ProtoMember(8, Name = @"level")]
+    public uint Level { get; set; }
+
+    [global::ProtoBuf.ProtoMember(15, Name = @"exp")]
+    public uint Exp { get; set; }
+
+    [global::ProtoBuf.ProtoMember(2, Name = @"main_affix_id")]
+    public uint MainAffixId { get; set; }
+
+}
+
+[global::ProtoBuf.ProtoContract()]
+public partial class Material : global::ProtoBuf.IExtensible
+{
+    private global::ProtoBuf.IExtension __pbn__extensionData;
+    global::ProtoBuf.IExtension global::ProtoBuf.IExtensible.GetExtensionObject(bool createIfMissing)
+        => global::ProtoBuf.Extensible.GetExtensionObject(ref __pbn__extensionData, createIfMissing);
+    [global::ProtoBuf.ProtoMember(2, Name = @"tid")]
+    public uint Tid { get; set; }
+
+    [global::ProtoBuf.ProtoMember(6, Name = @"num")]
+    public uint Num { get; set; }
+
+    [global::ProtoBuf.ProtoMember(10, Name = @"expire_time")]
+    public ulong ExpireTime { get; set; }
+}
+
+[global::ProtoBuf.ProtoContract()]
 public partial class NpcMeetStatusInfo : global::ProtoBuf.IExtensible
 {
     private global::ProtoBuf.IExtension __pbn__extensionData;
