@@ -11,7 +11,7 @@ namespace FreeSR.Gateserver.Manager.Factory
     internal class RelicFactory
     {
         private static readonly Logger s_log = LogManager.GetCurrentClassLogger();
-        public static BattleRelic craftRelic(uint relicId, uint level, uint mainAffix, Dictionary<uint, uint> subAffixData)    //<subAffixId, Step/Percentage>
+        public static BattleRelic craftRelic(uint relicId, uint level, uint mainAffix, Dictionary<uint, double> subAffixData)    //<subAffixId, Step/Percentage>
         {
             s_log.Info($"Creating relic with id: {relicId}");
             List<RelicAffix> subAffixes = new List<RelicAffix>();
@@ -55,7 +55,7 @@ namespace FreeSR.Gateserver.Manager.Factory
 
             return new BattleRelic { };
         }
-        public static int calculateSteps(uint percentage, uint subAffix)
+        public static int calculateSteps(double percentage, uint subAffix)
         {
             float stepValue;
             switch (subAffix)
@@ -100,9 +100,7 @@ namespace FreeSR.Gateserver.Manager.Factory
                     stepValue = 1f;
                     break;
             }
-            uint uintValue = percentage;
-            int intValue = (int)uintValue;
-            float result = intValue / stepValue;
+            double result = percentage / stepValue;
             int steps = (int)Math.Ceiling(result);
             return steps;
         }

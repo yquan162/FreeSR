@@ -1,6 +1,8 @@
 ﻿namespace FreeSR.Gateserver.Manager.Handlers
 {
     using FreeSR.Gateserver.Manager.Enums;
+    using MongoDB.Bson;
+    using MongoDB.Driver;
     using FreeSR.Gateserver.Manager.Handlers.Core;
     using FreeSR.Gateserver.Network;
     using static FreeSR.Gateserver.Manager.Enums.AvatarEnum;
@@ -9,12 +11,40 @@
     internal static class LineupReqGroup
     {
         public static uint Avatar1 = (uint)Avatars.Acheron;
-        public static uint Avatar2 = (uint)Avatars.BlackSwan;
-        public static uint Avatar3 = (uint)Avatars.Sparkle;
-        public static uint Avatar4 = (uint)Avatars.FuXuan;
+        public static uint Avatar2 = (uint)Avatars.Aventurine;
+        public static uint Avatar3 = (uint)Avatars.Gallagher;
+        public static uint Avatar4 = 0;
+        public static MongoClient client = new MongoClient("mongodb://localhost:27017");
         [Handler(CmdType.CmdGetCurLineupDataCsReq)]
         public static void OnGetCurLineupDataCsReq(NetSession session, int cmdId, object data)
         {
+            IMongoDatabase db = client.GetDatabase("FreeSR");
+
+            if (!db.ListCollectionNames().ToList().Contains("lineup"))
+            {
+                db.CreateCollection("Lineup");
+            }
+            IMongoCollection<BsonDocument> lineup = db.GetCollection<BsonDocument>("lineup");
+            long count = lineup.EstimatedDocumentCount();
+            if(count == 0)
+            {
+                var document = new BsonDocument
+                    {
+                        {"Avatar1", Avatar1},
+                        {"Avatar2", Avatar2},
+                        {"Avatar3", Avatar3},
+                        {"Avatar4", Avatar4}
+                    };
+                lineup.InsertOne(document);
+            }
+            else
+            {
+                var existingLineup = lineup.Find(new BsonDocument()).FirstOrDefault();
+                Avatar1 = (uint)existingLineup["Avatar1"].AsInt32;
+                Avatar2 = (uint)existingLineup["Avatar2"].AsInt32;
+                Avatar3 = (uint)existingLineup["Avatar3"].AsInt32;
+                Avatar4 = (uint)existingLineup["Avatar4"].AsInt32;
+            }
             var response = new GetCurLineupDataScRsp
             {
                 Retcode = 0
@@ -33,15 +63,18 @@
 
             foreach (uint id in characters)
             {
-                response.Lineup.AvatarLists.Add(new LineupAvatar
+                if (id != 0)
                 {
-                    AvatarType = AvatarType.AvatarFormalType,
-                    Hp = 10000,
-                    Sp = new AmountInfo { CurAmount = 1000,MaxAmount = 1000},
-                    Satiety = 100,
-                    Id = id,
-                    Slot = (uint)response.Lineup.AvatarLists.Count
-                });
+                    response.Lineup.AvatarLists.Add(new LineupAvatar
+                    {
+                        AvatarType = AvatarType.AvatarFormalType,
+                        Hp = 10000,
+                        Sp = new AmountInfo { CurAmount = 1000, MaxAmount = 1000 },
+                        Satiety = 100,
+                        Id = id,
+                        Slot = (uint)response.Lineup.AvatarLists.Count
+                    });
+                }
             }
 
             session.Send(CmdType.CmdGetCurLineupDataScRsp, response);
@@ -64,44 +97,23 @@
                 MaxMp = 5,
                 LeaderSlot = 0
             });
-            response.LineupLists.Add(new LineupInfo
-            {
-                ExtraLineupType = ExtraLineupType.LineupNone,
-                Name = "Squad 2",
-                Mp = 5,
-                MaxMp = 5,
-                LeaderSlot = 0
-            });
-            response.LineupLists.Add(new LineupInfo
-            {
-                ExtraLineupType = ExtraLineupType.LineupNone,
-                Name = "Squad 3",
-                Mp = 5,
-                MaxMp = 5,
-                LeaderSlot = 0
-            });
-            response.LineupLists.Add(new LineupInfo
-            {
-                ExtraLineupType = ExtraLineupType.LineupNone,
-                Name = "Squad 4",
-                Mp = 5,
-                MaxMp = 5,
-                LeaderSlot = 0
-            });
 
             var characters = new uint[] { Avatar1, Avatar2, Avatar3, Avatar4 };
 
             foreach (uint id in characters)
             {
-                response.LineupLists[0].AvatarLists.Add(new LineupAvatar
+                if (id != 0)
                 {
-                    AvatarType = AvatarType.AvatarFormalType,
-                    Sp = new AmountInfo { CurAmount = 1000, MaxAmount = 1000 },
-                    Hp = 10000,
-                    Satiety = 100,
-                    Id = id,
-                    Slot = (uint)response.LineupLists[0].AvatarLists.Count
-                });
+                    response.LineupLists[0].AvatarLists.Add(new LineupAvatar
+                    {
+                        AvatarType = AvatarType.AvatarFormalType,
+                        Sp = new AmountInfo { CurAmount = 1000, MaxAmount = 1000 },
+                        Hp = 10000,
+                        Satiety = 100,
+                        Id = id,
+                        Slot = (uint)response.LineupLists[0].AvatarLists.Count
+                    });
+                }
             }
 
             session.Send(CmdType.CmdGetAllLineupDataScRsp, response);
@@ -174,6 +186,24 @@
         }
         public static void RefreshLineup(NetSession session) {
             var characters = new uint[] { Avatar1, Avatar2, Avatar3, Avatar4 };
+            IMongoDatabase db = client.GetDatabase("FreeSR");
+            IMongoCollection<BsonDocument> collection = db.GetCollection<BsonDocument>("lineup");
+            var existingLineup = collection.Find(new BsonDocument()).FirstOrDefault();
+            existingLineup["Avatar1"] = characters[0];
+            existingLineup["Avatar2"] = characters[1];
+            existingLineup["Avatar3"] = characters[2];
+            existingLineup["Avatar4"] = characters[3];
+            var filter = new BsonDocument();
+            var replaceResult = collection.ReplaceOne(filter, existingLineup);
+
+            if (replaceResult.ModifiedCount > 0)
+            {
+                Console.WriteLine("Document updated successfully.");
+            }
+            else
+            {
+                Console.WriteLine("Failed to update document.");
+            }
             var response = new SyncLineupNotify
             {
                 Lineup = new LineupInfo
@@ -187,16 +217,18 @@
             };
             foreach (uint id in characters)
             {
-                if (id == 0) continue;
-                response.Lineup.AvatarLists.Add(new LineupAvatar
+                if (id != 0)
                 {
-                    AvatarType = AvatarType.AvatarFormalType,
-                    Sp = new AmountInfo { CurAmount = 1000, MaxAmount = 1000 },
-                    Hp = 10000,
-                    Satiety = 100,
-                    Id = id,
-                    Slot = (uint)response.Lineup.AvatarLists.Count
-                });
+                    response.Lineup.AvatarLists.Add(new LineupAvatar
+                    {
+                        AvatarType = AvatarType.AvatarFormalType,
+                        Sp = new AmountInfo { CurAmount = 1000, MaxAmount = 1000 },
+                        Hp = 10000,
+                        Satiety = 100,
+                        Id = id,
+                        Slot = (uint)response.Lineup.AvatarLists.Count
+                    });
+                }
             }
             session.Send(CmdType.CmdSyncLineupNotify, response);
         }

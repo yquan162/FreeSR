@@ -1,5 +1,7 @@
 ﻿using FreeSR.Gateserver.Manager.Enums;
 using FreeSR.Gateserver.Manager.Factory;
+using MongoDB.Driver;
+using MongoDB.Bson;
 using static FreeSR.Gateserver.Manager.Enums.AffixEnum;
 using static FreeSR.Gateserver.Manager.Enums.AvatarEnum;
 using static FreeSR.Gateserver.Manager.Enums.LightConeEnum;
@@ -160,49 +162,49 @@ namespace FreeSR.Gateserver.Manager.Constants
 
 
             //define acheron relics
-            /*putRelic(RelicFactory.craftRelic((uint)Relics, 15, (uint)Affixes., new Dictionary<uint, uint>
+            /*putRelic(RelicFactory.craftRelic((uint)Relics, 15, (uint)Affixes., new Dictionary<uint, double>
         {
             {(uint)Affixes., },
             {(uint)Affixes., },
             {(uint)Affixes., },
             {(uint)Affixes., }
         }));*/
-            AcheronContain.putRelic(RelicFactory.craftRelic((uint)Relics.Pioneer_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, uint>
+            AcheronContain.putRelic(RelicFactory.craftRelic((uint)Relics.Pioneer_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_ATK, 59},
             {(uint)Affixes.sub_DEF, 16},
             {(uint)Affixes.sub_CD, 7},
             {(uint)Affixes.sub_CR, 12}
         }));
-            AcheronContain.putRelic(RelicFactory.craftRelic((uint)Relics.Pioneer_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, uint>
+            AcheronContain.putRelic(RelicFactory.craftRelic((uint)Relics.Pioneer_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_DEFPercent, 10},
             {(uint)Affixes.sub_SPD, 6},
             {(uint)Affixes.sub_CR, 6},
             {(uint)Affixes.sub_CD, 11}
         }));
-            AcheronContain.putRelic(RelicFactory.craftRelic((uint)Relics.Pioneer_Body_5star, 15, (uint)Affixes.main_BodyCD, new Dictionary<uint, uint>
+            AcheronContain.putRelic(RelicFactory.craftRelic((uint)Relics.Pioneer_Body_5star, 15, (uint)Affixes.main_BodyCD, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HP, 33},
             {(uint)Affixes.sub_HPPercent, 8},
             {(uint)Affixes.sub_CR, 15},
             {(uint)Affixes.sub_BE, 7}
         }));
-            AcheronContain.putRelic(RelicFactory.craftRelic((uint)Relics.Pioneer_Shoe_5star, 15, (uint)Affixes.main_ShoesSPD, new Dictionary<uint, uint>
+            AcheronContain.putRelic(RelicFactory.craftRelic((uint)Relics.Pioneer_Shoe_5star, 15, (uint)Affixes.main_ShoesSPD, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_DEF, 16},
             {(uint)Affixes.sub_HPPercent, 9},
             {(uint)Affixes.sub_CR, 12},
             {(uint)Affixes.sub_BE, 6}
         }));
-            AcheronContain.putRelic(RelicFactory.craftRelic((uint)Planar.Salsotto_Planar_5star, 15, (uint)Affixes.main_PlanarELEC, new Dictionary<uint, uint>
+            AcheronContain.putRelic(RelicFactory.craftRelic((uint)Planar.Salsotto_Planar_5star, 15, (uint)Affixes.main_PlanarELEC, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_DEF, 61},
             {(uint)Affixes.sub_SPD, 2},
             {(uint)Affixes.sub_CR, 7},
             {(uint)Affixes.sub_CD, 19}
         }));
-            AcheronContain.putRelic(RelicFactory.craftRelic((uint)Planar.Salsotto_Rope_5star, 15, (uint)Affixes.main_RopeATKP, new Dictionary<uint, uint>
+            AcheronContain.putRelic(RelicFactory.craftRelic((uint)Planar.Salsotto_Rope_5star, 15, (uint)Affixes.main_RopeATKP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_ATK, 16},
             {(uint)Affixes.sub_SPD, 3},
@@ -210,42 +212,42 @@ namespace FreeSR.Gateserver.Manager.Constants
             {(uint)Affixes.sub_CD, 12}
         }));
             //define black swan relics
-            BlackSwanContain.putRelic(RelicFactory.craftRelic((uint)Relics.Prisoner_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, uint>
+            BlackSwanContain.putRelic(RelicFactory.craftRelic((uint)Relics.Prisoner_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_SPD, 10},
             {(uint)Affixes.sub_CR, 3},
             {(uint)Affixes.sub_EHR, 9},
             {(uint)Affixes.sub_ERES, 9}
         }));
-            BlackSwanContain.putRelic(RelicFactory.craftRelic((uint)Relics.Prisoner_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, uint>
+            BlackSwanContain.putRelic(RelicFactory.craftRelic((uint)Relics.Prisoner_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_SPD, 2},
             {(uint)Affixes.sub_EHR, 16},
             {(uint)Affixes.sub_ERES, 7},
             {(uint)Affixes.sub_BE, 6}
         }));
-            BlackSwanContain.putRelic(RelicFactory.craftRelic((uint)Relics.Prisoner_Body_5star, 15, (uint)Affixes.main_BodyATKP, new Dictionary<uint, uint>
+            BlackSwanContain.putRelic(RelicFactory.craftRelic((uint)Relics.Prisoner_Body_5star, 15, (uint)Affixes.main_BodyATKP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HP, 80},
             {(uint)Affixes.sub_DEFPercent, 6},
             {(uint)Affixes.sub_SPD, 8},
             {(uint)Affixes.sub_EHR, 8}
         }));
-            BlackSwanContain.putRelic(RelicFactory.craftRelic((uint)Relics.Prisoner_Shoe_5star, 15, (uint)Affixes.main_ShoesATKP, new Dictionary<uint, uint>
+            BlackSwanContain.putRelic(RelicFactory.craftRelic((uint)Relics.Prisoner_Shoe_5star, 15, (uint)Affixes.main_ShoesATKP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HPPercent, 8},
             {(uint)Affixes.sub_DEFPercent, 10},
             {(uint)Affixes.sub_SPD, 3},
             {(uint)Affixes.sub_EHR, 16}
         }));
-            BlackSwanContain.putRelic(RelicFactory.craftRelic((uint)Planar.IPC_Planar_5star, 15, (uint)Affixes.main_PlanarWIND, new Dictionary<uint, uint>
+            BlackSwanContain.putRelic(RelicFactory.craftRelic((uint)Planar.IPC_Planar_5star, 15, (uint)Affixes.main_PlanarWIND, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HP, 42},
             {(uint)Affixes.sub_ATKPercent, 8},
             {(uint)Affixes.sub_SPD, 13},
             {(uint)Affixes.sub_ERES, 4}
         }));
-            BlackSwanContain.putRelic(RelicFactory.craftRelic((uint)Planar.IPC_Rope_5star, 15, (uint)Affixes.main_RopeATKP, new Dictionary<uint, uint>
+            BlackSwanContain.putRelic(RelicFactory.craftRelic((uint)Planar.IPC_Rope_5star, 15, (uint)Affixes.main_RopeATKP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HPPercent, 5},
             {(uint)Affixes.sub_EHR, 13},
@@ -253,42 +255,42 @@ namespace FreeSR.Gateserver.Manager.Constants
             {(uint)Affixes.sub_BE, 17}
         }));
             //define sparkle relics
-            SparkleContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, uint>
+            SparkleContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_ATKPercent, 13},
             {(uint)Affixes.sub_DEFPercent, 5},
             {(uint)Affixes.sub_SPD, 4},
             {(uint)Affixes.sub_CD, 18}
         }));
-            SparkleContain.putRelic(RelicFactory.craftRelic((uint)Relics.Guard_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, uint>
+            SparkleContain.putRelic(RelicFactory.craftRelic((uint)Relics.Guard_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_ATKPercent, 4},
             {(uint)Affixes.sub_SPD, 10},
             {(uint)Affixes.sub_CR, 4},
             {(uint)Affixes.sub_CD, 17}
         }));
-            SparkleContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Body_5star, 15, (uint)Affixes.main_BodyCD, new Dictionary<uint, uint>
+            SparkleContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Body_5star, 15, (uint)Affixes.main_BodyCD, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HP, 33},
             {(uint)Affixes.sub_ATK, 69},
             {(uint)Affixes.sub_HPPercent, 5},
             {(uint)Affixes.sub_SPD, 4}
         }));
-            SparkleContain.putRelic(RelicFactory.craftRelic((uint)Relics.Guard_Shoe_5star, 15, (uint)Affixes.main_ShoesSPD, new Dictionary<uint, uint>
+            SparkleContain.putRelic(RelicFactory.craftRelic((uint)Relics.Guard_Shoe_5star, 15, (uint)Affixes.main_ShoesSPD, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HPPercent, 12},
             {(uint)Affixes.sub_ATKPercent, 5},
             {(uint)Affixes.sub_CR, 3},
             {(uint)Affixes.sub_CD, 18}
         }));
-            SparkleContain.putRelic(RelicFactory.craftRelic((uint)Planar.Insumousu_Planar_5star, 15, (uint)Affixes.main_PlanarDEFP, new Dictionary<uint, uint>
+            SparkleContain.putRelic(RelicFactory.craftRelic((uint)Planar.Insumousu_Planar_5star, 15, (uint)Affixes.main_PlanarDEFP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_DEF, 21},
             {(uint)Affixes.sub_HPPercent, 8},
             {(uint)Affixes.sub_CD, 6},
             {(uint)Affixes.sub_ERES, 15}
         }));
-            SparkleContain.putRelic(RelicFactory.craftRelic((uint)Planar.Insumousu_Rope_5star, 15, (uint)Affixes.main_RopeEnergy, new Dictionary<uint, uint>
+            SparkleContain.putRelic(RelicFactory.craftRelic((uint)Planar.Insumousu_Rope_5star, 15, (uint)Affixes.main_RopeEnergy, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HPPercent, 4},
             {(uint)Affixes.sub_DEFPercent, 5},
@@ -296,42 +298,42 @@ namespace FreeSR.Gateserver.Manager.Constants
             {(uint)Affixes.sub_BE, 6}
         }));
             //define fu xuan relics
-            FuXuanContain.putRelic(RelicFactory.craftRelic((uint)Relics.Guard_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, uint>
+            FuXuanContain.putRelic(RelicFactory.craftRelic((uint)Relics.Guard_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_ATK, 42},
             {(uint)Affixes.sub_HPPercent, 12},
             {(uint)Affixes.sub_ATKPercent, 4},
             {(uint)Affixes.sub_SPD, 4}
         }));
-            FuXuanContain.putRelic(RelicFactory.craftRelic((uint)Relics.Guard_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, uint>
+            FuXuanContain.putRelic(RelicFactory.craftRelic((uint)Relics.Guard_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HPPercent, 4},
             {(uint)Affixes.sub_SPD, 9},
             {(uint)Affixes.sub_CD, 6},
             {(uint)Affixes.sub_BE, 11}
         }));
-            FuXuanContain.putRelic(RelicFactory.craftRelic((uint)Relics.Disciple_Body_5star, 15, (uint)Affixes.main_BodyHPP, new Dictionary<uint, uint>
+            FuXuanContain.putRelic(RelicFactory.craftRelic((uint)Relics.Disciple_Body_5star, 15, (uint)Affixes.main_BodyHPP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_ATK, 40},
             {(uint)Affixes.sub_ATKPercent, 4},
             {(uint)Affixes.sub_DEFPercent, 10},
             {(uint)Affixes.sub_SPD, 6}
         }));
-            FuXuanContain.putRelic(RelicFactory.craftRelic((uint)Relics.Disciple_Shoe_5star, 15, (uint)Affixes.main_ShoesHPP, new Dictionary<uint, uint>
+            FuXuanContain.putRelic(RelicFactory.craftRelic((uint)Relics.Disciple_Shoe_5star, 15, (uint)Affixes.main_ShoesHPP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_ATK, 35},
             {(uint)Affixes.sub_ATKPercent, 9},
             {(uint)Affixes.sub_SPD, 6},
             {(uint)Affixes.sub_HP, 38}
         }));
-            FuXuanContain.putRelic(RelicFactory.craftRelic((uint)Planar.Xianzhou_Planar_5star, 15, (uint)Affixes.main_PlanarHPP, new Dictionary<uint, uint>
+            FuXuanContain.putRelic(RelicFactory.craftRelic((uint)Planar.Xianzhou_Planar_5star, 15, (uint)Affixes.main_PlanarHPP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_DEFPercent, 5},
             {(uint)Affixes.sub_SPD, 5},
             {(uint)Affixes.sub_EHR, 12},
             {(uint)Affixes.sub_ERES, 8}
         }));
-            FuXuanContain.putRelic(RelicFactory.craftRelic((uint)Planar.Xianzhou_Rope_5star, 15, (uint)Affixes.main_RopeHPP, new Dictionary<uint, uint>
+            FuXuanContain.putRelic(RelicFactory.craftRelic((uint)Planar.Xianzhou_Rope_5star, 15, (uint)Affixes.main_RopeHPP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HP, 38},
             {(uint)Affixes.sub_SPD, 4},
@@ -339,42 +341,42 @@ namespace FreeSR.Gateserver.Manager.Constants
             {(uint)Affixes.sub_ERES, 12}
         }));
             //define aventurine relics
-            AventurineContain.putRelic(RelicFactory.craftRelic((uint)Relics.Grand_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, uint>
+            AventurineContain.putRelic(RelicFactory.craftRelic((uint)Relics.Grand_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_ATK, 38},
             {(uint)Affixes.sub_SPD, 3},
             {(uint)Affixes.sub_CR, 3},
             {(uint)Affixes.sub_CD, 23}
         }));
-            AventurineContain.putRelic(RelicFactory.craftRelic((uint)Relics.Knight_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, uint>
+            AventurineContain.putRelic(RelicFactory.craftRelic((uint)Relics.Knight_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HPPercent, 8},
             {(uint)Affixes.sub_DEFPercent, 10},
             {(uint)Affixes.sub_CR, 3},
             {(uint)Affixes.sub_CD, 25}
         }));
-            AventurineContain.putRelic(RelicFactory.craftRelic((uint)Relics.Knight_Body_5star, 15, (uint)Affixes.main_BodyCD, new Dictionary<uint, uint>
+            AventurineContain.putRelic(RelicFactory.craftRelic((uint)Relics.Knight_Body_5star, 15, (uint)Affixes.main_BodyCD, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HPPercent, 8},
             {(uint)Affixes.sub_DEFPercent, 10},
             {(uint)Affixes.sub_CR, 3},
             {(uint)Affixes.sub_EHR, 12}
         }));
-            AventurineContain.putRelic(RelicFactory.craftRelic((uint)Relics.Grand_Shoe_5star, 15, (uint)Affixes.main_ShoesSPD, new Dictionary<uint, uint>
+            AventurineContain.putRelic(RelicFactory.craftRelic((uint)Relics.Grand_Shoe_5star, 15, (uint)Affixes.main_ShoesSPD, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HP, 80},
             {(uint)Affixes.sub_DEF, 19},
             {(uint)Affixes.sub_CR, 10},
             {(uint)Affixes.sub_CD, 11}
         }));
-            AventurineContain.putRelic(RelicFactory.craftRelic((uint)Planar.Salsotto_Planar_5star, 15, (uint)Affixes.main_PlanarDEFP, new Dictionary<uint, uint>
+            AventurineContain.putRelic(RelicFactory.craftRelic((uint)Planar.Salsotto_Planar_5star, 15, (uint)Affixes.main_PlanarDEFP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HPPercent, 5},
             {(uint)Affixes.sub_ATKPercent, 17},
             {(uint)Affixes.sub_CD, 7},
             {(uint)Affixes.sub_EHR, 9}
         }));
-            AventurineContain.putRelic(RelicFactory.craftRelic((uint)Planar.Salsotto_Rope_5star, 15, (uint)Affixes.main_RopeDEFP, new Dictionary<uint, uint>
+            AventurineContain.putRelic(RelicFactory.craftRelic((uint)Planar.Salsotto_Rope_5star, 15, (uint)Affixes.main_RopeDEFP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HP, 42},
             {(uint)Affixes.sub_DEF, 16},
@@ -382,42 +384,42 @@ namespace FreeSR.Gateserver.Manager.Constants
             {(uint)Affixes.sub_EHR, 8}
         }));
             //define argenti relics
-            ArgentiContain.putRelic(RelicFactory.craftRelic((uint)Relics.Musketeer_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, uint>
+            ArgentiContain.putRelic(RelicFactory.craftRelic((uint)Relics.Musketeer_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_DEF, 40},
             {(uint)Affixes.sub_ATKPercent, 7},
             {(uint)Affixes.sub_CR, 9},
             {(uint)Affixes.sub_CD, 12}
         }));
-            ArgentiContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, uint>
+            ArgentiContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HPPercent, 5},
             {(uint)Affixes.sub_CR, 9},
             {(uint)Affixes.sub_CD, 17},
             {(uint)Affixes.sub_EHR, 4}
         }));
-            ArgentiContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Body_5star, 15, (uint)Affixes.main_BodyCD, new Dictionary<uint, uint>
+            ArgentiContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Body_5star, 15, (uint)Affixes.main_BodyCD, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_ATK, 16},
             {(uint)Affixes.sub_DEFPercent, 10},
             {(uint)Affixes.sub_CR, 12},
             {(uint)Affixes.sub_EHR, 4}
         }));
-            ArgentiContain.putRelic(RelicFactory.craftRelic((uint)Relics.Musketeer_Shoe_5star, 15, (uint)Affixes.main_ShoesSPD, new Dictionary<uint, uint>
+            ArgentiContain.putRelic(RelicFactory.craftRelic((uint)Relics.Musketeer_Shoe_5star, 15, (uint)Affixes.main_ShoesSPD, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HP, 38},
             {(uint)Affixes.sub_ATKPercent, 8},
             {(uint)Affixes.sub_CR, 4},
             {(uint)Affixes.sub_CD, 25}
         }));
-            ArgentiContain.putRelic(RelicFactory.craftRelic((uint)Planar.Glamoth_Planar_5star, 15, (uint)Affixes.main_PlanarPHYS, new Dictionary<uint, uint>
+            ArgentiContain.putRelic(RelicFactory.craftRelic((uint)Planar.Glamoth_Planar_5star, 15, (uint)Affixes.main_PlanarPHYS, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_ATK, 21},
             {(uint)Affixes.sub_DEF, 38},
             {(uint)Affixes.sub_ATKPercent, 7},
             {(uint)Affixes.sub_CR, 13}
         }));
-            ArgentiContain.putRelic(RelicFactory.craftRelic((uint)Planar.Glamoth_Rope_5star, 15, (uint)Affixes.main_RopeATKP, new Dictionary<uint, uint>
+            ArgentiContain.putRelic(RelicFactory.craftRelic((uint)Planar.Glamoth_Rope_5star, 15, (uint)Affixes.main_RopeATKP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_ATK, 16},
             {(uint)Affixes.sub_HPPercent, 12},
@@ -425,42 +427,42 @@ namespace FreeSR.Gateserver.Manager.Constants
             {(uint)Affixes.sub_CD, 17}
         }));
             //define ruan mei relics
-            RuanMeiContain.putRelic(RelicFactory.craftRelic((uint)Relics.Thief_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, uint>
+            RuanMeiContain.putRelic(RelicFactory.craftRelic((uint)Relics.Thief_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_DEF, 16},
             {(uint)Affixes.sub_SPD, 9},
             {(uint)Affixes.sub_EHR, 9},
             {(uint)Affixes.sub_BE, 11}
         }));
-            RuanMeiContain.putRelic(RelicFactory.craftRelic((uint)Relics.Thief_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, uint>
+            RuanMeiContain.putRelic(RelicFactory.craftRelic((uint)Relics.Thief_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_SPD, 6},
             {(uint)Affixes.sub_EHR, 7},
             {(uint)Affixes.sub_ERES, 9},
             {(uint)Affixes.sub_BE, 12}
         }));
-            RuanMeiContain.putRelic(RelicFactory.craftRelic((uint)Relics.Thief_Body_5star, 15, (uint)Affixes.main_BodyHPP, new Dictionary<uint, uint>
+            RuanMeiContain.putRelic(RelicFactory.craftRelic((uint)Relics.Thief_Body_5star, 15, (uint)Affixes.main_BodyHPP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_DEF, 6},
             {(uint)Affixes.sub_SPD, 8},
             {(uint)Affixes.sub_EHR, 5},
             {(uint)Affixes.sub_ERES, 9}
         }));
-            RuanMeiContain.putRelic(RelicFactory.craftRelic((uint)Relics.Thief_Shoe_5star, 15, (uint)Affixes.main_ShoesSPD, new Dictionary<uint, uint>
+            RuanMeiContain.putRelic(RelicFactory.craftRelic((uint)Relics.Thief_Shoe_5star, 15, (uint)Affixes.main_ShoesSPD, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_ATK, 21},
             {(uint)Affixes.sub_ATKPercent, 9},
             {(uint)Affixes.sub_DEFPercent, 10},
             {(uint)Affixes.sub_BE, 19}
         }));
-            RuanMeiContain.putRelic(RelicFactory.craftRelic((uint)Planar.Xianzhou_Planar_5star, 15, (uint)Affixes.main_PlanarHPP, new Dictionary<uint, uint>
+            RuanMeiContain.putRelic(RelicFactory.craftRelic((uint)Planar.Xianzhou_Planar_5star, 15, (uint)Affixes.main_PlanarHPP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_DEFPercent, 11},
             {(uint)Affixes.sub_SPD, 9},
             {(uint)Affixes.sub_EHR, 4},
             {(uint)Affixes.sub_ERES, 5}
         }));
-            RuanMeiContain.putRelic(RelicFactory.craftRelic((uint)Planar.Xianzhou_Rope_5star, 15, (uint)Affixes.main_RopeEnergy, new Dictionary<uint, uint>
+            RuanMeiContain.putRelic(RelicFactory.craftRelic((uint)Planar.Xianzhou_Rope_5star, 15, (uint)Affixes.main_RopeEnergy, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HP, 38},
             {(uint)Affixes.sub_ATK, 19},
@@ -468,42 +470,42 @@ namespace FreeSR.Gateserver.Manager.Constants
             {(uint)Affixes.sub_BE, 24}
         }));
             //define huohuo relics
-            HuohuoContain.putRelic(RelicFactory.craftRelic((uint)Relics.Passerby_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, uint>
+            HuohuoContain.putRelic(RelicFactory.craftRelic((uint)Relics.Passerby_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HPPercent, 9},
             {(uint)Affixes.sub_DEFPercent, 5},
             {(uint)Affixes.sub_SPD, 6},
             {(uint)Affixes.sub_ERES, 8}
         }));
-            HuohuoContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, uint>
+            HuohuoContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HPPercent, 17},
             {(uint)Affixes.sub_DEFPercent, 5},
             {(uint)Affixes.sub_SPD, 4},
             {(uint)Affixes.sub_BE, 11}
         }));
-            HuohuoContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Body_5star, 15, (uint)Affixes.main_BodyOutgoingHeal, new Dictionary<uint, uint>
+            HuohuoContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Body_5star, 15, (uint)Affixes.main_BodyOutgoingHeal, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HP, 80},
             {(uint)Affixes.sub_CD, 11},
             {(uint)Affixes.sub_ERES, 8},
             {(uint)Affixes.sub_BE, 17}
         }));
-            HuohuoContain.putRelic(RelicFactory.craftRelic((uint)Relics.Passerby_Shoe_5star, 15, (uint)Affixes.main_ShoesSPD, new Dictionary<uint, uint>
+            HuohuoContain.putRelic(RelicFactory.craftRelic((uint)Relics.Passerby_Shoe_5star, 15, (uint)Affixes.main_ShoesSPD, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_DEF, 38},
             {(uint)Affixes.sub_HPPercent, 8},
             {(uint)Affixes.sub_ATKPercent, 4},
             {(uint)Affixes.sub_EHR, 12}
         }));
-            HuohuoContain.putRelic(RelicFactory.craftRelic((uint)Planar.Xianzhou_Planar_5star, 15, (uint)Affixes.main_PlanarHPP, new Dictionary<uint, uint>
+            HuohuoContain.putRelic(RelicFactory.craftRelic((uint)Planar.Xianzhou_Planar_5star, 15, (uint)Affixes.main_PlanarHPP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HP, 80},
             {(uint)Affixes.sub_DEF, 61},
             {(uint)Affixes.sub_ATKPercent, 9},
             {(uint)Affixes.sub_ERES, 4}
         }));
-            HuohuoContain.putRelic(RelicFactory.craftRelic((uint)Planar.Xianzhou_Rope_5star, 15, (uint)Affixes.main_RopeHPP, new Dictionary<uint, uint>
+            HuohuoContain.putRelic(RelicFactory.craftRelic((uint)Planar.Xianzhou_Rope_5star, 15, (uint)Affixes.main_RopeHPP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HP, 42},
             {(uint)Affixes.sub_ATK, 38},
@@ -511,42 +513,42 @@ namespace FreeSR.Gateserver.Manager.Constants
             {(uint)Affixes.sub_BE, 17}
         }));
             //define arlan relics
-            ArlanContain.putRelic(RelicFactory.craftRelic((uint)Relics.Disciple_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, uint>
+            ArlanContain.putRelic(RelicFactory.craftRelic((uint)Relics.Disciple_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_DEF, 40},
             {(uint)Affixes.sub_DEFPercent, 10},
             {(uint)Affixes.sub_CR, 9},
             {(uint)Affixes.sub_CD, 13}
         }));
-            ArlanContain.putRelic(RelicFactory.craftRelic((uint)Relics.Disciple_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, uint>
+            ArlanContain.putRelic(RelicFactory.craftRelic((uint)Relics.Disciple_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HPPercent, 5},
             {(uint)Affixes.sub_DEFPercent, 11},
             {(uint)Affixes.sub_SPD, 4},
             {(uint)Affixes.sub_CR, 13}
         }));
-            ArlanContain.putRelic(RelicFactory.craftRelic((uint)Relics.Disciple_Body_5star, 15, (uint)Affixes.main_BodyCD, new Dictionary<uint, uint>
+            ArlanContain.putRelic(RelicFactory.craftRelic((uint)Relics.Disciple_Body_5star, 15, (uint)Affixes.main_BodyCD, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_ATKPercent, 8},
             {(uint)Affixes.sub_DEFPercent, 9},
             {(uint)Affixes.sub_CR, 9},
             {(uint)Affixes.sub_ERES, 4}
         }));
-            ArlanContain.putRelic(RelicFactory.craftRelic((uint)Relics.Disciple_Shoe_5star, 15, (uint)Affixes.main_ShoesSPD, new Dictionary<uint, uint>
+            ArlanContain.putRelic(RelicFactory.craftRelic((uint)Relics.Disciple_Shoe_5star, 15, (uint)Affixes.main_ShoesSPD, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HP, 42},
             {(uint)Affixes.sub_ATK, 50},
             {(uint)Affixes.sub_CR, 3},
             {(uint)Affixes.sub_CD, 24}
         }));
-            ArlanContain.putRelic(RelicFactory.craftRelic((uint)Planar.Taikiyan_Planar_5star, 15, (uint)Affixes.main_PlanarELEC, new Dictionary<uint, uint>
+            ArlanContain.putRelic(RelicFactory.craftRelic((uint)Planar.Taikiyan_Planar_5star, 15, (uint)Affixes.main_PlanarELEC, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_ATKPercent, 7},
             {(uint)Affixes.sub_SPD, 2},
             {(uint)Affixes.sub_CR, 10},
             {(uint)Affixes.sub_ERES, 9}
         }));
-            ArlanContain.putRelic(RelicFactory.craftRelic((uint)Planar.Taikiyan_Rope_5star, 15, (uint)Affixes.main_RopeATKP, new Dictionary<uint, uint>
+            ArlanContain.putRelic(RelicFactory.craftRelic((uint)Planar.Taikiyan_Rope_5star, 15, (uint)Affixes.main_RopeATKP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_DEF, 16},
             {(uint)Affixes.sub_HPPercent, 11},
@@ -554,42 +556,42 @@ namespace FreeSR.Gateserver.Manager.Constants
             {(uint)Affixes.sub_CD, 19}
         }));
             //define asta relics
-            AstaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Thief_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, uint>
+            AstaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Thief_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_SPD, 4},
             {(uint)Affixes.sub_CR, 6},
             {(uint)Affixes.sub_EHR, 8},
             {(uint)Affixes.sub_BE, 12}
         }));
-            AstaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, uint>
+            AstaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HP, 84},
             {(uint)Affixes.sub_ATKPercent, 8},
             {(uint)Affixes.sub_DEFPercent, 10},
             {(uint)Affixes.sub_SPD, 4}
         }));
-            AstaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Thief_Body_5star, 15, (uint)Affixes.main_BodyHPP, new Dictionary<uint, uint>
+            AstaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Thief_Body_5star, 15, (uint)Affixes.main_BodyHPP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_ATK, 42},
             {(uint)Affixes.sub_SPD, 4},
             {(uint)Affixes.sub_CD, 17},
             {(uint)Affixes.sub_BE, 11}
         }));
-            AstaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Shoe_5star, 15, (uint)Affixes.main_ShoesSPD, new Dictionary<uint, uint>
+            AstaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Shoe_5star, 15, (uint)Affixes.main_ShoesSPD, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_ATK, 16},
             {(uint)Affixes.sub_DEF, 19},
             {(uint)Affixes.sub_ATKPercent, 9},
             {(uint)Affixes.sub_BE, 24}
         }));
-            AstaContain.putRelic(RelicFactory.craftRelic((uint)Planar.Talia_Planar_5star, 15, (uint)Affixes.main_PlanarATKP, new Dictionary<uint, uint>
+            AstaContain.putRelic(RelicFactory.craftRelic((uint)Planar.Talia_Planar_5star, 15, (uint)Affixes.main_PlanarATKP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HP, 71},
             {(uint)Affixes.sub_ATK, 40},
             {(uint)Affixes.sub_DEFPercent, 10},
             {(uint)Affixes.sub_SPD, 4}
         }));
-            AstaContain.putRelic(RelicFactory.craftRelic((uint)Planar.Talia_Rope_5star, 15, (uint)Affixes.main_RopeEnergy, new Dictionary<uint, uint>
+            AstaContain.putRelic(RelicFactory.craftRelic((uint)Planar.Talia_Rope_5star, 15, (uint)Affixes.main_RopeEnergy, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_SPD, 11},
             {(uint)Affixes.sub_CR, 3},
@@ -597,42 +599,42 @@ namespace FreeSR.Gateserver.Manager.Constants
             {(uint)Affixes.sub_EHR, 9}
         }));
             //define bailu relics
-            BailuContain.putRelic(RelicFactory.craftRelic((uint)Relics.Disciple_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, uint>
+            BailuContain.putRelic(RelicFactory.craftRelic((uint)Relics.Disciple_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_DEFPercent, 10},
             {(uint)Affixes.sub_SPD, 4},
             {(uint)Affixes.sub_CD, 18},
             {(uint)Affixes.sub_BE, 11}
         }));
-            BailuContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, uint>
+            BailuContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HP, 122},
             {(uint)Affixes.sub_HPPercent, 9},
             {(uint)Affixes.sub_ATKPercent, 9},
             {(uint)Affixes.sub_CR, 4}
         }));
-            BailuContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Body_5star, 15, (uint)Affixes.main_BodyHPP, new Dictionary<uint, uint>
+            BailuContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Body_5star, 15, (uint)Affixes.main_BodyHPP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_DEF, 19},
             {(uint)Affixes.sub_SPD, 4},
             {(uint)Affixes.sub_CD, 11},
             {(uint)Affixes.sub_EHR, 12}
         }));
-            BailuContain.putRelic(RelicFactory.craftRelic((uint)Relics.Disciple_Shoe_5star, 15, (uint)Affixes.main_ShoesHPP, new Dictionary<uint, uint>
+            BailuContain.putRelic(RelicFactory.craftRelic((uint)Relics.Disciple_Shoe_5star, 15, (uint)Affixes.main_ShoesHPP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_DEFPercent, 6},
             {(uint)Affixes.sub_SPD, 4},
             {(uint)Affixes.sub_CR, 6},
             {(uint)Affixes.sub_ERES, 12}
         }));
-            BailuContain.putRelic(RelicFactory.craftRelic((uint)Planar.Xianzhou_Planar_5star, 15, (uint)Affixes.main_PlanarHPP, new Dictionary<uint, uint>
+            BailuContain.putRelic(RelicFactory.craftRelic((uint)Planar.Xianzhou_Planar_5star, 15, (uint)Affixes.main_PlanarHPP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_DEFPercent, 20},
             {(uint)Affixes.sub_SPD, 2},
             {(uint)Affixes.sub_EHR, 5},
             {(uint)Affixes.sub_BE, 11}
         }));
-            BailuContain.putRelic(RelicFactory.craftRelic((uint)Planar.Xianzhou_Rope_5star, 15, (uint)Affixes.main_RopeHPP, new Dictionary<uint, uint>
+            BailuContain.putRelic(RelicFactory.craftRelic((uint)Planar.Xianzhou_Rope_5star, 15, (uint)Affixes.main_RopeHPP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HP, 110},
             {(uint)Affixes.sub_SPD, 4},
@@ -640,42 +642,42 @@ namespace FreeSR.Gateserver.Manager.Constants
             {(uint)Affixes.sub_ERES, 4}
         }));
             //define blade relics
-            BladeContain.putRelic(RelicFactory.craftRelic((uint)Relics.Disciple_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, uint>
+            BladeContain.putRelic(RelicFactory.craftRelic((uint)Relics.Disciple_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HPPercent, 8},
             {(uint)Affixes.sub_SPD, 7},
             {(uint)Affixes.sub_CR, 3},
             {(uint)Affixes.sub_CD, 11}
         }));
-            BladeContain.putRelic(RelicFactory.craftRelic((uint)Relics.Disciple_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, uint>
+            BladeContain.putRelic(RelicFactory.craftRelic((uint)Relics.Disciple_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HPPercent, 9},
             {(uint)Affixes.sub_SPD, 4},
             {(uint)Affixes.sub_CD, 17},
             {(uint)Affixes.sub_BE, 12}
         }));
-            BladeContain.putRelic(RelicFactory.craftRelic((uint)Relics.Disciple_Body_5star, 15, (uint)Affixes.main_BodyCD, new Dictionary<uint, uint>
+            BladeContain.putRelic(RelicFactory.craftRelic((uint)Relics.Disciple_Body_5star, 15, (uint)Affixes.main_BodyCD, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_DEF, 35},
             {(uint)Affixes.sub_HPPercent, 4},
             {(uint)Affixes.sub_CR, 11},
             {(uint)Affixes.sub_EHR, 4}
         }));
-            BladeContain.putRelic(RelicFactory.craftRelic((uint)Relics.Disciple_Shoe_5star, 15, (uint)Affixes.main_ShoesSPD, new Dictionary<uint, uint>
+            BladeContain.putRelic(RelicFactory.craftRelic((uint)Relics.Disciple_Shoe_5star, 15, (uint)Affixes.main_ShoesSPD, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HPPercent, 17},
             {(uint)Affixes.sub_ATKPercent, 4},
             {(uint)Affixes.sub_CR, 3},
             {(uint)Affixes.sub_CD, 11}
         }));
-            BladeContain.putRelic(RelicFactory.craftRelic((uint)Planar.Salsotto_Planar_5star, 15, (uint)Affixes.main_PlanarWIND, new Dictionary<uint, uint>
+            BladeContain.putRelic(RelicFactory.craftRelic((uint)Planar.Salsotto_Planar_5star, 15, (uint)Affixes.main_PlanarWIND, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HPPercent, 8},
             {(uint)Affixes.sub_CR, 12},
             {(uint)Affixes.sub_ERES, 4},
             {(uint)Affixes.sub_BE, 6}
         }));
-            BladeContain.putRelic(RelicFactory.craftRelic((uint)Planar.Salsotto_Rope_5star, 15, (uint)Affixes.main_RopeHPP, new Dictionary<uint, uint>
+            BladeContain.putRelic(RelicFactory.craftRelic((uint)Planar.Salsotto_Rope_5star, 15, (uint)Affixes.main_RopeHPP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HP, 76},
             {(uint)Affixes.sub_ATKPercent, 4},
@@ -683,42 +685,42 @@ namespace FreeSR.Gateserver.Manager.Constants
             {(uint)Affixes.sub_CD, 29}
         }));
             //define bronya relics
-            BronyaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, uint>
+            BronyaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_CR, 3},
             {(uint)Affixes.sub_BE, 18},
             {(uint)Affixes.sub_SPD, 8},
             {(uint)Affixes.sub_ATKPercent, 5}
         }));
-            BronyaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, uint>
+            BronyaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_CD, 18},
             {(uint)Affixes.sub_DEF, 19},
             {(uint)Affixes.sub_SPD, 7},
             {(uint)Affixes.sub_HP, 76}
         }));
-            BronyaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Disciple_Body_5star, 15, (uint)Affixes.main_BodyCD, new Dictionary<uint, uint>
+            BronyaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Disciple_Body_5star, 15, (uint)Affixes.main_BodyCD, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_SPD, 10},
             {(uint)Affixes.sub_DEF, 16},
             {(uint)Affixes.sub_ERES, 8},
             {(uint)Affixes.sub_HP, 42}
         }));
-            BronyaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Disciple_Shoe_5star, 15, (uint)Affixes.main_ShoesSPD, new Dictionary<uint, uint>
+            BronyaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Disciple_Shoe_5star, 15, (uint)Affixes.main_ShoesSPD, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_CD, 19},
             {(uint)Affixes.sub_EHR, 4},
             {(uint)Affixes.sub_BE, 17},
             {(uint)Affixes.sub_ATK, 38}
         }));
-            BronyaContain.putRelic(RelicFactory.craftRelic((uint)Planar.Insumousu_Planar_5star, 15, (uint)Affixes.main_PlanarHPP, new Dictionary<uint, uint>
+            BronyaContain.putRelic(RelicFactory.craftRelic((uint)Planar.Insumousu_Planar_5star, 15, (uint)Affixes.main_PlanarHPP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_CD, 19},
             {(uint)Affixes.sub_ERES, 9},
             {(uint)Affixes.sub_SPD, 5},
             {(uint)Affixes.sub_DEF, 38}
         }));
-            BronyaContain.putRelic(RelicFactory.craftRelic((uint)Planar.Insumousu_Rope_5star, 15, (uint)Affixes.main_RopeEnergy, new Dictionary<uint, uint>
+            BronyaContain.putRelic(RelicFactory.craftRelic((uint)Planar.Insumousu_Rope_5star, 15, (uint)Affixes.main_RopeEnergy, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_CD, 23},
             {(uint)Affixes.sub_DEF, 19},
@@ -726,42 +728,42 @@ namespace FreeSR.Gateserver.Manager.Constants
             {(uint)Affixes.sub_HP, 84}
         }));
             //define clara relics
-            ClaraContain.putRelic(RelicFactory.craftRelic((uint)Relics.Champion_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, uint>
+            ClaraContain.putRelic(RelicFactory.craftRelic((uint)Relics.Champion_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_CD, 24},
             {(uint)Affixes.sub_ERES, 9},
             {(uint)Affixes.sub_EHR, 4},
             {(uint)Affixes.sub_ATKPercent, 5}
         }));
-            ClaraContain.putRelic(RelicFactory.craftRelic((uint)Relics.Grand_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, uint>
+            ClaraContain.putRelic(RelicFactory.craftRelic((uint)Relics.Grand_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_CR, 12},
             {(uint)Affixes.sub_ERES, 4},
             {(uint)Affixes.sub_CD, 13},
             {(uint)Affixes.sub_HPPercent, 8}
         }));
-            ClaraContain.putRelic(RelicFactory.craftRelic((uint)Relics.Grand_Body_5star, 15, (uint)Affixes.main_BodyCD, new Dictionary<uint, uint>
+            ClaraContain.putRelic(RelicFactory.craftRelic((uint)Relics.Grand_Body_5star, 15, (uint)Affixes.main_BodyCD, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_CR, 8},
             {(uint)Affixes.sub_DEFPercent, 10},
             {(uint)Affixes.sub_EHR, 4},
             {(uint)Affixes.sub_HP, 84}
         }));
-            ClaraContain.putRelic(RelicFactory.craftRelic((uint)Relics.Champion_Shoe_5star, 15, (uint)Affixes.main_ShoesATKP, new Dictionary<uint, uint>
+            ClaraContain.putRelic(RelicFactory.craftRelic((uint)Relics.Champion_Shoe_5star, 15, (uint)Affixes.main_ShoesATKP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_CR, 6},
             {(uint)Affixes.sub_BE, 13},
             {(uint)Affixes.sub_CD, 12},
             {(uint)Affixes.sub_DEFPercent, 11}
         }));
-            ClaraContain.putRelic(RelicFactory.craftRelic((uint)Planar.Salsotto_Planar_5star, 15, (uint)Affixes.main_PlanarPHYS, new Dictionary<uint, uint>
+            ClaraContain.putRelic(RelicFactory.craftRelic((uint)Planar.Salsotto_Planar_5star, 15, (uint)Affixes.main_PlanarPHYS, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_CD, 17},
             {(uint)Affixes.sub_ATKPercent, 4},
             {(uint)Affixes.sub_EHR, 12},
             {(uint)Affixes.sub_ATK, 16}
         }));
-            ClaraContain.putRelic(RelicFactory.craftRelic((uint)Planar.Salsotto_Rope_5star, 15, (uint)Affixes.main_RopeATKP, new Dictionary<uint, uint>
+            ClaraContain.putRelic(RelicFactory.craftRelic((uint)Planar.Salsotto_Rope_5star, 15, (uint)Affixes.main_RopeATKP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_CR, 6},
             {(uint)Affixes.sub_SPD, 2},
@@ -769,42 +771,42 @@ namespace FreeSR.Gateserver.Manager.Constants
             {(uint)Affixes.sub_HP, 38}
         }));
             //define dan heng relics
-            DanHengContain.putRelic(RelicFactory.craftRelic((uint)Relics.Eagle_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, uint>
+            DanHengContain.putRelic(RelicFactory.craftRelic((uint)Relics.Eagle_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_ATKPercent, 12},
             {(uint)Affixes.sub_SPD, 4},
             {(uint)Affixes.sub_CR, 3},
             {(uint)Affixes.sub_CD, 13}
         }));
-            DanHengContain.putRelic(RelicFactory.craftRelic((uint)Relics.Eagle_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, uint>
+            DanHengContain.putRelic(RelicFactory.craftRelic((uint)Relics.Eagle_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_DEF, 38},
             {(uint)Affixes.sub_ATKPercent, 8},
             {(uint)Affixes.sub_CR, 7},
             {(uint)Affixes.sub_CD, 11}
         }));
-            DanHengContain.putRelic(RelicFactory.craftRelic((uint)Relics.Eagle_Body_5star, 15, (uint)Affixes.main_BodyCR, new Dictionary<uint, uint>
+            DanHengContain.putRelic(RelicFactory.craftRelic((uint)Relics.Eagle_Body_5star, 15, (uint)Affixes.main_BodyCR, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_DEF, 61},
             {(uint)Affixes.sub_DEFPercent, 5},
             {(uint)Affixes.sub_SPD, 4},
             {(uint)Affixes.sub_CD, 13}
         }));
-            DanHengContain.putRelic(RelicFactory.craftRelic((uint)Relics.Eagle_Shoe_5star, 15, (uint)Affixes.main_ShoesATKP, new Dictionary<uint, uint>
+            DanHengContain.putRelic(RelicFactory.craftRelic((uint)Relics.Eagle_Shoe_5star, 15, (uint)Affixes.main_ShoesATKP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HP, 42},
             {(uint)Affixes.sub_CR, 9},
             {(uint)Affixes.sub_CD, 17},
             {(uint)Affixes.sub_EHR, 9}
         }));
-            DanHengContain.putRelic(RelicFactory.craftRelic((uint)Planar.Taikiyan_Planar_5star, 15, (uint)Affixes.main_PlanarWIND, new Dictionary<uint, uint>
+            DanHengContain.putRelic(RelicFactory.craftRelic((uint)Planar.Taikiyan_Planar_5star, 15, (uint)Affixes.main_PlanarWIND, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HP, 76},
             {(uint)Affixes.sub_ATKPercent, 12},
             {(uint)Affixes.sub_SPD, 6},
             {(uint)Affixes.sub_CD, 6}
         }));
-            DanHengContain.putRelic(RelicFactory.craftRelic((uint)Planar.Taikiyan_Rope_5star, 15, (uint)Affixes.main_RopeATKP, new Dictionary<uint, uint>
+            DanHengContain.putRelic(RelicFactory.craftRelic((uint)Planar.Taikiyan_Rope_5star, 15, (uint)Affixes.main_RopeATKP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_ATK, 19},
             {(uint)Affixes.sub_SPD, 9},
@@ -812,42 +814,42 @@ namespace FreeSR.Gateserver.Manager.Constants
             {(uint)Affixes.sub_EHR, 5}
         }));
             //define dan heng il relics
-            DanHengILContain.putRelic(RelicFactory.craftRelic((uint)Relics.Musketeer_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, uint>
+            DanHengILContain.putRelic(RelicFactory.craftRelic((uint)Relics.Musketeer_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_ATKPercent, 7},
             {(uint)Affixes.sub_CR, 10},
             {(uint)Affixes.sub_CD, 11},
             {(uint)Affixes.sub_BE, 6}
         }));
-            DanHengILContain.putRelic(RelicFactory.craftRelic((uint)Relics.Wastelander_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, uint>
+            DanHengILContain.putRelic(RelicFactory.craftRelic((uint)Relics.Wastelander_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HPPercent, 4},
             {(uint)Affixes.sub_ATKPercent, 4},
             {(uint)Affixes.sub_CR, 13},
             {(uint)Affixes.sub_BE, 11}
         }));
-            DanHengILContain.putRelic(RelicFactory.craftRelic((uint)Relics.Wastelander_Body_5star, 15, (uint)Affixes.main_BodyCD, new Dictionary<uint, uint>
+            DanHengILContain.putRelic(RelicFactory.craftRelic((uint)Relics.Wastelander_Body_5star, 15, (uint)Affixes.main_BodyCD, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HPPercent, 8},
             {(uint)Affixes.sub_CR, 11},
             {(uint)Affixes.sub_EHR, 4},
             {(uint)Affixes.sub_BE, 13}
         }));
-            DanHengILContain.putRelic(RelicFactory.craftRelic((uint)Relics.Musketeer_Shoe_5star, 15, (uint)Affixes.main_ShoesSPD, new Dictionary<uint, uint>
+            DanHengILContain.putRelic(RelicFactory.craftRelic((uint)Relics.Musketeer_Shoe_5star, 15, (uint)Affixes.main_ShoesSPD, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_ATK, 33},
             {(uint)Affixes.sub_DEFPercent, 10},
             {(uint)Affixes.sub_CR, 13},
             {(uint)Affixes.sub_EHR, 4}
         }));
-            DanHengILContain.putRelic(RelicFactory.craftRelic((uint)Planar.Taikiyan_Planar_5star, 15, (uint)Affixes.main_PlanarIMG, new Dictionary<uint, uint>
+            DanHengILContain.putRelic(RelicFactory.craftRelic((uint)Planar.Taikiyan_Planar_5star, 15, (uint)Affixes.main_PlanarIMG, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_DEF, 61},
             {(uint)Affixes.sub_HPPercent, 5},
             {(uint)Affixes.sub_DEFPercent, 5},
             {(uint)Affixes.sub_CD, 18}
         }));
-            DanHengILContain.putRelic(RelicFactory.craftRelic((uint)Planar.Taikiyan_Rope_5star, 15, (uint)Affixes.main_RopeATKP, new Dictionary<uint, uint>
+            DanHengILContain.putRelic(RelicFactory.craftRelic((uint)Planar.Taikiyan_Rope_5star, 15, (uint)Affixes.main_RopeATKP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_SPD, 8},
             {(uint)Affixes.sub_CD, 6},
@@ -855,42 +857,42 @@ namespace FreeSR.Gateserver.Manager.Constants
             {(uint)Affixes.sub_BE, 13}
         }));
             //define dr ratio relics
-            DrRatioContain.putRelic(RelicFactory.craftRelic((uint)Relics.Grand_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, uint>
+            DrRatioContain.putRelic(RelicFactory.craftRelic((uint)Relics.Grand_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HPPercent, 4},
             {(uint)Affixes.sub_ATKPercent, 9},
             {(uint)Affixes.sub_CR, 9},
             {(uint)Affixes.sub_CD, 13}
         }));
-            DrRatioContain.putRelic(RelicFactory.craftRelic((uint)Relics.Wastelander_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, uint>
+            DrRatioContain.putRelic(RelicFactory.craftRelic((uint)Relics.Wastelander_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_DEFPercent, 11},
             {(uint)Affixes.sub_CR, 3},
             {(uint)Affixes.sub_CD, 23},
             {(uint)Affixes.sub_ERES, 4}
         }));
-            DrRatioContain.putRelic(RelicFactory.craftRelic((uint)Relics.Grand_Body_5star, 15, (uint)Affixes.main_BodyCD, new Dictionary<uint, uint>
+            DrRatioContain.putRelic(RelicFactory.craftRelic((uint)Relics.Grand_Body_5star, 15, (uint)Affixes.main_BodyCD, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HPPercent, 12},
             {(uint)Affixes.sub_ATKPercent, 5},
             {(uint)Affixes.sub_DEFPercent, 10},
             {(uint)Affixes.sub_CR, 6}
         }));
-            DrRatioContain.putRelic(RelicFactory.craftRelic((uint)Relics.Wastelander_Shoe_5star, 15, (uint)Affixes.main_ShoesSPD, new Dictionary<uint, uint>
+            DrRatioContain.putRelic(RelicFactory.craftRelic((uint)Relics.Wastelander_Shoe_5star, 15, (uint)Affixes.main_ShoesSPD, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_DEFPercent, 11},
             {(uint)Affixes.sub_CR, 6},
             {(uint)Affixes.sub_CD, 17},
             {(uint)Affixes.sub_EHR, 4}
         }));
-            DrRatioContain.putRelic(RelicFactory.craftRelic((uint)Planar.Salsotto_Planar_5star, 15, (uint)Affixes.main_PlanarIMG, new Dictionary<uint, uint>
+            DrRatioContain.putRelic(RelicFactory.craftRelic((uint)Planar.Salsotto_Planar_5star, 15, (uint)Affixes.main_PlanarIMG, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HP, 76},
             {(uint)Affixes.sub_DEF, 42},
             {(uint)Affixes.sub_CR, 6},
             {(uint)Affixes.sub_CD, 12}
         }));
-            DrRatioContain.putRelic(RelicFactory.craftRelic((uint)Planar.Salsotto_Rope_5star, 15, (uint)Affixes.main_RopeATKP, new Dictionary<uint, uint>
+            DrRatioContain.putRelic(RelicFactory.craftRelic((uint)Planar.Salsotto_Rope_5star, 15, (uint)Affixes.main_RopeATKP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_CR, 9},
             {(uint)Affixes.sub_CD, 18},
@@ -898,42 +900,42 @@ namespace FreeSR.Gateserver.Manager.Constants
             {(uint)Affixes.sub_BE, 6}
         }));
             //define gallagher relics
-            GallagherContain.putRelic(RelicFactory.craftRelic((uint)Relics.Thief_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, uint>
+            GallagherContain.putRelic(RelicFactory.craftRelic((uint)Relics.Thief_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_SPD, 8},
             {(uint)Affixes.sub_EHR, 4},
             {(uint)Affixes.sub_BE, 19},
             {(uint)Affixes.sub_ATK, 21}
         }));
-            GallagherContain.putRelic(RelicFactory.craftRelic((uint)Relics.Thief_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, uint>
+            GallagherContain.putRelic(RelicFactory.craftRelic((uint)Relics.Thief_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_SPD, 5},
             {(uint)Affixes.sub_ERES, 9},
             {(uint)Affixes.sub_BE, 11},
             {(uint)Affixes.sub_HPPercent, 7}
         }));
-            GallagherContain.putRelic(RelicFactory.craftRelic((uint)Relics.Thief_Body_5star, 15, (uint)Affixes.main_BodyOutgoingHeal, new Dictionary<uint, uint>
+            GallagherContain.putRelic(RelicFactory.craftRelic((uint)Relics.Thief_Body_5star, 15, (uint)Affixes.main_BodyOutgoingHeal, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_CD, 13},
             {(uint)Affixes.sub_EHR, 9},
             {(uint)Affixes.sub_BE, 12},
             {(uint)Affixes.sub_DEFPercent, 11}
         }));
-            GallagherContain.putRelic(RelicFactory.craftRelic((uint)Relics.Thief_Shoe_5star, 15, (uint)Affixes.main_ShoesSPD, new Dictionary<uint, uint>
+            GallagherContain.putRelic(RelicFactory.craftRelic((uint)Relics.Thief_Shoe_5star, 15, (uint)Affixes.main_ShoesSPD, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_CR, 6},
             {(uint)Affixes.sub_ERES, 5},
             {(uint)Affixes.sub_CD, 12},
             {(uint)Affixes.sub_ATKPercent, 11}
         }));
-            GallagherContain.putRelic(RelicFactory.craftRelic((uint)Planar.Talia_Planar_5star, 15, (uint)Affixes.main_PlanarHPP, new Dictionary<uint, uint>
+            GallagherContain.putRelic(RelicFactory.craftRelic((uint)Planar.Talia_Planar_5star, 15, (uint)Affixes.main_PlanarHPP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_SPD, 5},
             {(uint)Affixes.sub_DEFPercent, 10},
             {(uint)Affixes.sub_BE, 19},
             {(uint)Affixes.sub_HP, 38}
         }));
-            GallagherContain.putRelic(RelicFactory.craftRelic((uint)Planar.Talia_Rope_5star, 15, (uint)Affixes.main_RopeBE, new Dictionary<uint, uint>
+            GallagherContain.putRelic(RelicFactory.craftRelic((uint)Planar.Talia_Rope_5star, 15, (uint)Affixes.main_RopeBE, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_SPD, 7},
             {(uint)Affixes.sub_ERES, 4},
@@ -941,42 +943,42 @@ namespace FreeSR.Gateserver.Manager.Constants
             {(uint)Affixes.sub_DEFPercent, 10}
         }));
             //define gepard relics
-            GepardContain.putRelic(RelicFactory.craftRelic((uint)Relics.Knight_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, uint>
+            GepardContain.putRelic(RelicFactory.craftRelic((uint)Relics.Knight_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_CR, 3},
             {(uint)Affixes.sub_ERES, 12},
             {(uint)Affixes.sub_EHR, 8},
             {(uint)Affixes.sub_DEFPercent, 10}
         }));
-            GepardContain.putRelic(RelicFactory.craftRelic((uint)Relics.Knight_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, uint>
+            GepardContain.putRelic(RelicFactory.craftRelic((uint)Relics.Knight_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_CD, 11},
             {(uint)Affixes.sub_DEFPercent, 16},
             {(uint)Affixes.sub_EHR, 12},
             {(uint)Affixes.sub_HP, 42}
         }));
-            GepardContain.putRelic(RelicFactory.craftRelic((uint)Relics.Knight_Body_5star, 15, (uint)Affixes.main_BodyEHR, new Dictionary<uint, uint>
+            GepardContain.putRelic(RelicFactory.craftRelic((uint)Relics.Knight_Body_5star, 15, (uint)Affixes.main_BodyEHR, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_BE, 6},
             {(uint)Affixes.sub_ATK, 55},
             {(uint)Affixes.sub_ERES, 16},
             {(uint)Affixes.sub_DEF, 19}
         }));
-            GepardContain.putRelic(RelicFactory.craftRelic((uint)Relics.Knight_Shoe_5star, 15, (uint)Affixes.main_ShoesSPD, new Dictionary<uint, uint>
+            GepardContain.putRelic(RelicFactory.craftRelic((uint)Relics.Knight_Shoe_5star, 15, (uint)Affixes.main_ShoesSPD, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_CR, 9},
             {(uint)Affixes.sub_DEFPercent, 9},
             {(uint)Affixes.sub_ERES, 8},
             {(uint)Affixes.sub_ATK, 35}
         }));
-            GepardContain.putRelic(RelicFactory.craftRelic((uint)Planar.Belobog_Planar_5star, 15, (uint)Affixes.main_PlanarDEFP, new Dictionary<uint, uint>
+            GepardContain.putRelic(RelicFactory.craftRelic((uint)Planar.Belobog_Planar_5star, 15, (uint)Affixes.main_PlanarDEFP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_CR, 3},
             {(uint)Affixes.sub_BE, 12},
             {(uint)Affixes.sub_CD, 18},
             {(uint)Affixes.sub_ATKPercent, 8}
         }));
-            GepardContain.putRelic(RelicFactory.craftRelic((uint)Planar.Belobog_Rope_5star, 15, (uint)Affixes.main_RopeEnergy, new Dictionary<uint, uint>
+            GepardContain.putRelic(RelicFactory.craftRelic((uint)Planar.Belobog_Rope_5star, 15, (uint)Affixes.main_RopeEnergy, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_SPD, 5},
             {(uint)Affixes.sub_DEFPercent, 11},
@@ -984,42 +986,42 @@ namespace FreeSR.Gateserver.Manager.Constants
             {(uint)Affixes.sub_HP, 101}
         }));
             //define guinaifen relics
-            GuinaifenContain.putRelic(RelicFactory.craftRelic((uint)Relics.Prisoner_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, uint>
+            GuinaifenContain.putRelic(RelicFactory.craftRelic((uint)Relics.Prisoner_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_ATKPercent, 4},
             {(uint)Affixes.sub_SPD, 7},
             {(uint)Affixes.sub_EHR, 9},
             {(uint)Affixes.sub_ERES, 9}
         }));
-            GuinaifenContain.putRelic(RelicFactory.craftRelic((uint)Relics.Prisoner_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, uint>
+            GuinaifenContain.putRelic(RelicFactory.craftRelic((uint)Relics.Prisoner_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HPPercent, 8},
             {(uint)Affixes.sub_ATKPercent, 4},
             {(uint)Affixes.sub_SPD, 12},
             {(uint)Affixes.sub_EHR, 5}
         }));
-            GuinaifenContain.putRelic(RelicFactory.craftRelic((uint)Relics.Prisoner_Body_5star, 15, (uint)Affixes.main_BodyATKP, new Dictionary<uint, uint>
+            GuinaifenContain.putRelic(RelicFactory.craftRelic((uint)Relics.Prisoner_Body_5star, 15, (uint)Affixes.main_BodyATKP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HP, 80},
             {(uint)Affixes.sub_EHR, 8},
             {(uint)Affixes.sub_ERES, 12},
             {(uint)Affixes.sub_BE, 6}
         }));
-            GuinaifenContain.putRelic(RelicFactory.craftRelic((uint)Relics.Prisoner_Shoe_5star, 15, (uint)Affixes.main_ShoesATKP, new Dictionary<uint, uint>
+            GuinaifenContain.putRelic(RelicFactory.craftRelic((uint)Relics.Prisoner_Shoe_5star, 15, (uint)Affixes.main_ShoesATKP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_ATK, 21},
             {(uint)Affixes.sub_CR, 7},
             {(uint)Affixes.sub_CD, 11},
             {(uint)Affixes.sub_EHR, 12}
         }));
-            GuinaifenContain.putRelic(RelicFactory.craftRelic((uint)Planar.Glamoth_Planar_5star, 15, (uint)Affixes.main_PlanarFIRE, new Dictionary<uint, uint>
+            GuinaifenContain.putRelic(RelicFactory.craftRelic((uint)Planar.Glamoth_Planar_5star, 15, (uint)Affixes.main_PlanarFIRE, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_SPD, 4},
             {(uint)Affixes.sub_CD,7 },
             {(uint)Affixes.sub_EHR, 8},
             {(uint)Affixes.sub_ERES, 11}
         }));
-            GuinaifenContain.putRelic(RelicFactory.craftRelic((uint)Planar.Glamoth_Rope_5star, 15, (uint)Affixes.main_RopeATKP, new Dictionary<uint, uint>
+            GuinaifenContain.putRelic(RelicFactory.craftRelic((uint)Planar.Glamoth_Rope_5star, 15, (uint)Affixes.main_RopeATKP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HPPercent, 4},
             {(uint)Affixes.sub_CR, 3},
@@ -1027,42 +1029,42 @@ namespace FreeSR.Gateserver.Manager.Constants
             {(uint)Affixes.sub_ERES, 9}
         }));
             //define hanya relics
-            HanyaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, uint>
+            HanyaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HPPercent, 4},
             {(uint)Affixes.sub_ATKPercent, 8},
             {(uint)Affixes.sub_DEFPercent, 20},
             {(uint)Affixes.sub_SPD, 5}
         }));
-            HanyaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, uint>
+            HanyaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HPPercent, 4},
             {(uint)Affixes.sub_SPD, 11},
             {(uint)Affixes.sub_ATKPercent, 6},
             {(uint)Affixes.sub_EHR, 7}
         }));
-            HanyaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Body_5star, 15, (uint)Affixes.main_BodyDEFP, new Dictionary<uint, uint>
+            HanyaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Body_5star, 15, (uint)Affixes.main_BodyDEFP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_ATKPercent, 9},
             {(uint)Affixes.sub_SPD, 7},
             {(uint)Affixes.sub_CR, 3},
             {(uint)Affixes.sub_EHR, 11}
         }));
-            HanyaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Shoe_5star, 15, (uint)Affixes.main_ShoesSPD, new Dictionary<uint, uint>
+            HanyaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Shoe_5star, 15, (uint)Affixes.main_ShoesSPD, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HPPercent, 9},
             {(uint)Affixes.sub_DEFPercent, 14},
             {(uint)Affixes.sub_ERES, 8},
             {(uint)Affixes.sub_BE, 12}
         }));
-            HanyaContain.putRelic(RelicFactory.craftRelic((uint)Planar.Belobog_Planar_5star, 15, (uint)Affixes.main_PlanarHPP, new Dictionary<uint, uint>
+            HanyaContain.putRelic(RelicFactory.craftRelic((uint)Planar.Belobog_Planar_5star, 15, (uint)Affixes.main_PlanarHPP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_SPD, 9},
             {(uint)Affixes.sub_CR, 4},
             {(uint)Affixes.sub_ERES, 9},
             {(uint)Affixes.sub_BE, 13}
         }));
-            HanyaContain.putRelic(RelicFactory.craftRelic((uint)Planar.Belobog_Rope_5star, 15, (uint)Affixes.main_PlanarDEFP, new Dictionary<uint, uint>
+            HanyaContain.putRelic(RelicFactory.craftRelic((uint)Planar.Belobog_Rope_5star, 15, (uint)Affixes.main_PlanarDEFP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_ATKPercent, 5},
             {(uint)Affixes.sub_SPD, 7},
@@ -1070,42 +1072,42 @@ namespace FreeSR.Gateserver.Manager.Constants
             {(uint)Affixes.sub_BE, 13}
         }));
             //define herta relics
-            HertaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Grand_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, uint>
+            HertaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Grand_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_ATK, 59},
             {(uint)Affixes.sub_CR, 7},
             {(uint)Affixes.sub_CD, 19},
             {(uint)Affixes.sub_ERES, 4}
         }));
-            HertaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Grand_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, uint>
+            HertaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Grand_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HP, 33},
             {(uint)Affixes.sub_CR, 7},
             {(uint)Affixes.sub_CD, 18},
             {(uint)Affixes.sub_BE, 12}
         }));
-            HertaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Grand_Body_5star, 15, (uint)Affixes.main_BodyCD, new Dictionary<uint, uint>
+            HertaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Grand_Body_5star, 15, (uint)Affixes.main_BodyCD, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HP, 42},
             {(uint)Affixes.sub_DEF, 40},
             {(uint)Affixes.sub_CR, 6},
             {(uint)Affixes.sub_ERES, 16}
         }));
-            HertaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Grand_Shoe_5star, 15, (uint)Affixes.main_ShoesATKP, new Dictionary<uint, uint>
+            HertaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Grand_Shoe_5star, 15, (uint)Affixes.main_ShoesATKP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HP, 42},
             {(uint)Affixes.sub_ATK, 16},
             {(uint)Affixes.sub_CR, 14},
             {(uint)Affixes.sub_BE, 6}
         }));
-            HertaContain.putRelic(RelicFactory.craftRelic((uint)Planar.Salsotto_Planar_5star, 15, (uint)Affixes.main_PlanarICE, new Dictionary<uint, uint>
-        { 
+            HertaContain.putRelic(RelicFactory.craftRelic((uint)Planar.Salsotto_Planar_5star, 15, (uint)Affixes.main_PlanarICE, new Dictionary<uint, double>
+        {
             {(uint)Affixes.sub_ATK, 16},
             {(uint)Affixes.sub_ATKPercent, 12},
             {(uint)Affixes.sub_CD, 19},
             {(uint)Affixes.sub_EHR, 5}
         }));
-            HertaContain.putRelic(RelicFactory.craftRelic((uint)Planar.Salsotto_Rope_5star, 15, (uint)Affixes.main_RopeATKP, new Dictionary<uint, uint>
+            HertaContain.putRelic(RelicFactory.craftRelic((uint)Planar.Salsotto_Rope_5star, 15, (uint)Affixes.main_RopeATKP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HPPercent, 8},
             {(uint)Affixes.sub_DEFPercent, 11},
@@ -1113,42 +1115,42 @@ namespace FreeSR.Gateserver.Manager.Constants
             {(uint)Affixes.sub_CD, 11}
         }));
             //define himeko relics
-            HimekoContain.putRelic(RelicFactory.craftRelic((uint)Relics.Grand_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, uint>
+            HimekoContain.putRelic(RelicFactory.craftRelic((uint)Relics.Grand_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_CR, 10},
             {(uint)Affixes.sub_EHR, 8},
             {(uint)Affixes.sub_CD, 11},
             {(uint)Affixes.sub_ATKPercent, 4}
         }));
-            HimekoContain.putRelic(RelicFactory.craftRelic((uint)Relics.Grand_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, uint>
+            HimekoContain.putRelic(RelicFactory.craftRelic((uint)Relics.Grand_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_CR, 10},
             {(uint)Affixes.sub_BE, 6},
             {(uint)Affixes.sub_CD, 11},
             {(uint)Affixes.sub_DEFPercent, 9}
         }));
-            HimekoContain.putRelic(RelicFactory.craftRelic((uint)Relics.Grand_Body_5star, 15, (uint)Affixes.main_BodyCD, new Dictionary<uint, uint>
+            HimekoContain.putRelic(RelicFactory.craftRelic((uint)Relics.Grand_Body_5star, 15, (uint)Affixes.main_BodyCD, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_CR, 12},
             {(uint)Affixes.sub_DEF, 38},
             {(uint)Affixes.sub_ATK, 21},
             {(uint)Affixes.sub_HP, 33}
         }));
-            HimekoContain.putRelic(RelicFactory.craftRelic((uint)Relics.Grand_Shoe_5star, 15, (uint)Affixes.main_ShoesATKP, new Dictionary<uint, uint>
+            HimekoContain.putRelic(RelicFactory.craftRelic((uint)Relics.Grand_Shoe_5star, 15, (uint)Affixes.main_ShoesATKP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_CR, 8},
             {(uint)Affixes.sub_EHR, 4},
             {(uint)Affixes.sub_CD, 18},
             {(uint)Affixes.sub_ERES, 5}
         }));
-            HimekoContain.putRelic(RelicFactory.craftRelic((uint)Planar.Salsotto_Planar_5star, 15, (uint)Affixes.main_PlanarFIRE, new Dictionary<uint, uint>
+            HimekoContain.putRelic(RelicFactory.craftRelic((uint)Planar.Salsotto_Planar_5star, 15, (uint)Affixes.main_PlanarFIRE, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_CR, 10},
             {(uint)Affixes.sub_ATKPercent, 4},
             {(uint)Affixes.sub_CD, 11},
             {(uint)Affixes.sub_ATK, 55}
         }));
-            HimekoContain.putRelic(RelicFactory.craftRelic((uint)Planar.Salsotto_Rope_5star, 15, (uint)Affixes.main_RopeATKP, new Dictionary<uint, uint>
+            HimekoContain.putRelic(RelicFactory.craftRelic((uint)Planar.Salsotto_Rope_5star, 15, (uint)Affixes.main_RopeATKP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_CR, 8},
             {(uint)Affixes.sub_DEFPercent, 5},
@@ -1156,42 +1158,42 @@ namespace FreeSR.Gateserver.Manager.Constants
             {(uint)Affixes.sub_DEF, 42}
         }));
             //define hook relics
-            HookContain.putRelic(RelicFactory.craftRelic((uint)Relics.Genius_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, uint>
+            HookContain.putRelic(RelicFactory.craftRelic((uint)Relics.Genius_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_DEF, 16},
             {(uint)Affixes.sub_ATKPercent, 8},
             {(uint)Affixes.sub_CR, 12},
             {(uint)Affixes.sub_CD, 11}
         }));
-            HookContain.putRelic(RelicFactory.craftRelic((uint)Relics.Genius_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, uint>
+            HookContain.putRelic(RelicFactory.craftRelic((uint)Relics.Genius_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_ATKPercent, 9},
             {(uint)Affixes.sub_SPD, 7},
             {(uint)Affixes.sub_CR, 6},
             {(uint)Affixes.sub_CD, 6}
         }));
-            HookContain.putRelic(RelicFactory.craftRelic((uint)Relics.Genius_Body_5star, 15, (uint)Affixes.main_BodyCD, new Dictionary<uint, uint>
+            HookContain.putRelic(RelicFactory.craftRelic((uint)Relics.Genius_Body_5star, 15, (uint)Affixes.main_BodyCD, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_ATKPercent, 9},
             {(uint)Affixes.sub_DEFPercent, 11},
             {(uint)Affixes.sub_CR, 9},
             {(uint)Affixes.sub_ERES, 4}
         }));
-            HookContain.putRelic(RelicFactory.craftRelic((uint)Relics.Genius_Shoe_5star, 15, (uint)Affixes.main_ShoesSPD, new Dictionary<uint, uint>
+            HookContain.putRelic(RelicFactory.craftRelic((uint)Relics.Genius_Shoe_5star, 15, (uint)Affixes.main_ShoesSPD, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_ATK, 16},
             {(uint)Affixes.sub_CR, 9},
             {(uint)Affixes.sub_CD, 23},
             {(uint)Affixes.sub_EHR, 4}
         }));
-            HookContain.putRelic(RelicFactory.craftRelic((uint)Planar.Salsotto_Planar_5star, 15, (uint)Affixes.main_PlanarFIRE, new Dictionary<uint, uint>
+            HookContain.putRelic(RelicFactory.craftRelic((uint)Planar.Salsotto_Planar_5star, 15, (uint)Affixes.main_PlanarFIRE, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_ATKPercent, 9},
             {(uint)Affixes.sub_CR, 6},
             {(uint)Affixes.sub_CD, 20},
             {(uint)Affixes.sub_BE, 6}
         }));
-            HookContain.putRelic(RelicFactory.craftRelic((uint)Planar.Salsotto_Rope_5star, 15, (uint)Affixes.main_RopeATKP, new Dictionary<uint, uint>
+            HookContain.putRelic(RelicFactory.craftRelic((uint)Planar.Salsotto_Rope_5star, 15, (uint)Affixes.main_RopeATKP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HP, 42},
             {(uint)Affixes.sub_HPPercent, 4},
@@ -1199,42 +1201,42 @@ namespace FreeSR.Gateserver.Manager.Constants
             {(uint)Affixes.sub_EHR, 9}
         }));
             //define jing yuan relics
-            JingYuanContain.putRelic(RelicFactory.craftRelic((uint)Relics.Grand_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, uint>
+            JingYuanContain.putRelic(RelicFactory.craftRelic((uint)Relics.Grand_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_DEF, 19},
             {(uint)Affixes.sub_CR, 6},
             {(uint)Affixes.sub_CD, 24},
             {(uint)Affixes.sub_ERES, 4}
         }));
-            JingYuanContain.putRelic(RelicFactory.craftRelic((uint)Relics.Prisoner_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, uint>
+            JingYuanContain.putRelic(RelicFactory.craftRelic((uint)Relics.Prisoner_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_DEF, 19},
             {(uint)Affixes.sub_ATKPercent, 9},
             {(uint)Affixes.sub_CR, 12},
             {(uint)Affixes.sub_CD, 12}
         }));
-            JingYuanContain.putRelic(RelicFactory.craftRelic((uint)Relics.Prisoner_Body_5star, 15, (uint)Affixes.main_BodyCR, new Dictionary<uint, uint>
+            JingYuanContain.putRelic(RelicFactory.craftRelic((uint)Relics.Prisoner_Body_5star, 15, (uint)Affixes.main_BodyCR, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HP, 42},
             {(uint)Affixes.sub_ATKPercent, 8},
             {(uint)Affixes.sub_SPD, 7},
             {(uint)Affixes.sub_CD, 18}
         }));
-            JingYuanContain.putRelic(RelicFactory.craftRelic((uint)Relics.Grand_Shoe_5star, 15, (uint)Affixes.main_ShoesATKP, new Dictionary<uint, uint>
+            JingYuanContain.putRelic(RelicFactory.craftRelic((uint)Relics.Grand_Shoe_5star, 15, (uint)Affixes.main_ShoesATKP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HPPercent, 4},
             {(uint)Affixes.sub_DEFPercent, 11},
             {(uint)Affixes.sub_CD, 22},
             {(uint)Affixes.sub_ERES, 5}
         }));
-            JingYuanContain.putRelic(RelicFactory.craftRelic((uint)Planar.Salsotto_Planar_5star, 15, (uint)Affixes.main_PlanarELEC, new Dictionary<uint, uint>
+            JingYuanContain.putRelic(RelicFactory.craftRelic((uint)Planar.Salsotto_Planar_5star, 15, (uint)Affixes.main_PlanarELEC, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_ATK, 21},
             {(uint)Affixes.sub_CD, 18},
             {(uint)Affixes.sub_EHR, 7},
             {(uint)Affixes.sub_BE, 11}
         }));
-            JingYuanContain.putRelic(RelicFactory.craftRelic((uint)Planar.Salsotto_Rope_5star, 15, (uint)Affixes.main_RopeATKP, new Dictionary<uint, uint>
+            JingYuanContain.putRelic(RelicFactory.craftRelic((uint)Planar.Salsotto_Rope_5star, 15, (uint)Affixes.main_RopeATKP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_DEF, 42},
             {(uint)Affixes.sub_CD, 17},
@@ -1242,42 +1244,42 @@ namespace FreeSR.Gateserver.Manager.Constants
             {(uint)Affixes.sub_BE, 12}
         }));
             //define jingliu relics
-            JingliuContain.putRelic(RelicFactory.craftRelic((uint)Relics.Hunter_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, uint>
+            JingliuContain.putRelic(RelicFactory.craftRelic((uint)Relics.Hunter_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_ATKPercent, 4},
             {(uint)Affixes.sub_SPD, 5},
             {(uint)Affixes.sub_CD, 17},
             {(uint)Affixes.sub_ERES, 9}
         }));
-            JingliuContain.putRelic(RelicFactory.craftRelic((uint)Relics.Hunter_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, uint>
+            JingliuContain.putRelic(RelicFactory.craftRelic((uint)Relics.Hunter_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HP, 38},
             {(uint)Affixes.sub_DEF, 57},
             {(uint)Affixes.sub_CD, 23},
             {(uint)Affixes.sub_ERES, 4}
         }));
-            JingliuContain.putRelic(RelicFactory.craftRelic((uint)Relics.Hunter_Body_5star, 15, (uint)Affixes.main_BodyCD, new Dictionary<uint, uint>
+            JingliuContain.putRelic(RelicFactory.craftRelic((uint)Relics.Hunter_Body_5star, 15, (uint)Affixes.main_BodyCD, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HPPercent, 7},
             {(uint)Affixes.sub_ATKPercent, 12},
             {(uint)Affixes.sub_SPD, 7},
             {(uint)Affixes.sub_EHR, 4}
         }));
-            JingliuContain.putRelic(RelicFactory.craftRelic((uint)Relics.Hunter_Shoe_5star, 15, (uint)Affixes.main_ShoesATKP, new Dictionary<uint, uint>
+            JingliuContain.putRelic(RelicFactory.craftRelic((uint)Relics.Hunter_Shoe_5star, 15, (uint)Affixes.main_ShoesATKP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HP, 76},
             {(uint)Affixes.sub_SPD, 4},
             {(uint)Affixes.sub_CD, 17},
             {(uint)Affixes.sub_BE, 11}
         }));
-            JingliuContain.putRelic(RelicFactory.craftRelic((uint)Planar.Taikiyan_Planar_5star, 15, (uint)Affixes.main_PlanarICE, new Dictionary<uint, uint>
+            JingliuContain.putRelic(RelicFactory.craftRelic((uint)Planar.Taikiyan_Planar_5star, 15, (uint)Affixes.main_PlanarICE, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HP, 76},
             {(uint)Affixes.sub_CR, 9},
             {(uint)Affixes.sub_CD, 12},
             {(uint)Affixes.sub_BE, 11}
         }));
-            JingliuContain.putRelic(RelicFactory.craftRelic((uint)Planar.Taikiyan_Rope_5star, 15, (uint)Affixes.main_RopeATKP, new Dictionary<uint, uint>
+            JingliuContain.putRelic(RelicFactory.craftRelic((uint)Planar.Taikiyan_Rope_5star, 15, (uint)Affixes.main_RopeATKP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_ATK, 21},
             {(uint)Affixes.sub_DEFPercent, 11},
@@ -1285,42 +1287,42 @@ namespace FreeSR.Gateserver.Manager.Constants
             {(uint)Affixes.sub_BE, 17}
         }));
             //define kafka relics
-            KafkaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Prisoner_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, uint>
+            KafkaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Prisoner_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_SPD, 6},
             {(uint)Affixes.sub_ERES, 5},
             {(uint)Affixes.sub_BE, 11},
             {(uint)Affixes.sub_ATKPercent, 16}
         }));
-            KafkaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Prisoner_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, uint>
+            KafkaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Prisoner_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_CR, 3},
             {(uint)Affixes.sub_SPD, 9},
             {(uint)Affixes.sub_CD, 13},
             {(uint)Affixes.sub_BE, 6}
         }));
-            KafkaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Prisoner_Body_5star, 15, (uint)Affixes.main_BodyATKP, new Dictionary<uint, uint>
+            KafkaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Prisoner_Body_5star, 15, (uint)Affixes.main_BodyATKP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_CD, 11},
             {(uint)Affixes.sub_EHR, 4},
             {(uint)Affixes.sub_SPD, 10},
             {(uint)Affixes.sub_HPPercent, 5}
         }));
-            KafkaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Prisoner_Shoe_5star, 15, (uint)Affixes.main_ShoesATKP, new Dictionary<uint, uint>
+            KafkaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Prisoner_Shoe_5star, 15, (uint)Affixes.main_ShoesATKP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_SPD, 5},
             {(uint)Affixes.sub_ERES, 7},
             {(uint)Affixes.sub_EHR, 9},
             {(uint)Affixes.sub_DEFPercent, 10}
         }));
-            KafkaContain.putRelic(RelicFactory.craftRelic((uint)Planar.Glamoth_Planar_5star, 15, (uint)Affixes.main_PlanarELEC, new Dictionary<uint, uint>
+            KafkaContain.putRelic(RelicFactory.craftRelic((uint)Planar.Glamoth_Planar_5star, 15, (uint)Affixes.main_PlanarELEC, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_CD, 5},
             {(uint)Affixes.sub_ERES, 7},
             {(uint)Affixes.sub_BE, 9},
             {(uint)Affixes.sub_ATKPercent, 10}
         }));
-            KafkaContain.putRelic(RelicFactory.craftRelic((uint)Planar.Glamoth_Rope_5star, 15, (uint)Affixes.main_RopeATKP, new Dictionary<uint, uint>
+            KafkaContain.putRelic(RelicFactory.craftRelic((uint)Planar.Glamoth_Rope_5star, 15, (uint)Affixes.main_RopeATKP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_SPD, 10},
             {(uint)Affixes.sub_DEFPercent, 10},
@@ -1328,42 +1330,42 @@ namespace FreeSR.Gateserver.Manager.Constants
             {(uint)Affixes.sub_HP, 33}
         }));
             //define luka relics
-            LukaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, uint>
+            LukaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HPPercent, 4},
             {(uint)Affixes.sub_SPD, 7},
             {(uint)Affixes.sub_CR, 4},
             {(uint)Affixes.sub_BE, 18}
         }));
-            LukaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Thief_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, uint>
+            LukaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Thief_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_ATKPercent, 4},
             {(uint)Affixes.sub_CR, 6},
             {(uint)Affixes.sub_ERES, 4},
             {(uint)Affixes.sub_BE, 22}
         }));
-            LukaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Body_5star, 15, (uint)Affixes.main_BodyATKP, new Dictionary<uint, uint>
+            LukaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Body_5star, 15, (uint)Affixes.main_BodyATKP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HP, 67},
             {(uint)Affixes.sub_HPPercent, 4},
             {(uint)Affixes.sub_EHR, 9},
             {(uint)Affixes.sub_BE, 18}
         }));
-            LukaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Thief_Shoe_5star, 15, (uint)Affixes.main_ShoesSPD, new Dictionary<uint, uint>
+            LukaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Thief_Shoe_5star, 15, (uint)Affixes.main_ShoesSPD, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HP, 80},
             {(uint)Affixes.sub_ATKPercent, 5},
             {(uint)Affixes.sub_EHR, 12},
             {(uint)Affixes.sub_BE, 11}
         }));
-            LukaContain.putRelic(RelicFactory.craftRelic((uint)Planar.Talia_Planar_5star, 15, (uint)Affixes.main_PlanarATKP, new Dictionary<uint, uint>
+            LukaContain.putRelic(RelicFactory.craftRelic((uint)Planar.Talia_Planar_5star, 15, (uint)Affixes.main_PlanarATKP, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HP, 80},
             {(uint)Affixes.sub_HPPercent, 8},
             {(uint)Affixes.sub_DEFPercent, 10},
             {(uint)Affixes.sub_BE, 11}
         }));
-            LukaContain.putRelic(RelicFactory.craftRelic((uint)Planar.Talia_Rope_5star, 15, (uint)Affixes.main_RopeBE, new Dictionary<uint, uint>
+            LukaContain.putRelic(RelicFactory.craftRelic((uint)Planar.Talia_Rope_5star, 15, (uint)Affixes.main_RopeBE, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HP, 42},
             {(uint)Affixes.sub_DEF, 42},
@@ -1371,6 +1373,48 @@ namespace FreeSR.Gateserver.Manager.Constants
             {(uint)Affixes.sub_EHR, 11}
         }));
             //define luocha relics
+            LuochaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Disciple_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, double>
+        {
+            {(uint)Affixes.sub_HPPercent, 11.2},
+            {(uint)Affixes.sub_SPD, 8},
+            {(uint)Affixes.sub_ERES, 3.4},
+            {(uint)Affixes.sub_BE, 5.1}
+        }));
+            LuochaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, double>
+        {
+            {(uint)Affixes.sub_DEF, 59},
+            {(uint)Affixes.sub_DEFPercent, 4.8},
+            {(uint)Affixes.sub_SPD, 7},
+            {(uint)Affixes.sub_ERES, 7.3}
+        }));
+            LuochaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Body_5star, 15, (uint)Affixes.main_BodyOutgoingHeal, new Dictionary<uint, double>
+        {
+            {(uint)Affixes.sub_DEF, 19},
+            {(uint)Affixes.sub_HPPercent, 3.8},
+            {(uint)Affixes.sub_DEFPercent, 8.6},
+            {(uint)Affixes.sub_SPD, 10}
+        }));
+            LuochaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Disciple_Shoe_5star, 15, (uint)Affixes.main_ShoesSPD, new Dictionary<uint, double>
+        {
+            {(uint)Affixes.sub_DEF, 21},
+            {(uint)Affixes.sub_DEFPercent, 4.8},
+            {(uint)Affixes.sub_CD, 16.8},
+            {(uint)Affixes.sub_ERES, 15.9}
+        }));
+            LuochaContain.putRelic(RelicFactory.craftRelic((uint)Planar.Insumousu_Planar_5star, 15, (uint)Affixes.main_PlanarATKP, new Dictionary<uint, double>
+        {
+            {(uint)Affixes.sub_HPPercent, 11.6},
+            {(uint)Affixes.sub_DEFPercent, 4.8},
+            {(uint)Affixes.sub_SPD, 6},
+            {(uint)Affixes.sub_EHR, 7.3}
+        }));
+            LuochaContain.putRelic(RelicFactory.craftRelic((uint)Planar.Insumousu_Rope_5star, 15, (uint)Affixes.main_RopeEnergy, new Dictionary<uint, double>
+        {
+            {(uint)Affixes.sub_ATKPercent, 11.2},
+            {(uint)Affixes.sub_DEFPercent, 5.4},
+            {(uint)Affixes.sub_ERES, 12},
+            {(uint)Affixes.sub_BE, 6.4}
+        }));
             //define lynx relics
             //define march relics
             //define misha relics

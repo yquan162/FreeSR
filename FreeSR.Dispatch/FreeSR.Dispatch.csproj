@@ -9,6 +9,7 @@
 
   <ItemGroup>
     <PackageReference Include="Ceen.Httpd" Version="0.9.10" />
+    <PackageReference Include="MongoDB.Driver" Version="2.24.0" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
   </ItemGroup>
 
