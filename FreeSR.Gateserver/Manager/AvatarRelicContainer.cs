@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FreeSR.Gateserver.Manager.Factory;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -12,8 +13,7 @@ namespace FreeSR.Gateserver.Manager
         public BattleEquipment equipment;
         public AvatarRelicContainer()
         {
-            battleRelics = new List<BattleRelic>();
-            equipment = new BattleEquipment() {};
+            battleRelics = new List<BattleRelic> {};
         }
         public void putRelic(BattleRelic battleRelic)
         {
@@ -23,7 +23,7 @@ namespace FreeSR.Gateserver.Manager
         {
             this.equipment = equipment;
         }
-        public BattleEquipment getEquipment() { return equipment;}
+        public BattleEquipment getEquipment() { return equipment; }
         public List<BattleRelic> getRelicsAsList()
         {
             return battleRelics;

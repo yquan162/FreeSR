@@ -39,7 +39,7 @@ namespace FreeSR.Gateserver.Manager.Handlers
                     MaxMp = 5,
                     LeaderSlot = 0
                 };
-                List<uint> characters = new List<uint> { Avatar1, Avatar2, Avatar3, Avatar4 };
+                List<uint> characters = getAvatarsIdsFromDB();
                 foreach (uint id in characters)
                 {
                     if (id == 0) continue;
@@ -89,7 +89,7 @@ namespace FreeSR.Gateserver.Manager.Handlers
                     MaxMp = 5,
                     LeaderSlot = 0
                 };
-                List<uint> characters = new List<uint> { Avatar1, Avatar2, Avatar3, Avatar4 };
+                List<uint> characters = getAvatarsIdsFromDB();
                 foreach (uint id in characters)
                 {
                     if (id == 0) continue;
@@ -215,7 +215,7 @@ namespace FreeSR.Gateserver.Manager.Handlers
             };
             //avatar
             List<uint> SkillIdEnds = new List<uint> { 1, 2, 3, 4, 7, 101, 102, 103, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210 };
-            List<uint> characters = new List<uint> { Avatar1, Avatar2, Avatar3, Avatar4 };
+            List<uint> characters = getAvatarsIdsFromDB();
             AvatarRelics avatarRelics = new AvatarRelics();
             foreach (uint avatarId in characters)
             {

@@ -158,6 +158,7 @@ namespace FreeSR.Gateserver.Manager.Constants
             XueyiContain.setEquipment(EquipmentFactory.craftEquipment((uint)LightCones.OntheFallofanAeon, 80, 5));
             YanqingContain.setEquipment(EquipmentFactory.craftEquipment((uint)LightCones.IntheNight, 80, 1));
             YukongContain.setEquipment(EquipmentFactory.craftEquipment((uint)LightCones.PlanetaryRendezvous, 80, 5));
+            defaultContain.setEquipment(EquipmentFactory.craftEquipment((uint)LightCones.OntheFallofanAeon, 80, 5));
 
 
 
@@ -1502,7 +1503,91 @@ namespace FreeSR.Gateserver.Manager.Constants
             {(uint)Affixes.sub_BE, 5.1}
         }));
             //define misha relics
+            MishaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Hunter_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, double>
+        {
+            {(uint)Affixes.sub_DEFPercent, 5.4},
+            {(uint)Affixes.sub_CR, 12},
+            {(uint)Affixes.sub_CD, 10.3},
+            {(uint)Affixes.sub_ERES, 4.3}
+        }));
+            MishaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Hunter_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, double>
+        {
+            {(uint)Affixes.sub_HPPercent, 4.3},
+            {(uint)Affixes.sub_ATKPercent, 7.7},
+            {(uint)Affixes.sub_CR, 11.6},
+            {(uint)Affixes.sub_ERES, 8.2}
+        }));
+            MishaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Musketeer_Body_5star, 15, (uint)Affixes.main_BodyCD, new Dictionary<uint, double>
+        {
+            {(uint)Affixes.sub_ATK, 57},
+            {(uint)Affixes.sub_ATKPercent, 3.4},
+            {(uint)Affixes.sub_SPD, 4},
+            {(uint)Affixes.sub_CR, 6.1}
+        }));
+            MishaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Musketeer_Shoe_5star, 15, (uint)Affixes.main_ShoesATKP, new Dictionary<uint, double>
+        {
+            {(uint)Affixes.sub_ATK, 42},
+            {(uint)Affixes.sub_CR, 3},
+            {(uint)Affixes.sub_CD, 16.8},
+            {(uint)Affixes.sub_BE, 10.3}
+        }));
+            MishaContain.putRelic(RelicFactory.craftRelic((uint)Planar.Salsotto_Planar_5star, 15, (uint)Affixes.main_PlanarICE, new Dictionary<uint, double>
+        {
+            {(uint)Affixes.sub_ATK, 21},
+            {(uint)Affixes.sub_ATKPercent, 4.3},
+            {(uint)Affixes.sub_CD, 18.1},
+            {(uint)Affixes.sub_EHR, 12}
+        }));
+            MishaContain.putRelic(RelicFactory.craftRelic((uint)Planar.Salsotto_Rope_5star, 15, (uint)Affixes.main_RopeATKP, new Dictionary<uint, double>
+        {
+            {(uint)Affixes.sub_ATK, 19},
+            {(uint)Affixes.sub_DEF, 19},
+            {(uint)Affixes.sub_CR, 12.3},
+            {(uint)Affixes.sub_CD, 11}
+        }));
             //define natasha relics
+            NatashaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Disciple_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, double>
+        {
+            {(uint)Affixes.sub_HPPercent, 7.7},
+            {(uint)Affixes.sub_CR, 3.2},
+            {(uint)Affixes.sub_CD, 22},
+            {(uint)Affixes.sub_BE, 6.4}
+        }));
+            NatashaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Disciple_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, double>
+        {
+            {(uint)Affixes.sub_HP, 38},
+            {(uint)Affixes.sub_HPPercent, 11.6},
+            {(uint)Affixes.sub_CR, 8.1},
+            {(uint)Affixes.sub_CD, 12.3}
+        }));
+            NatashaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Disciple_Body_5star, 15, (uint)Affixes.main_BodyOutgoingHeal, new Dictionary<uint, double>
+        {
+            {(uint)Affixes.sub_ATK, 35},
+            {(uint)Affixes.sub_ATKPercent, 10.8},
+            {(uint)Affixes.sub_CD, 11.6},
+            {(uint)Affixes.sub_EHR, 3.8}
+        }));
+            NatashaContain.putRelic(RelicFactory.craftRelic((uint)Relics.Disciple_Shoe_5star, 15, (uint)Affixes.main_ShoesATKP, new Dictionary<uint, double>
+        {
+            {(uint)Affixes.sub_DEF, 21},
+            {(uint)Affixes.sub_SPD, 2},
+            {(uint)Affixes.sub_CR, 5.8},
+            {(uint)Affixes.sub_CD, 24.6}
+        }));
+            NatashaContain.putRelic(RelicFactory.craftRelic((uint)Planar.Xianzhou_Planar_5star, 15, (uint)Affixes.main_PlanarPHYS, new Dictionary<uint, double>
+        {
+            {(uint)Affixes.sub_HPPercent, 8.2},
+            {(uint)Affixes.sub_ATKPercent, 12.5},
+            {(uint)Affixes.sub_SPD, 4},
+            {(uint)Affixes.sub_CD, 5.8}
+        }));
+            NatashaContain.putRelic(RelicFactory.craftRelic((uint)Planar.Xianzhou_Rope_5star, 15, (uint)Affixes.main_RopeHPP, new Dictionary<uint, double>
+        {
+            {(uint)Affixes.sub_ATK, 16},
+            {(uint)Affixes.sub_CR, 6.1},
+            {(uint)Affixes.sub_CD, 16.2},
+            {(uint)Affixes.sub_EHR, 12.5}
+        }));
             //define pela relics
             //define qingque relics
             //define sampo relics
