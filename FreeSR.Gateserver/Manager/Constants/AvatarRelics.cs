@@ -1459,6 +1459,48 @@ namespace FreeSR.Gateserver.Manager.Constants
             {(uint)Affixes.sub_ATK, 40}
         }));
             //define march relics
+            MarchContain.putRelic(RelicFactory.craftRelic((uint)Relics.Knight_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, double>
+        {
+            {(uint)Affixes.sub_HPPercent, 3.4},
+            {(uint)Affixes.sub_DEFPercent, 15.1},
+            {(uint)Affixes.sub_SPD, 8},
+            {(uint)Affixes.sub_CR, 2.5}
+        }));
+            MarchContain.putRelic(RelicFactory.craftRelic((uint)Relics.Knight_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, double>
+        {
+            {(uint)Affixes.sub_HP, 42},
+            {(uint)Affixes.sub_DEFPercent, 23.2},
+            {(uint)Affixes.sub_EHR, 8.2},
+            {(uint)Affixes.sub_BE, 6.4}
+        }));
+            MarchContain.putRelic(RelicFactory.craftRelic((uint)Relics.Knight_Body_5star, 15, (uint)Affixes.main_BodyOutgoingHeal, new Dictionary<uint, double>
+        {
+            {(uint)Affixes.sub_HPPercent, 4.3},
+            {(uint)Affixes.sub_DEFPercent, 19.9},
+            {(uint)Affixes.sub_CD, 12.3},
+            {(uint)Affixes.sub_EHR, 4.3}
+        }));
+            MarchContain.putRelic(RelicFactory.craftRelic((uint)Relics.Knight_Shoe_5star, 15, (uint)Affixes.main_ShoesSPD, new Dictionary<uint, double>
+        {
+            {(uint)Affixes.sub_HPPercent, 7.3},
+            {(uint)Affixes.sub_ATKPercent, 7.3},
+            {(uint)Affixes.sub_DEFPercent, 9.1},
+            {(uint)Affixes.sub_BE, 11}
+        }));
+            MarchContain.putRelic(RelicFactory.craftRelic((uint)Planar.Belobog_Planar_5star, 15, (uint)Affixes.main_PlanarDEFP, new Dictionary<uint, double>
+        {
+            {(uint)Affixes.sub_ATK, 38},
+            {(uint)Affixes.sub_HPPercent, 7.7},
+            {(uint)Affixes.sub_SPD, 7.2},
+            {(uint)Affixes.sub_CD, 5.8}
+        }));
+            MarchContain.putRelic(RelicFactory.craftRelic((uint)Planar.Belobog_Rope_5star, 15, (uint)Affixes.main_RopeDEFP, new Dictionary<uint, double>
+        {
+            {(uint)Affixes.sub_DEF, 40},
+            {(uint)Affixes.sub_SPD, 7},
+            {(uint)Affixes.sub_EHR, 11.6},
+            {(uint)Affixes.sub_BE, 5.1}
+        }));
             //define misha relics
             //define natasha relics
             //define pela relics

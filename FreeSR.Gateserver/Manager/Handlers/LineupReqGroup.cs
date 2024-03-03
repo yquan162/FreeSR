@@ -9,41 +9,17 @@
     using FreeSR.Proto;
     internal static class LineupReqGroup
     {
+        public static MongoClient client = new MongoClient("mongodb://localhost:27017");
+        public static IMongoDatabase db = client.GetDatabase("FreeSR");
+        public static IMongoCollection<BsonDocument> collection = db.GetCollection<BsonDocument>("lineup");
         public static uint Avatar1 = (uint)Avatars.Acheron;
         public static uint Avatar2 = (uint)Avatars.Aventurine;
         public static uint Avatar3 = (uint)Avatars.Gallagher;
         public static uint Avatar4 = 0;
-        public static MongoClient client = new MongoClient("mongodb://localhost:27017");
         [Handler(CmdType.CmdGetCurLineupDataCsReq)]
         public static void OnGetCurLineupDataCsReq(NetSession session, int cmdId, object data)
         {
-            IMongoDatabase db = client.GetDatabase("FreeSR");
-
-            if (!db.ListCollectionNames().ToList().Contains("lineup"))
-            {
-                db.CreateCollection("lineup");
-            }
-            IMongoCollection<BsonDocument> lineup = db.GetCollection<BsonDocument>("lineup");
-            long count = lineup.EstimatedDocumentCount();
-            if(count == 0)
-            {
-                var document = new BsonDocument
-                    {
-                        {"Avatar1", Avatar1},
-                        {"Avatar2", Avatar2},
-                        {"Avatar3", Avatar3},
-                        {"Avatar4", Avatar4}
-                    };
-                lineup.InsertOne(document);
-            }
-            else
-            {
-                var existingLineup = lineup.Find(new BsonDocument()).FirstOrDefault();
-                Avatar1 = (uint)existingLineup["Avatar1"].AsInt32;
-                Avatar2 = (uint)existingLineup["Avatar2"].AsInt32;
-                Avatar3 = (uint)existingLineup["Avatar3"].AsInt32;
-                Avatar4 = (uint)existingLineup["Avatar4"].AsInt32;
-            }
+            checkDBExisting();
             var response = new GetCurLineupDataScRsp
             {
                 Retcode = 0
@@ -58,7 +34,7 @@
                 MaxMp = 5
             };
 
-            var characters = new uint[] { Avatar1, Avatar2, Avatar3, Avatar4 };
+            var characters = getAvatarsIdsFromDB();
 
             foreach (uint id in characters)
             {
@@ -82,6 +58,7 @@
         [Handler(CmdType.CmdGetAllLineupDataCsReq)]
         public static void OnGetAllLineupDataCsReq(NetSession session, int cmdId, object data)
         {
+            checkDBExisting();
             var response = new GetAllLineupDataScRsp
             {
                 Retcode = 0,
@@ -97,7 +74,7 @@
                 LeaderSlot = 0
             });
 
-            var characters = new uint[] { Avatar1, Avatar2, Avatar3, Avatar4 };
+            var characters = getAvatarsIdsFromDB();
 
             foreach (uint id in characters)
             {
@@ -148,7 +125,6 @@
         [Handler(CmdType.CmdReplaceLineupCsReq)]
         public static void OnReplaceLineupCsReq(NetSession session, int cmdId, object data)
         {
-
             var request = data as ReplaceLineupCsReq;
             Avatar1 = 0; Avatar2 = 0; Avatar3 = 0; Avatar4 = 0;
             foreach (LineupSlotData slotData in request.LineupSlotLists)
@@ -185,8 +161,7 @@
         }
         public static void RefreshLineup(NetSession session) {
             var characters = new uint[] { Avatar1, Avatar2, Avatar3, Avatar4 };
-            IMongoDatabase db = client.GetDatabase("FreeSR");
-            IMongoCollection<BsonDocument> collection = db.GetCollection<BsonDocument>("lineup");
+            checkDBExisting();
             var existingLineup = collection.Find(new BsonDocument()).FirstOrDefault();
             existingLineup["Avatar1"] = characters[0];
             existingLineup["Avatar2"] = characters[1];
@@ -230,6 +205,35 @@
                 }
             }
             session.Send(CmdType.CmdSyncLineupNotify, response);
+        }
+        public static void checkDBExisting()
+        {
+            if (!db.ListCollectionNames().ToList().Contains("lineup"))
+            {
+                db.CreateCollection("lineup");
+            }
+            long count = collection.EstimatedDocumentCount();
+            if (count == 0)
+            {
+                var document = new BsonDocument
+                    {
+                        {"Avatar1", Avatar1},
+                        {"Avatar2", Avatar2},
+                        {"Avatar3", Avatar3},
+                        {"Avatar4", Avatar4}
+                    };
+                collection.InsertOne(document);
+            }
+        }
+        public static List<uint> getAvatarsIdsFromDB()
+        {
+            var list = new List<uint>();
+            var existingLineup = collection.Find(new BsonDocument()).FirstOrDefault();
+            list.Add((uint)existingLineup["Avatar1"]);
+            list.Add((uint)existingLineup["Avatar2"]);
+            list.Add((uint)existingLineup["Avatar3"]);
+            list.Add((uint)existingLineup["Avatar4"]);
+            return list;
         }
     }
 }
