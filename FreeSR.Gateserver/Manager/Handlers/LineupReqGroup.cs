@@ -7,7 +7,6 @@
     using FreeSR.Gateserver.Network;
     using static FreeSR.Gateserver.Manager.Enums.AvatarEnum;
     using FreeSR.Proto;
-
     internal static class LineupReqGroup
     {
         public static uint Avatar1 = (uint)Avatars.Acheron;
@@ -22,7 +21,7 @@
 
             if (!db.ListCollectionNames().ToList().Contains("lineup"))
             {
-                db.CreateCollection("Lineup");
+                db.CreateCollection("lineup");
             }
             IMongoCollection<BsonDocument> lineup = db.GetCollection<BsonDocument>("lineup");
             long count = lineup.EstimatedDocumentCount();

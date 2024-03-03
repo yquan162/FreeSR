@@ -1416,6 +1416,48 @@ namespace FreeSR.Gateserver.Manager.Constants
             {(uint)Affixes.sub_BE, 6.4}
         }));
             //define lynx relics
+            LynxContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Head_5star, 15, (uint)Affixes.main_HeadHP, new Dictionary<uint, double>
+        {
+            {(uint)Affixes.sub_SPD, 7},
+            {(uint)Affixes.sub_ATKPercent, 3.4},
+            {(uint)Affixes.sub_ERES, 7.7},
+            {(uint)Affixes.sub_DEFPercent, 15.1}
+        }));
+            LynxContain.putRelic(RelicFactory.craftRelic((uint)Relics.Disciple_Hand_5star, 15, (uint)Affixes.main_HandATK, new Dictionary<uint, double>
+        {
+            {(uint)Affixes.sub_SPD, 7},
+            {(uint)Affixes.sub_ERES, 8.6},
+            {(uint)Affixes.sub_BE, 5.8},
+            {(uint)Affixes.sub_HPPercent, 7.3}
+        }));
+            LynxContain.putRelic(RelicFactory.craftRelic((uint)Relics.Messenger_Body_5star, 15, (uint)Affixes.main_BodyOutgoingHeal, new Dictionary<uint, double>
+        {
+            {(uint)Affixes.sub_ATKPercent, 5.1},
+            {(uint)Affixes.sub_ERES, 8.2},
+            {(uint)Affixes.sub_SPD, 7},
+            {(uint)Affixes.sub_ATK, 35}
+        }));
+            LynxContain.putRelic(RelicFactory.craftRelic((uint)Relics.Disciple_Shoe_5star, 15, (uint)Affixes.main_ShoesSPD, new Dictionary<uint, double>
+        {
+            {(uint)Affixes.sub_ATKPercent, 6.4},
+            {(uint)Affixes.sub_DEFPercent, 14.5},
+            {(uint)Affixes.sub_ERES, 12},
+            {(uint)Affixes.sub_DEF, 16}
+        }));
+            LynxContain.putRelic(RelicFactory.craftRelic((uint)Planar.Insumousu_Planar_5star, 15, (uint)Affixes.main_PlanarHPP, new Dictionary<uint, double>
+        {
+            {(uint)Affixes.sub_BE, 11.6},
+            {(uint)Affixes.sub_ERES, 7.7},
+            {(uint)Affixes.sub_EHR, 8.6},
+            {(uint)Affixes.sub_DEFPercent, 9.7}
+        }));
+            LynxContain.putRelic(RelicFactory.craftRelic((uint)Planar.Insumousu_Rope_5star, 15, (uint)Affixes.main_RopeEnergy, new Dictionary<uint, double>
+        {
+            {(uint)Affixes.sub_SPD, 5},
+            {(uint)Affixes.sub_DEFPercent, 9.7},
+            {(uint)Affixes.sub_BE, 12.3},
+            {(uint)Affixes.sub_ATK, 40}
+        }));
             //define march relics
             //define misha relics
             //define natasha relics
