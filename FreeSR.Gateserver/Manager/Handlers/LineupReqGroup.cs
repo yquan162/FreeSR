@@ -7,8 +7,11 @@
     using FreeSR.Gateserver.Network;
     using static FreeSR.Gateserver.Manager.Enums.AvatarEnum;
     using FreeSR.Proto;
+    using NLog;
+
     internal static class LineupReqGroup
     {
+        private static readonly Logger s_log = LogManager.GetCurrentClassLogger();
         public static MongoClient client = new MongoClient("mongodb://localhost:27017");
         public static IMongoDatabase db = client.GetDatabase("FreeSR");
         public static IMongoCollection<BsonDocument> collection = db.GetCollection<BsonDocument>("lineup");
@@ -172,11 +175,11 @@
 
             if (replaceResult.ModifiedCount > 0)
             {
-                Console.WriteLine("Document updated successfully.");
+                s_log.Info("Document updated successfully.");
             }
             else
             {
-                Console.WriteLine("Failed to update document.");
+                s_log.Warn("Failed to update document.");
             }
             var response = new SyncLineupNotify
             {
@@ -211,6 +214,7 @@
             if (!db.ListCollectionNames().ToList().Contains("lineup"))
             {
                 db.CreateCollection("lineup");
+                s_log.Info("Creating lineup collection because collection doesn't exist.");
             }
             long count = collection.EstimatedDocumentCount();
             if (count == 0)
@@ -223,6 +227,7 @@
                         {"Avatar4", Avatar4}
                     };
                 collection.InsertOne(document);
+                s_log.Info("Default avatarIds inserted into db.");
             }
         }
         public static List<uint> getAvatarsIdsFromDB()
@@ -233,6 +238,7 @@
             list.Add((uint)existingLineup["Avatar2"]);
             list.Add((uint)existingLineup["Avatar3"]);
             list.Add((uint)existingLineup["Avatar4"]);
+            s_log.Info($"updated lineup: {String.Join(", ", list.ToArray())}");
             return list;
         }
     }
