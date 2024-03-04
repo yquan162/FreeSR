@@ -78,7 +78,7 @@
                 ServerTimestampMs = (ulong)DateTimeOffset.Now.ToUnixTimeSeconds() * 1000,
                 BasicInfo = new PlayerBasicInfo
                 {
-                    Nickname = "iCosmix",
+                    Nickname = "xeondev",
                     Level = 70,
                     Exp = 0,
                     Stamina = 100,

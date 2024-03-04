@@ -8,8 +8,8 @@
         {
             return new JObject
             {
-                {"uid", 69420},
-                {"name", "iCosmix"},
+                {"uid", 1337},
+                {"name", "reversedrooms"},
                 {"email", "motorizedwheelchair@discord.com"},
                 {"mobile", ""},
                 {"is_email_verify", "0"},
