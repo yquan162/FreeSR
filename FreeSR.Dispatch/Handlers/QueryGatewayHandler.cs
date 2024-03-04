@@ -28,10 +28,10 @@
                 B8 = true,
                 useTcp = true,
                 //MdkResVersion = "5335706",
-                AssetBundleUrl = "https://autopatchos.starrails.com/asb/BetaLive/output_6510636_cb4da670a18a",
-                ExResourceUrl = "https://autopatchos.starrails.com/design_data/BetaLive/output_6519585_2be8ac313835",
-                IfixVersion = "https://autopatchos.starrails.com/ifix/BetaLive/output_6523427_28cc5c21c689",
-                LuaUrl = "https://autopatchos.starrails.com/lua/BetaLive/output_6516960_dede96733b5b",
+                AssetBundleUrl = "https://autopatchcn.bhsr.com/asb/BetaLive/output_6510636_cb4da670a18a",
+                LuaUrl = "https://autopatchcn.bhsr.com/lua/BetaLive/output_6516960_dede96733b5b",
+                ExResourceUrl = "https://autopatchcn.bhsr.com/design_data/BetaLive/output_6519585_2be8ac313835",
+                IfixVersion ="https://autopatchcn.bhsr.com/ifix/BetaLive/output_6512621_6790fbcff1bd",
             })));
 
             return true;
