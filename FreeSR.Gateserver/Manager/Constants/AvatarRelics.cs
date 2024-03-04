@@ -1825,7 +1825,7 @@ namespace FreeSR.Gateserver.Manager.Constants
             {(uint)Affixes.sub_SPD, 6},
             {(uint)Affixes.sub_EHR, 7.7}
         }));
-            SilverWolfContain.putRelic(RelicFactory.craftRelic((uint)Relics.Genius_Shoe_5star, 15, (uint)Affixes.sub_SPD, new Dictionary<uint, double>
+            SilverWolfContain.putRelic(RelicFactory.craftRelic((uint)Relics.Genius_Shoe_5star, 15, (uint)Affixes.main_ShoesSPD, new Dictionary<uint, double>
         {
             {(uint)Affixes.sub_HP, 42},
             {(uint)Affixes.sub_CR, 2.9},
